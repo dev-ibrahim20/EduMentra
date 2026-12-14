@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+@import './base.css';
+@import './components/index.css';
+@import './pages/admin-login.css';
+
+@source '../views/admin/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
