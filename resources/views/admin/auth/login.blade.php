@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{ config('localization.supported.'.app()->getLocale().'.html_lang') }}" dir="{{ config('localization.supported.'.app()->getLocale().'.direction') }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

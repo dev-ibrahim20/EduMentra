@@ -9,18 +9,50 @@
     <div class="sidebar-navigation">
         <p class="sidebar-label">القائمة الرئيسية</p>
         <nav class="sidebar-links">
-            <a class="sidebar-link is-active" href="{{ route('admin.dashboard') }}#overview" aria-current="page">
+            <a class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}" href="{{ route('admin.dashboard') }}#overview" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="5" rx="1.5"></rect><rect x="13" y="10" width="8" height="11" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect></svg>
                 <span>نظرة عامة</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.customer-reviews.*') ? 'is-active' : '' }}" href="{{ route('admin.customer-reviews.index') }}" @if (request()->routeIs('admin.customer-reviews.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path><path d="M8 11h.01M12 11h.01M16 11h.01"></path></svg>
+                <span>آراء العملاء</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.social-media-links.*') ? 'is-active' : '' }}" href="{{ route('admin.social-media-links.index') }}" @if (request()->routeIs('admin.social-media-links.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8m-3-3 3 3-3 3"></path></svg>
+                <span>السوشيال ميديا</span>
             </a>
             <a class="sidebar-link" href="{{ route('admin.dashboard') }}#students">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                 <span>الطلاب</span>
                 <span class="nav-count">12</span>
             </a>
-            <a class="sidebar-link" href="{{ route('admin.dashboard') }}#courses">
+            <a class="sidebar-link {{ request()->routeIs('admin.programs.*') ? 'is-active' : '' }}" href="{{ route('admin.programs.index') }}" @if (request()->routeIs('admin.programs.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8m-8 4h8"></path></svg>
-                <span>الدورات</span>
+                <span>البرامج</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.courses.*') ? 'is-active' : '' }}" href="{{ route('admin.courses.index') }}" @if (request()->routeIs('admin.courses.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"></path><path d="M5 5h12m-9 4h8m-8 4h6"></path><circle cx="5" cy="21" r="1"></circle></svg>
+                <span>الكورسات</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.events.*') ? 'is-active' : '' }}" href="{{ route('admin.events.index') }}" @if (request()->routeIs('admin.events.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18m3 5h.01"></path></svg>
+                <span>الفعاليات</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.event-registrations.*') ? 'is-active' : '' }}" href="{{ route('admin.event-registrations.index') }}" @if (request()->routeIs('admin.event-registrations.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 8v6m-3-3h6"></path></svg>
+                <span>تسجيلات الفعاليات</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.course-applications.*') ? 'is-active' : '' }}" href="{{ route('admin.course-applications.index') }}" @if (request()->routeIs('admin.course-applications.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 8v6m-3-3h6"></path></svg>
+                <span>طلبات الكورسات</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.contacts.*') ? 'is-active' : '' }}" href="{{ route('admin.contacts.index') }}" @if (request()->routeIs('admin.contacts.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6M7 10l-2 2m12-2 2 2"></path></svg>
+                <span>رسائل التواصل</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.learning-actions.*') ? 'is-active' : '' }}" href="{{ route('admin.learning-actions.index') }}" @if (request()->routeIs('admin.learning-actions.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"></path><circle cx="12" cy="12" r="7"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                <span>الإجراءات التعليمية</span>
             </a>
             <a class="sidebar-link" href="{{ route('admin.dashboard') }}#attendance">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18m-12 5 2 2 4-4"></path></svg>
@@ -31,17 +63,5 @@
                 <span>التقارير</span>
             </a>
         </nav>
-    </div>
-
-    <div class="sidebar-bottom">
-        <div class="support-box">
-            <span class="support-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 18h.01M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><circle cx="12" cy="12" r="9"></circle></svg>
-            </span>
-            <strong>تحتاج إلى مساعدة؟</strong>
-            <span>فريقنا جاهز لمساعدتك</span>
-            <a href="mailto:support@edumentra.com">تواصل مع الدعم</a>
-        </div>
-        <span class="sidebar-version">EduMentra <span>•</span> لوحة الإدارة</span>
     </div>
 </aside>

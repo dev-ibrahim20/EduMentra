@@ -10,18 +10,17 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_home_redirects_to_admin_login(): void
+    public function test_public_homepage_redirects_to_the_admin_login(): void
     {
-        $response = $this->get('/');
-
-        $response->assertRedirect('/admin');
+        $this->get('/')
+            ->assertRedirect(route('admin.login'));
     }
 
     public function test_admin_route_shows_login_to_guests(): void
     {
         $this->withoutVite();
 
-        $response = $this->get('/admin');
+        $response = $this->get('/edu/admin/login');
 
         $response->assertOk()
             ->assertSee('تسجيل الدخول')
@@ -30,7 +29,7 @@ class ExampleTest extends TestCase
 
     public function test_guests_are_redirected_from_the_dashboard_to_admin_login(): void
     {
-        $this->get('/admin/dashboard')->assertRedirect('/admin');
+        $this->get('/edu/admin/dashboard')->assertRedirect('/edu/admin/login');
     }
 
     public function test_valid_credentials_open_the_admin_dashboard(): void
@@ -40,15 +39,15 @@ class ExampleTest extends TestCase
             'password' => 'correct-password',
         ]);
 
-        $this->post('/admin/login', [
+        $this->post('/edu/admin/login', [
             'email' => 'admin@example.com',
             'password' => 'correct-password',
-        ])->assertRedirect('/admin/dashboard');
+        ])->assertRedirect('/edu/admin/dashboard');
 
         $this->assertAuthenticatedAs($user);
 
         $this->withoutVite()
-            ->get('/admin/dashboard')
+            ->get('/edu/admin/dashboard')
             ->assertOk()
             ->assertSee('مرحبًا بك في EduMentra');
     }
@@ -57,10 +56,10 @@ class ExampleTest extends TestCase
     {
         User::factory()->create(['email' => 'admin@example.com']);
 
-        $this->from('/admin')->post('/admin/login', [
+        $this->from('/edu/admin/login')->post('/edu/admin/login', [
             'email' => 'admin@example.com',
             'password' => 'incorrect-password',
-        ])->assertRedirect('/admin')
+        ])->assertRedirect('/edu/admin/login')
             ->assertSessionHasErrors('email');
 
         $this->assertGuest();
@@ -71,8 +70,8 @@ class ExampleTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->post('/admin/logout')
-            ->assertRedirect('/admin');
+            ->post('/edu/admin/logout')
+            ->assertRedirect('/edu/admin/login');
 
         $this->assertGuest();
     }

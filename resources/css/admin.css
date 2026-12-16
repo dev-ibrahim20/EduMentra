@@ -3,7 +3,140 @@
 @import './base.css';
 @import './components/index.css';
 @import './pages/admin-login.css';
+@import './pages/admin-dashboard.css';
+@import './pages/admin-customer-reviews.css';
+@import './pages/admin-social-media.css';
+@import './pages/admin-programs.css';
 
-@source '../views/admin/**/*.blade.php';
+.admin-confirm-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(100% - 32px, 420px);
+    max-width: 420px;
+    margin: auto;
+    padding: 28px;
+    border: 1px solid #e4ebe6;
+    border-radius: 14px;
+    background: #fff;
+    color: #20352d;
+    box-shadow: 0 24px 80px #10271a33;
+    text-align: center;
+}
+
+.admin-confirm-dialog::backdrop {
+    background: #172a20a6;
+    backdrop-filter: blur(3px);
+}
+
+.admin-confirm-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 15px;
+    place-items: center;
+    border: 1px solid #f1dfd7;
+    border-radius: 15px;
+    background: #fff6f1;
+    color: #ba624c;
+}
+
+.admin-confirm-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.admin-confirm-dialog h2 {
+    margin: 0;
+    color: #263d31;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.admin-confirm-dialog > p {
+    margin: 8px 0 0;
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.admin-confirm-dialog .admin-confirm-item {
+    display: inline-flex;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 6px 12px;
+    overflow-wrap: anywhere;
+    border: 1px solid #edf0ed;
+    border-radius: 7px;
+    background: #f7f9f7;
+    color: #43574a;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-confirm-dialog .admin-confirm-item[hidden] {
+    display: none;
+}
+
+.admin-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 23px;
+}
+
+.admin-confirm-actions button {
+    min-width: 112px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.admin-confirm-actions button:focus-visible {
+    outline: 3px solid #26734f40;
+    outline-offset: 2px;
+}
+
+.admin-confirm-cancel {
+    border-color: #e1e8e3 !important;
+    background: #fff;
+    color: #526259;
+}
+
+.admin-confirm-cancel:hover {
+    background: #f6f8f6;
+}
+
+.admin-confirm-delete {
+    background: #b94f45;
+    color: #fff;
+}
+
+.admin-confirm-delete:hover {
+    background: #a63e36;
+}
+
+@media (max-width: 420px) {
+    .admin-confirm-dialog {
+        padding: 23px 18px;
+    }
+
+    .admin-confirm-actions button {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+@source '../views/**/*.blade.php';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

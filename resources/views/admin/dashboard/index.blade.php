@@ -79,7 +79,7 @@
                 <a class="text-link" href="#students">التفاصيل</a>
             </div>
             <div class="attendance-summary">
-                <div class="attendance-ring" role="img" aria-label="نسبة الحضور {{ $attendance['rate'] }} بالمئة">
+                <div class="attendance-ring" style="--attendance-rate: {{ $attendance['rate'] }}%" role="img" aria-label="نسبة الحضور {{ $attendance['rate'] }} بالمئة">
                     <div><strong>{{ $attendance['rate'] }}<span>%</span></strong><small>نسبة الحضور</small></div>
                 </div>
                 <div class="attendance-legend">

@@ -1,0 +1,147 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use App\Models\Program;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class ProgramControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_is_redirected_from_program_management(): void
+    {
+        $this->get(route('admin.programs.index'))
+            ->assertRedirect(route('admin.login'));
+    }
+
+    public function test_admin_can_create_a_program_with_a_picture(): void
+    {
+        Storage::fake('public');
+
+        $response = $this->actingAs(User::factory()->create())
+            ->post(route('admin.programs.store'), [
+                'name' => 'برمجة الويب',
+                'description' => 'برنامج لتعلم بناء المواقع.',
+                'tag' => 'برمجة',
+                'picture' => UploadedFile::fake()->image('program.webp', 180, 120),
+            ]);
+
+        $response->assertRedirect(route('admin.programs.index'));
+        $this->assertDatabaseHas('programs', [
+            'name' => 'برمجة الويب',
+            'description' => 'برنامج لتعلم بناء المواقع.',
+            'tag' => 'برمجة',
+        ]);
+
+        $program = Program::query()->firstOrFail();
+        Storage::disk('public')->assertExists($program->picture);
+    }
+
+    public function test_admin_cannot_create_a_program_with_an_invalid_picture(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())
+            ->from(route('admin.programs.create'))
+            ->post(route('admin.programs.store'), [
+                'name' => 'برنامج غير صالح',
+                'description' => 'وصف.',
+                'tag' => 'اختبار',
+                'picture' => UploadedFile::fake()->create('program.exe', 100, 'application/x-msdownload'),
+            ])
+            ->assertRedirect(route('admin.programs.create'))
+            ->assertSessionHasErrors('picture');
+
+        $this->assertDatabaseCount('programs', 0);
+    }
+
+    public function test_admin_can_find_programs_and_see_their_course_count(): void
+    {
+        $this->withoutVite();
+        $matchingProgram = $this->createProgram([
+            'name' => 'تصميم الواجهات',
+            'tag' => 'تصميم',
+        ]);
+        $matchingProgram->programDetails()->create($this->detailAttributes());
+        $otherProgram = $this->createProgram([
+            'name' => 'أساسيات البرمجة',
+            'tag' => 'برمجة',
+        ]);
+
+        $response = $this->actingAs(User::factory()->create())
+            ->get(route('admin.programs.index', ['search' => 'تصميم']));
+
+        $response->assertOk()
+            ->assertSee('تصميم الواجهات')
+            ->assertSee('1')
+            ->assertDontSee('أساسيات البرمجة');
+    }
+
+    public function test_admin_cannot_inject_html_through_program_content(): void
+    {
+        $this->withoutVite();
+        $this->createProgram([
+            'name' => '<script>alert(1)</script>',
+            'description' => '<img src=x onerror=alert(1)>',
+            'tag' => '<b>اختبار</b>',
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.programs.index'))
+            ->assertOk()
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
+            ->assertSee('&lt;img src=x onerror=alert(1)&gt;', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
+    }
+
+    public function test_deleting_a_program_removes_its_courses_and_picture(): void
+    {
+        Storage::fake('public');
+        $picturePath = 'programs/program-picture.webp';
+        Storage::disk('public')->put($picturePath, 'image contents');
+        $program = $this->createProgram(['picture' => $picturePath]);
+        $detail = $program->programDetails()->create($this->detailAttributes());
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('admin.programs.destroy', $program))
+            ->assertRedirect(route('admin.programs.index'));
+
+        $this->assertDatabaseMissing('programs', ['id' => $program->id]);
+        $this->assertDatabaseMissing('programs_details', ['id' => $detail->id]);
+        Storage::disk('public')->assertMissing($picturePath);
+    }
+
+    /**
+     * @param  array<string, mixed>  $overrides
+     */
+    private function createProgram(array $overrides = []): Program
+    {
+        return Program::create(array_merge([
+            'name' => 'برنامج تجريبي',
+            'description' => 'وصف البرنامج.',
+            'tag' => 'اختبار',
+            'picture' => 'programs/test.webp',
+        ], $overrides));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function detailAttributes(): array
+    {
+        return [
+            'programming_duration' => 6,
+            'duration_unit' => 'months',
+            'number_of_levels' => 3,
+            'course_instructor' => 'مدرب تجريبي',
+            'course_price' => 1250,
+            'second_description' => 'تفاصيل الكورس.',
+            'features' => ['مشاريع عملية'],
+        ];
+    }
+}
