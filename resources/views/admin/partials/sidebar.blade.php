@@ -54,6 +54,14 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"></path><circle cx="12" cy="12" r="7"></circle><path d="m9 12 2 2 4-4"></path></svg>
                 <span>الإجراءات التعليمية</span>
             </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.instructors.*') ? 'is-active' : '' }}" href="{{ route('admin.instructors.index') }}" @if (request()->routeIs('admin.instructors.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0M19 8v6m-3-3h6"></path></svg>
+                <span>المدربون</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.site-settings.*') ? 'is-active' : '' }}" href="{{ route('admin.site-settings.edit') }}" @if (request()->routeIs('admin.site-settings.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"></path></svg>
+                <span>إعدادات الموقع</span>
+            </a>
             <a class="sidebar-link" href="{{ route('admin.dashboard') }}#attendance">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18m-12 5 2 2 4-4"></path></svg>
                 <span>الحضور</span>

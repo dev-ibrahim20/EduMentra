@@ -28,6 +28,113 @@
     min-height: 48px;
 }
 
+.site-settings-video-preview {
+    width: min(100%, 560px);
+    max-height: 320px;
+    border: 1px solid #e3eae5;
+    border-radius: 8px;
+    background: #17231b;
+}
+
+.instructor-identity {
+    display: flex;
+    min-width: 175px;
+    align-items: center;
+    gap: 11px;
+}
+
+.instructor-identity img {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    border: 1px solid #e7ece8;
+    border-radius: 50%;
+    background: #f4f7f5;
+    object-fit: cover;
+}
+
+.instructor-identity > span,
+.instructor-specialization {
+    display: grid;
+    gap: 4px;
+}
+
+.instructor-identity strong,
+.instructor-specialization strong {
+    color: #2b4034;
+    font-weight: 700;
+}
+
+.instructor-identity small,
+.instructor-specialization small {
+    color: #78877e;
+    font-size: 12px;
+}
+
+.instructor-repeat-list,
+.instructor-certificate-inputs,
+.instructor-certificates-list {
+    display: grid;
+    gap: 10px;
+}
+
+.instructor-certificate-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e3eae5;
+    border-radius: 8px;
+    color: #40544a;
+    font-size: 14px;
+}
+
+.instructor-certificate-item > img {
+    width: 60px;
+    height: 44px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.instructor-certificate-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+    color: #a84640;
+    font-size: 12px;
+}
+
+.instructor-certificate-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #e3eae5;
+    border-radius: 8px;
+    background: #fbfcfb;
+}
+
+.instructor-certificate-row > label {
+    display: grid;
+    gap: 7px;
+    color: #31483b;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.instructor-certificate-row input {
+    min-width: 0;
+    min-height: 42px;
+    padding: 7px 9px;
+    border: 1px solid #dfe7e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #263d31;
+    font: inherit;
+}
+
 .programs-page .page-heading h1 {
     font-size: clamp(26px, 2.6vw, 32px);
 }
@@ -861,6 +968,10 @@
 
     .program-feature-row {
         align-items: stretch;
+    }
+
+    .instructor-certificate-row {
+        grid-template-columns: 1fr;
     }
 
     .program-feature-remove {

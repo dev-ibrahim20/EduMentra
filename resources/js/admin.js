@@ -195,3 +195,119 @@ if (programFeatureList instanceof HTMLElement && addProgramFeatureButton instanc
         }
     });
 }
+
+document.querySelectorAll('[data-instructor-repeat-list]').forEach((list) => {
+    if (!(list instanceof HTMLElement)) {
+        return;
+    }
+
+    const field = list.dataset.field;
+    const addButton = document.querySelector(`[data-instructor-list-add="${field}"]`);
+
+    if (!field || !(addButton instanceof HTMLButtonElement)) {
+        return;
+    }
+
+    addButton.addEventListener('click', () => {
+        const row = document.createElement('div');
+        row.className = 'program-feature-row';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = `${field}[]`;
+        input.maxLength = field === 'language' ? 80 : 150;
+        input.placeholder = field === 'language' ? 'اكتب لغة' : 'اكتب مجال التركيز';
+        input.required = true;
+        input.setAttribute('aria-label', field === 'language' ? 'لغة إضافية' : 'مجال تركيز إضافي');
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'program-feature-remove';
+        removeButton.textContent = 'حذف';
+        removeButton.setAttribute('aria-label', field === 'language' ? 'حذف اللغة' : 'حذف مجال التركيز');
+
+        row.append(input, removeButton);
+        list.append(row);
+        input.focus();
+    });
+
+    list.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const row = event.target.closest('.program-feature-row');
+
+        if (event.target.closest('.program-feature-remove') && row && list.children.length > 1) {
+            row.remove();
+        }
+    });
+});
+
+const instructorCertificateList = document.querySelector('[data-instructor-certificate-list]');
+const addInstructorCertificateButton = document.querySelector('[data-instructor-certificate-add]');
+const instructorCertificateTemplate = document.querySelector('[data-instructor-certificate-template]');
+
+if (
+    instructorCertificateList instanceof HTMLElement
+    && addInstructorCertificateButton instanceof HTMLButtonElement
+    && instructorCertificateTemplate instanceof HTMLTemplateElement
+) {
+    const existingIndexes = [...instructorCertificateList.querySelectorAll('input[name^="certificates["]')]
+        .map((input) => input.name.match(/^certificates\[(\d+)\]/))
+        .filter((match) => match !== null)
+        .map((match) => Number(match[1]));
+    let nextCertificateIndex = existingIndexes.length > 0 ? Math.max(...existingIndexes) + 1 : 0;
+
+    addInstructorCertificateButton.addEventListener('click', () => {
+        const row = instructorCertificateTemplate.content.cloneNode(true);
+
+        if (!(row instanceof DocumentFragment)) {
+            return;
+        }
+
+        row.querySelectorAll('input').forEach((input) => {
+            input.name = input.name.replaceAll('__INDEX__', String(nextCertificateIndex));
+        });
+        nextCertificateIndex += 1;
+        instructorCertificateList.append(row);
+    });
+
+    instructorCertificateList.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element) || !event.target.closest('.program-feature-remove')) {
+            return;
+        }
+
+        event.target.closest('.instructor-certificate-row')?.remove();
+    });
+}
+
+const instructorPictureInput = document.querySelector('[data-instructor-picture-input]');
+const instructorPicturePreview = document.querySelector('[data-instructor-picture-preview]');
+
+if (instructorPictureInput instanceof HTMLInputElement && instructorPicturePreview instanceof HTMLImageElement) {
+    let previewUrl = null;
+
+    instructorPictureInput.addEventListener('change', () => {
+        const [file] = instructorPictureInput.files ?? [];
+
+        if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+            return;
+        }
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(file);
+        instructorPicturePreview.src = previewUrl;
+        instructorPicturePreview.alt = `معاينة الصورة الشخصية: ${file.name}`;
+        instructorPicturePreview.hidden = false;
+    });
+
+    window.addEventListener('pagehide', () => {
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+    }, { once: true });
+}

@@ -7,9 +7,11 @@ use App\Http\Controllers\Admin\CustomerReviewController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\EventRegistrationController;
+use App\Http\Controllers\Admin\InstructorController;
 use App\Http\Controllers\Admin\LearningActionController;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\ProgramDetailController;
+use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\SocialMediaLinkController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,7 +39,10 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->parameters(['course-applications' => 'courseApplication'])
             ->except('show');
         Route::resource('learning-actions', LearningActionController::class)->except('show');
+        Route::resource('instructors', InstructorController::class)->except('show');
         Route::resource('contacts', ContactController::class)->except('show');
+        Route::get('/site-settings', [SiteSettingController::class, 'edit'])->name('site-settings.edit');
+        Route::put('/site-settings', [SiteSettingController::class, 'update'])->name('site-settings.update');
         Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     });
 });

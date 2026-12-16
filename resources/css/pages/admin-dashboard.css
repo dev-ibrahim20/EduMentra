@@ -31,11 +31,17 @@ body:has(.app-shell) {
     top: 0;
     display: flex;
     height: 100vh;
-    min-height: 620px;
+    height: 100dvh;
+    min-height: 0;
     flex-direction: column;
     padding: 25px 17px 17px;
+    overflow-x: hidden;
+    overflow-y: auto;
     border-inline-end: 1px solid #28513f;
     background: #173f31;
+    overscroll-behavior-y: contain;
+    scrollbar-color: #527562 #173f31;
+    scrollbar-width: thin;
 }
 
 .brand {
@@ -1097,6 +1103,7 @@ body:has(.app-shell) {
         height: auto;
         min-height: 0;
         padding: 12px 16px 9px;
+        overflow: visible;
         border-inline-end: 0;
         border-bottom: 1px solid var(--admin-line);
     }
