@@ -1,5 +1,57 @@
 const searchInput = document.querySelector('[data-admin-search]');
 const searchList = document.querySelector('[data-admin-search-list]');
+const topbarNotificationsToggle = document.querySelector('[data-topbar-notifications-toggle]');
+const topbarNotificationsMenu = document.querySelector('[data-topbar-notifications-menu]');
+const topbarUserToggle = document.querySelector('[data-topbar-user-toggle]');
+const topbarUserMenu = document.querySelector('[data-topbar-user-menu]');
+
+const closeTopbarMenus = (except = null) => {
+    for (const menu of [
+        [topbarNotificationsToggle, topbarNotificationsMenu],
+        [topbarUserToggle, topbarUserMenu],
+    ]) {
+        const [toggle, panel] = menu;
+        if (panel && panel !== except) {
+            panel.hidden = true;
+            toggle?.setAttribute('aria-expanded', 'false');
+        }
+    }
+};
+
+const toggleTopbarMenu = (toggle, panel) => {
+    if (!(toggle instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) {
+        return;
+    }
+
+    const willOpen = panel.hidden;
+    closeTopbarMenus(panel);
+    panel.hidden = !willOpen;
+    toggle.setAttribute('aria-expanded', String(willOpen));
+};
+
+topbarNotificationsToggle?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleTopbarMenu(topbarNotificationsToggle, topbarNotificationsMenu);
+});
+
+topbarUserToggle?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleTopbarMenu(topbarUserToggle, topbarUserMenu);
+});
+
+document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('.topbar-popover')) {
+        return;
+    }
+    closeTopbarMenus();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeTopbarMenus();
+        searchInput?.blur();
+    }
+});
 
 if (searchInput && searchList) {
     const rows = [...searchList.querySelectorAll('[data-admin-search-item]')];
@@ -22,13 +74,14 @@ if (searchInput && searchList) {
 
     searchInput.addEventListener('input', filterStudents);
 
-    document.addEventListener('keydown', (event) => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-            event.preventDefault();
-            searchInput.focus();
-        }
-    });
 }
+
+document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInput?.focus();
+    }
+});
 
 const confirmDialog = document.querySelector('[data-admin-confirm-dialog]');
 

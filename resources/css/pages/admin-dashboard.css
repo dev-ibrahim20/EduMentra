@@ -253,6 +253,10 @@ body:has(.app-shell) {
     gap: 15px;
 }
 
+.topbar-popover {
+    position: relative;
+}
+
 .search-box {
     display: flex;
     width: min(31vw, 330px);
@@ -349,6 +353,130 @@ body:has(.app-shell) {
     align-items: center;
     gap: 9px;
     padding-inline-start: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--admin-ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.topbar-user[aria-expanded="true"] .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.topbar-menu {
+    position: absolute;
+    z-index: 20;
+    inset-inline-end: 0;
+    top: calc(100% + 12px);
+    width: 320px;
+    overflow: hidden;
+    border: 1px solid var(--admin-line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 16px 45px rgb(31 58 42 / 14%);
+}
+
+.topbar-menu[hidden] {
+    display: none;
+}
+
+.topbar-menu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--admin-line);
+}
+
+.topbar-menu-heading strong {
+    font-size: 13px;
+}
+
+.topbar-menu-heading span {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.notifications-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border-bottom: 1px solid #edf1ee;
+    color: var(--admin-ink);
+    text-decoration: none;
+}
+
+.notifications-menu a:last-child {
+    border-bottom: 0;
+}
+
+.notifications-menu a:hover,
+.account-menu a:hover,
+.account-menu button:hover {
+    background: #f6f9f7;
+}
+
+.notifications-menu a > span:last-child {
+    display: grid;
+}
+
+.notifications-menu small {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.topbar-menu-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 8px;
+    background: #edf5ef;
+    color: var(--admin-green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.account-menu {
+    width: 230px;
+    padding: 7px;
+}
+
+.account-menu a,
+.account-menu button {
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--admin-ink);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.account-menu form {
+    margin: 0;
+}
+
+.account-menu svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
 }
 
 .topbar-user-copy {
@@ -1176,6 +1304,20 @@ body:has(.app-shell) {
 
     .topbar-actions {
         gap: 5px;
+    }
+
+    .topbar-menu {
+        position: fixed;
+        inset-inline: 16px;
+        top: 72px;
+        width: auto;
+        max-height: calc(100vh - 88px);
+        overflow-y: auto;
+    }
+
+    .account-menu {
+        inset-inline: auto 16px;
+        width: 230px;
     }
 
     .search-box {

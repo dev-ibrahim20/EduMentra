@@ -52,15 +52,19 @@
             </div>
             <div class="chart-legend"><span><i class="legend-current"></i> هذا الأسبوع</span><span><i class="legend-previous"></i> الأسبوع الماضي</span></div>
             <div class="activity-chart" role="img" aria-label="مقارنة نشاط الطلاب بين هذا الأسبوع والأسبوع الماضي">
-                <div class="chart-axis"><span>1,000</span><span>750</span><span>500</span><span>250</span><span>0</span></div>
+                <div class="chart-axis">
+                    @for ($step = 4; $step >= 0; $step--)
+                        <span>{{ number_format($chartMax * $step / 4) }}</span>
+                    @endfor
+                </div>
                 <div class="chart-area">
                     <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
                     <div class="chart-columns">
                         @foreach ($weeklyActivity as $day)
                             <div class="chart-column">
                                 <div class="bar-pair">
-                                    <span class="chart-bar bar-previous" style="--bar-height: {{ $day['previous'] }}%"></span>
-                                    <span class="chart-bar bar-current" style="--bar-height: {{ $day['current'] }}%"></span>
+                                    <span class="chart-bar bar-previous" style="--bar-height: {{ $day['previous'] > 0 ? round(($day['previous'] / $chartMax) * 100) : 0 }}%"></span>
+                                    <span class="chart-bar bar-current" style="--bar-height: {{ $day['current'] > 0 ? round(($day['current'] / $chartMax) * 100) : 0 }}%"></span>
                                 </div>
                                 <span>{{ $day['day'] }}</span>
                             </div>
@@ -73,22 +77,22 @@
         <section class="panel attendance-panel" id="attendance" aria-labelledby="attendance-title">
             <div class="panel-heading">
                 <div>
-                    <h2 id="attendance-title">ملخص الحضور</h2>
-                    <p>حضور اليوم في جميع الفصول</p>
+                    <h2 id="attendance-title">ملخص النشاط والطلبات</h2>
+                    <p>إجمالي الطلبات وتسجيلات الفعاليات</p>
                 </div>
-                <a class="text-link" href="#students">التفاصيل</a>
+                <a class="text-link" href="{{ route('admin.course-applications.index') }}">التفاصيل</a>
             </div>
             <div class="attendance-summary">
                 <div class="attendance-ring" style="--attendance-rate: {{ $attendance['rate'] }}%" role="img" aria-label="نسبة الحضور {{ $attendance['rate'] }} بالمئة">
-                    <div><strong>{{ $attendance['rate'] }}<span>%</span></strong><small>نسبة الحضور</small></div>
+                    <div><strong>{{ $attendance['rate'] }}<span>%</span></strong><small>طلبات الكورسات</small></div>
                 </div>
                 <div class="attendance-legend">
-                    <div><span><i class="attendance-present"></i> حاضر</span><strong>{{ $attendance['present'] }}</strong></div>
-                    <div><span><i class="attendance-absent"></i> غائب</span><strong>{{ $attendance['absent'] }}</strong></div>
-                    <div><span><i class="attendance-late"></i> متأخر</span><strong>{{ $attendance['late'] }}</strong></div>
+                    <div><span><i class="attendance-present"></i> طلبات الكورسات</span><strong>{{ $attendance['present'] }}</strong></div>
+                    <div><span><i class="attendance-absent"></i> تسجيلات الفعاليات</span><strong>{{ $attendance['absent'] }}</strong></div>
+                    <div><span><i class="attendance-late"></i> طلبات هذا الشهر</span><strong>{{ $attendance['late'] }}</strong></div>
                 </div>
             </div>
-            <div class="attendance-note"><span class="note-check" aria-hidden="true">✓</span><span>تحسن الحضور <strong>2.1%</strong> عن الأسبوع الماضي</span></div>
+            <div class="attendance-note"><span class="note-check" aria-hidden="true">✓</span><span>تغير النشاط الشهري <strong>{{ $activityChange }}%</strong> مقارنة بالشهر الماضي</span></div>
         </section>
     </div>
 
@@ -96,10 +100,10 @@
         <section class="panel students-panel" id="students" aria-labelledby="students-title">
             <div class="panel-heading">
                 <div>
-                    <h2 id="students-title">أحدث الطلاب</h2>
-                    <p>آخر الطلاب المنضمين إلى المنصة</p>
+                    <h2 id="students-title">أحدث المتقدمين</h2>
+                    <p>آخر الطلبات المقدمة للكورسات</p>
                 </div>
-                <a class="text-link" href="#students">عرض الكل <span aria-hidden="true">←</span></a>
+                <a class="text-link" href="{{ route('admin.course-applications.index') }}">عرض الكل <span aria-hidden="true">←</span></a>
             </div>
             <div class="table-scroll">
                 <table>
@@ -123,9 +127,9 @@
             <div class="panel-heading">
                 <div>
                     <h2 id="courses-title">الدورات الأكثر نشاطًا</h2>
-                    <p>نسبة إكمال الطلاب للدورة</p>
+                    <p>ترتيب الكورسات حسب عدد الطلبات</p>
                 </div>
-                <a class="text-link" href="#courses">كل الدورات <span aria-hidden="true">←</span></a>
+                <a class="text-link" href="{{ route('admin.courses.index') }}">كل الدورات <span aria-hidden="true">←</span></a>
             </div>
             <div class="course-list">
                 @foreach ($courses as $course)
