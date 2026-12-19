@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesTranslations;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreEventRequest extends FormRequest
 {
+    use ValidatesTranslations;
+
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -18,6 +21,7 @@ class StoreEventRequest extends FormRequest
     public function rules(): array
     {
         return [
+            ...$this->translationRules(['name' => 150, 'title' => 200, 'description' => 10000, 'second_description' => 20000, 'location' => 255]),
             'name' => ['required', 'string', 'max:150'],
             'title' => ['required', 'string', 'max:200'],
             'description' => ['required', 'string', 'max:10000'],
@@ -38,6 +42,7 @@ class StoreEventRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            ...$this->translationAttributeNames(['name' => 'اسم الفعالية', 'title' => 'عنوان الفعالية', 'description' => 'الوصف المختصر', 'second_description' => 'الوصف التفصيلي', 'location' => 'مكان الفعالية']),
             'name' => 'اسم الفعالية',
             'title' => 'عنوان الفعالية',
             'description' => 'الوصف المختصر',

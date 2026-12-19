@@ -127,6 +127,14 @@
                                     حذف الشهادة
                                 </span>
                             </label>
+                            <div class="instructor-certificate-row">
+                                <label>اسم الشهادة (بالعربية)
+                                    <input type="text" name="certificate_translations[{{ $certificate->id }}][name_ar]" value="{{ old('certificate_translations.'.$certificate->id.'.name_ar', $certificate->name_ar) }}" maxlength="200" dir="rtl">
+                                </label>
+                                <label>اسم الشهادة (بالصينية)
+                                    <input type="text" name="certificate_translations[{{ $certificate->id }}][name_zh]" value="{{ old('certificate_translations.'.$certificate->id.'.name_zh', $certificate->name_zh) }}" maxlength="200" lang="zh-CN">
+                                </label>
+                            </div>
                         @endforeach
                     </div>
                 @endif
@@ -135,6 +143,12 @@
                         <div class="instructor-certificate-row">
                             <label>اسم الشهادة
                                 <input type="text" name="certificates[{{ $certificateIndex }}][name]" value="{{ $certificate['name'] ?? '' }}" maxlength="200" required>
+                            </label>
+                            <label>اسم الشهادة (بالعربية)
+                                <input type="text" name="certificates[{{ $certificateIndex }}][name_ar]" value="{{ $certificate['name_ar'] ?? '' }}" maxlength="200" dir="rtl">
+                            </label>
+                            <label>اسم الشهادة (بالصينية)
+                                <input type="text" name="certificates[{{ $certificateIndex }}][name_zh]" value="{{ $certificate['name_zh'] ?? '' }}" maxlength="200" lang="zh-CN">
                             </label>
                             <label>صورة الشهادة
                                 <input type="file" name="certificates[{{ $certificateIndex }}][picture]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
@@ -147,6 +161,12 @@
                     <div class="instructor-certificate-row">
                         <label>اسم الشهادة
                             <input type="text" name="certificates[__INDEX__][name]" maxlength="200" required>
+                        </label>
+                        <label>اسم الشهادة (بالعربية)
+                            <input type="text" name="certificates[__INDEX__][name_ar]" maxlength="200" dir="rtl">
+                        </label>
+                        <label>اسم الشهادة (بالصينية)
+                            <input type="text" name="certificates[__INDEX__][name_zh]" maxlength="200" lang="zh-CN">
                         </label>
                         <label>صورة الشهادة
                             <input type="file" name="certificates[__INDEX__][picture]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
@@ -163,6 +183,15 @@
                 @error('certificates')<span class="program-field-error">{{ $message }}</span>@enderror
             </div>
         </div>
+
+        @include('admin.partials.translation-fields', ['model' => $instructor, 'fields' => [
+            ['name' => 'name', 'label' => 'اسم المدرب', 'max' => 150],
+            ['name' => 'title_job', 'label' => 'المسمى الوظيفي', 'max' => 150],
+            ['name' => 'specialization', 'label' => 'التخصص', 'max' => 150],
+            ['name' => 'description', 'label' => 'الوصف', 'type' => 'textarea', 'max' => 10000],
+            ['name' => 'language', 'label' => 'اللغات', 'type' => 'list'],
+            ['name' => 'teaching_focus', 'label' => 'مجالات التركيز', 'type' => 'list'],
+        ]])
 
         <div class="program-form-actions">
             <a class="program-button program-button-secondary" href="{{ route('admin.instructors.index') }}">إلغاء</a>

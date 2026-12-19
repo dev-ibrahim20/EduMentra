@@ -65,7 +65,7 @@ class ProgramDetailController extends Controller
 
     public function store(StoreProgramDetailRequest $request): RedirectResponse
     {
-        $course = ProgramDetail::create($request->safe()->only([
+        $course = ProgramDetail::create($request->safe()->only([...ProgramDetail::translationColumns(),
             'program_id',
             'programming_duration',
             'duration_unit',
@@ -92,7 +92,7 @@ class ProgramDetailController extends Controller
 
     public function update(UpdateProgramDetailRequest $request, ProgramDetail $programDetail): RedirectResponse
     {
-        $programDetail->update($request->safe()->only([
+        $programDetail->update($request->safe()->only([...ProgramDetail::translationColumns(),
             'program_id',
             'programming_duration',
             'duration_unit',

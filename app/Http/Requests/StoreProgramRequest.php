@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesTranslations;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreProgramRequest extends FormRequest
 {
+    use ValidatesTranslations;
+
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -18,6 +21,7 @@ class StoreProgramRequest extends FormRequest
     public function rules(): array
     {
         return [
+            ...$this->translationRules(['name' => 150, 'description' => 10000, 'tag' => 80]),
             'name' => ['required', 'string', 'max:150'],
             'description' => ['required', 'string', 'max:10000'],
             'tag' => ['required', 'string', 'max:80'],
@@ -38,6 +42,7 @@ class StoreProgramRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            ...$this->translationAttributeNames(['name' => 'اسم البرنامج', 'description' => 'وصف البرنامج', 'tag' => 'التصنيف']),
             'name' => 'اسم البرنامج',
             'description' => 'وصف البرنامج',
             'tag' => 'التصنيف',

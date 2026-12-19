@@ -279,6 +279,72 @@ class InstructorControllerTest extends TestCase
         Storage::disk('public')->assertMissing([$picture, $certificatePicture]);
     }
 
+    public function test_admin_can_translate_new_and_existing_certificates_of_the_same_instructor_only(): void
+    {
+        Storage::fake('public');
+        $instructor = $this->createInstructor();
+        $certificate = $instructor->certificates()->create([
+            'name' => 'Existing certificate',
+            'picture' => 'instructor-certificates/existing.jpg',
+        ]);
+        $otherCertificate = $this->createInstructor(['name' => 'مدرب آخر'])->certificates()->create([
+            'name' => 'Other certificate',
+            'picture' => 'instructor-certificates/other.jpg',
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.instructors.update', $instructor), array_merge($this->instructorAttributes([
+                'name_zh' => '艾哈迈德',
+            ]), [
+                'certificates' => [
+                    [
+                        'name' => 'New certificate',
+                        'name_ar' => 'شهادة جديدة',
+                        'name_zh' => '新证书',
+                        'picture' => UploadedFile::fake()->image('new-certificate.jpg'),
+                    ],
+                ],
+                'certificate_translations' => [
+                    $certificate->id => ['name_ar' => 'شهادة حالية', 'name_zh' => '现有证书'],
+                    $otherCertificate->id => ['name_ar' => 'لا يجب حفظها', 'name_zh' => ''],
+                ],
+            ]))
+            ->assertRedirect(route('admin.instructors.index'));
+
+        $this->assertDatabaseHas('instructors', ['id' => $instructor->id, 'name_zh' => '艾哈迈德']);
+        $this->assertDatabaseHas('instructor_certificates', [
+            'id' => $certificate->id,
+            'name_ar' => 'شهادة حالية',
+            'name_zh' => '现有证书',
+        ]);
+        $this->assertDatabaseHas('instructor_certificates', [
+            'instructor_id' => $instructor->id,
+            'name' => 'New certificate',
+            'name_ar' => 'شهادة جديدة',
+            'name_zh' => '新证书',
+        ]);
+        $this->assertDatabaseHas('instructor_certificates', [
+            'id' => $otherCertificate->id,
+            'name_ar' => null,
+        ]);
+    }
+
+    public function test_instructor_edit_form_shows_translation_fields_for_existing_certificates(): void
+    {
+        $instructor = $this->createInstructor(['teaching_focus_ar' => ['', 'قواعد البيانات']]);
+        $certificate = $instructor->certificates()->create([
+            'name' => 'Certificate',
+            'name_ar' => 'شهادة',
+            'picture' => 'instructor-certificates/certificate.jpg',
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.instructors.edit', $instructor))
+            ->assertOk()
+            ->assertSee('name="certificate_translations['.$certificate->id.'][name_ar]" value="شهادة"', false)
+            ->assertSee(">-\nقواعد البيانات</textarea>", false);
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      */

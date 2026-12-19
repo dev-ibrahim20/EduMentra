@@ -49,7 +49,7 @@ class ProgramController extends Controller
 
     public function store(StoreProgramRequest $request): RedirectResponse
     {
-        $attributes = $request->safe()->only(['name', 'description', 'tag']);
+        $attributes = $request->safe()->only([...Program::translationColumns(), 'name', 'description', 'tag']);
         $picture = $request->file('picture');
         $picturePath = $picture instanceof UploadedFile
             ? $picture->storePublicly('programs', 'public')
@@ -74,7 +74,7 @@ class ProgramController extends Controller
 
     public function update(UpdateProgramRequest $request, Program $program): RedirectResponse
     {
-        $attributes = $request->safe()->only(['name', 'description', 'tag']);
+        $attributes = $request->safe()->only([...Program::translationColumns(), 'name', 'description', 'tag']);
         $previousPicturePath = $program->picture;
         $picture = $request->file('picture');
 

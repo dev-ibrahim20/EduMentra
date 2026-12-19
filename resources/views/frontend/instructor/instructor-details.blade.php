@@ -124,7 +124,7 @@
                         <i class="fas fa-award" aria-hidden="true"></i>
                         <div>
                             <strong>{{ $instructor->experience }}+</strong>
-                            <span>{{ $instructor->title_job }}</span>
+                            <span {{ $instructor->translationAttributes('title_job') }}>{{ $instructor->title_job }}</span>
                         </div>
                     </div>
 
@@ -136,14 +136,12 @@
                     <div class="instructor-profile-top">
 
                         <div>
-                            <span class="instructor-role">{{ $instructor->title_job }}</span>
+                            <span class="instructor-role" {{ $instructor->translationAttributes('title_job') }}>{{ $instructor->title_job }}</span>
 
-                            <h3>{{ $instructor->name }}</h3>
+                            <h3 {{ $instructor->translationAttributes('name') }}>{{ $instructor->name }}</h3>
 
                             <p class="instructor-specialization"
-                               data-en="{{ $instructor->specialization }}"
-                               data-ar="{{ $instructor->specialization }}"
-                               data-zh="{{ $instructor->specialization }}">
+                               {{ $instructor->translationAttributes('specialization') }}>
                                 {{ $instructor->specialization }}
                             </p>
                         </div>
@@ -153,7 +151,7 @@
                     </div>
 
 
-                    <p class="instructor-bio">
+                    <p class="instructor-bio" {{ $instructor->translationAttributes('description') }}>
                         {{ $instructor->description }}
                     </p>
 
@@ -171,7 +169,7 @@
                                       data-zh="专业领域">
                                     Specialization
                                 </span>
-                                <strong>
+                                <strong {{ $instructor->translationAttributes('specialization') }}>
                                     {{ $instructor->specialization }}
                                 </strong>
                             </div>
@@ -189,7 +187,7 @@
                                       data-zh="语言">
                                     Languages
                                 </span>
-                                <strong>
+                                <strong {{ $instructor->translatedListAttributes('language') }}>
                                     {{ implode(', ', $instructor->language ?? []) }}
                                 </strong>
                             </div>
@@ -230,7 +228,7 @@
                                       data-zh="教学重点">
                                     Teaching Focus
                                 </span>
-                                <strong>
+                                <strong {{ $instructor->translatedListAttributes('teaching_focus') }}>
                                     {{ implode(', ', $instructor->teaching_focus ?? []) }}
                                 </strong>
                             </div>
@@ -302,7 +300,7 @@
                                         </span>
                                     </div>
                                     <div class="certificate-info">
-                                        <h5>{{ $certificate->name }}</h5>
+                                        <h5 {{ $certificate->translationAttributes('name') }}>{{ $certificate->name }}</h5>
                                     </div>
                                 </button>
                             @empty

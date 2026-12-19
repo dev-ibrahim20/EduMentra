@@ -320,7 +320,7 @@
                                 </span>
 
 
-                                <strong>{{ $siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt' }}</strong>
+                                <strong @if ($siteSetting) {{ $siteSetting->translationAttributes('address') }} @endif>{{ $siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt' }}</strong>
 
                             </div>
 
@@ -551,8 +551,8 @@
                                 </option>
 
                                 @foreach ($courses as $course)
-                                    <option value="{{ $course->id }}">
-                                        {{ $course->program?->name ?? 'Course '.$course->id }}
+                                    <option value="{{ $course->id }}" {{ $course->program->translationAttributes('name') }}>
+                                        {{ $course->program->name }}
                                     </option>
                                 @endforeach
 

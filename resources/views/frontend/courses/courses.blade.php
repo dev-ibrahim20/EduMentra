@@ -156,7 +156,7 @@
                    aria-hidden="true"></i>
 
                 @if ($program)
-                <a href="{{ route('frontend.program.show', ['program' => $program->id]) }}">{{ $program->name }}</a>
+                <a href="{{ route('frontend.program.show', ['program' => $program->id]) }}" {{ $program->translationAttributes('name') }}>{{ $program->name }}</a>
 
                 <i class="fas fa-chevron-right"
                    aria-hidden="true"></i>
@@ -184,18 +184,18 @@
 
                 <span aria-hidden="true"></span>
 
-                <p>{{ $program->tag ?: 'EduMentra' }}</p>
+                <p {{ $program->translationAttributes('tag') }}>{{ $program->tag }}</p>
 
             </div>
 
 
              <h1 id="coursesHeroTitle">
                 <span data-en="Courses of" data-ar="دورات" data-zh="课程：">Courses of</span>
-                <span>{{ $program->name }}</span>
+                <span {{ $program->translationAttributes('name') }}>{{ $program->name }}</span>
             </h1>
 
 
-             <p class="courses-hero-description">{{ $program->description }}</p>
+             <p class="courses-hero-description" {{ $program->translationAttributes('description') }}>{{ $program->description }}</p>
 
 
              @else
@@ -313,15 +313,15 @@
                 <div class="course-card-image">
                   <img src="{{ $course->program?->picture ? asset('storage/'.$course->program->picture) : Vite::asset('resources/images/program-1.jpg') }}"
                      alt="{{ $course->program?->name ?? 'Arabic course' }}">
-                  <span class="course-card-category">{{ $course->program?->tag ?? 'دورة' }}</span>
+                  <span class="course-card-category" {{ $course->program->translationAttributes('tag') }}>{{ $course->program->tag }}</span>
                   <div class="course-card-overlay"></div>
                 </div>
                 <div class="course-card-content">
                   <div class="course-card-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
-                  <h3>{{ $course->program?->name ?? 'دورة تعليمية' }}</h3>
-                  <p>{{ \Illuminate\Support\Str::limit($course->second_description, 140) }}</p>
+                  <h3 {{ $course->program->translationAttributes('name') }}>{{ $course->program->name }}</h3>
+                  <p {{ $course->translationAttributes('second_description', 140) }}>{{ \Illuminate\Support\Str::limit($course->second_description, 140) }}</p>
                   <span class="course-learning-mode" style="flex-wrap: wrap; gap: 6px 14px; white-space: normal; margin-left: 0;">
-                    <span><i class="fas fa-user-tie" aria-hidden="true"></i> {{ $course->course_instructor }}</span>
+                    <span><i class="fas fa-user-tie" aria-hidden="true"></i> <span {{ $course->translationAttributes('course_instructor') }}>{{ $course->course_instructor }}</span></span>
                     <span><i class="far fa-clock" aria-hidden="true"></i> {{ $course->durationLabel() }}</span>
                     <span><i class="fas fa-tag" aria-hidden="true"></i> ${{ $course->priceLabel() }}</span>
                   </span>

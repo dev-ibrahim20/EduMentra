@@ -57,7 +57,7 @@ class InstructorController extends Controller
 
     public function store(StoreInstructorRequest $request): RedirectResponse
     {
-        $attributes = $request->safe()->only([
+        $attributes = $request->safe()->only([...Instructor::translationColumns(),
             'name',
             'description',
             'specialization',
@@ -103,7 +103,7 @@ class InstructorController extends Controller
         UpdateInstructorRequest $request,
         Instructor $instructor,
     ): RedirectResponse {
-        $attributes = $request->safe()->only([
+        $attributes = $request->safe()->only([...Instructor::translationColumns(),
             'name',
             'description',
             'specialization',
@@ -129,15 +129,24 @@ class InstructorController extends Controller
                 $uploadedPaths,
             );
             $removedCertificateIds = $request->validated('remove_certificates', []);
+            $certificateTranslations = $request->validated('certificate_translations', []);
 
             DB::transaction(function () use (
                 $attributes,
                 $certificates,
                 $removedCertificateIds,
+                $certificateTranslations,
                 $instructor,
                 &$removedCertificatePaths,
             ): void {
                 $instructor->update($attributes);
+
+                foreach ($instructor->certificates()->whereKey(array_keys($certificateTranslations))->get() as $existingCertificate) {
+                    $existingCertificate->update([
+                        'name_ar' => $certificateTranslations[$existingCertificate->id]['name_ar'] ?? null,
+                        'name_zh' => $certificateTranslations[$existingCertificate->id]['name_zh'] ?? null,
+                    ]);
+                }
 
                 if ($removedCertificateIds !== []) {
                     $certificatesToRemove = $instructor->certificates()
@@ -198,9 +207,9 @@ class InstructorController extends Controller
     }
 
     /**
-     * @param  array<int|string, array{name: string, picture: UploadedFile}>  $certificates
+     * @param  array<int|string, array{name: string, name_ar?: string|null, name_zh?: string|null, picture: UploadedFile}>  $certificates
      * @param  array<int, string>  $uploadedPaths
-     * @return array<int, array{name: string, picture: string}>
+     * @return array<int, array{name: string, name_ar: string|null, name_zh: string|null, picture: string}>
      */
     private function storeCertificates(array $certificates, array &$uploadedPaths): array
     {
@@ -211,6 +220,8 @@ class InstructorController extends Controller
             $uploadedPaths[] = $picturePath;
             $storedCertificates[] = [
                 'name' => $certificate['name'],
+                'name_ar' => $certificate['name_ar'] ?? null,
+                'name_zh' => $certificate['name_zh'] ?? null,
                 'picture' => $picturePath,
             ];
         }

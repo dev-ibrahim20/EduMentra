@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -20,6 +21,24 @@ use Illuminate\Support\Str;
 ])]
 class Instructor extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @return list<string>
+     */
+    public static function translatableAttributes(): array
+    {
+        return ['name', 'description', 'specialization', 'title_job', 'language', 'teaching_focus'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function translatableListAttributes(): array
+    {
+        return ['language', 'teaching_focus'];
+    }
+
     protected static function booted(): void
     {
         static::creating(function (Instructor $instructor): void {

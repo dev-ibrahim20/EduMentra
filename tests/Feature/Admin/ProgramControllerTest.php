@@ -116,6 +116,72 @@ class ProgramControllerTest extends TestCase
         Storage::disk('public')->assertMissing($picturePath);
     }
 
+    public function test_admin_can_save_arabic_and_chinese_translations_of_a_program(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.programs.store'), [
+                'name' => 'Web Development',
+                'name_ar' => 'تطوير الويب',
+                'name_zh' => '网页开发',
+                'description' => 'Build websites.',
+                'description_ar' => 'ابنِ المواقع.',
+                'description_zh' => '建设网站。',
+                'tag' => 'Programming',
+                'tag_ar' => 'برمجة',
+                'tag_zh' => '',
+                'picture' => UploadedFile::fake()->image('program.webp', 180, 120),
+            ])
+            ->assertRedirect(route('admin.programs.index'));
+
+        $this->assertDatabaseHas('programs', [
+            'name' => 'Web Development',
+            'name_ar' => 'تطوير الويب',
+            'name_zh' => '网页开发',
+            'description_ar' => 'ابنِ المواقع.',
+            'description_zh' => '建设网站。',
+            'tag_ar' => 'برمجة',
+            'tag_zh' => null,
+        ]);
+    }
+
+    public function test_admin_cannot_save_a_translation_longer_than_the_allowed_length(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.programs.store'), [
+                'name' => 'Web Development',
+                'name_zh' => str_repeat('网', 151),
+                'description' => 'Build websites.',
+                'tag' => 'Programming',
+                'picture' => UploadedFile::fake()->image('program.webp', 180, 120),
+            ])
+            ->assertSessionHasErrors('name_zh');
+
+        $this->assertDatabaseCount('programs', 0);
+    }
+
+    public function test_program_edit_form_shows_saved_translations(): void
+    {
+        $program = Program::create([
+            'name' => 'Web Development',
+            'name_ar' => 'تطوير الويب',
+            'name_zh' => '网页开发',
+            'description' => 'Build websites.',
+            'tag' => 'Programming',
+            'picture' => 'programs/test.webp',
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.programs.edit', $program))
+            ->assertOk()
+            ->assertSee('name="name_ar"', false)
+            ->assertSee('value="تطوير الويب"', false)
+            ->assertSee('value="网页开发"', false);
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      */

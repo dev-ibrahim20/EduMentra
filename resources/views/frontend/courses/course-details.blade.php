@@ -118,7 +118,7 @@
 
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-            <a href="{{ route('frontend.program.show', ['program' => $course->program->id]) }}">{{ $course->program->name }}</a>
+            <a href="{{ route('frontend.program.show', ['program' => $course->program->id]) }}" {{ $course->program->translationAttributes('name') }}>{{ $course->program->name }}</a>
 
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
@@ -140,7 +140,7 @@
                          fetchpriority="high"
                          decoding="async">
 
-                    <span class="course-image-label">{{ $course->program->tag ?: $course->program->name }}</span>
+                    <span class="course-image-label" {{ $course->program->translationAttributes('tag') }}>{{ $course->program->tag }}</span>
 
                 </div>
 
@@ -149,12 +149,12 @@
 
                     <div class="course-details-eyebrow">
                         <span></span>
-                        <p>{{ $course->program->tag ?: 'EduMentra' }}</p>
+                        <p {{ $course->program->translationAttributes('tag') }}>{{ $course->program->tag }}</p>
                     </div>
 
-                    <h1>{{ $course->program->name }}</h1>
+                    <h1 {{ $course->program->translationAttributes('name') }}>{{ $course->program->name }}</h1>
 
-                    <p class="course-details-short">{{ $course->program->description }}</p>
+                    <p class="course-details-short" {{ $course->program->translationAttributes('description') }}>{{ $course->program->description }}</p>
 
                 </div>
 
@@ -172,7 +172,7 @@
                         <h2 data-en="About This Course" data-ar="عن هذه الدورة" data-zh="关于本课程">About This Course</h2>
                     </div>
 
-                    <p style="white-space: pre-line;">{{ $course->second_description }}</p>
+                    <p style="white-space: pre-line;" {{ $course->translationAttributes('second_description') }}>{{ $course->second_description }}</p>
 
                 </div>
 
@@ -191,10 +191,10 @@
                     </div>
 
                     <ul class="course-outcomes-list">
-                        @foreach($course->features as $feature)
+                        @foreach($course->translatedListItems('features') as $feature)
                         <li>
                             <i class="fas fa-check" aria-hidden="true"></i>
-                            <span>{{ $feature }}</span>
+                            <span {{ \App\Models\ProgramDetail::translationDataAttributes($feature) }}>{{ $feature['en'] }}</span>
                         </li>
                         @endforeach
                     </ul>
@@ -240,7 +240,7 @@
                         </span>
                         <div>
                             <small data-en="Course Instructor" data-ar="مدرس الدورة" data-zh="课程教师">Course Instructor</small>
-                            <strong>{{ $course->course_instructor }}</strong>
+                            <strong {{ $course->translationAttributes('course_instructor') }}>{{ $course->course_instructor }}</strong>
                         </div>
                     </div>
 

@@ -93,6 +93,14 @@
             </div>
         </div>
 
+        @include('admin.partials.translation-fields', ['model' => $event, 'fields' => [
+            ['name' => 'name', 'label' => 'اسم الفعالية', 'max' => 150],
+            ['name' => 'title', 'label' => 'عنوان الفعالية', 'max' => 200],
+            ['name' => 'location', 'label' => 'مكان الفعالية', 'max' => 255],
+            ['name' => 'description', 'label' => 'الوصف المختصر', 'type' => 'textarea', 'max' => 10000],
+            ['name' => 'second_description', 'label' => 'الوصف التفصيلي', 'type' => 'textarea', 'max' => 20000],
+        ]])
+
         <div class="program-form-actions">
             <a class="program-button program-button-secondary" href="{{ route('admin.events.index') }}">إلغاء</a>
             <button class="program-button program-button-primary" type="submit">{{ $event->exists ? 'حفظ التعديلات' : 'إضافة الفعالية' }}</button>

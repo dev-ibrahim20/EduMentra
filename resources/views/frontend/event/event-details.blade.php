@@ -157,7 +157,7 @@
 
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-            <span aria-current="page">{{ $event->title }}</span>
+            <span aria-current="page" {{ $event->translationAttributes('title') }}>{{ $event->title }}</span>
 
         </nav>
 
@@ -176,9 +176,9 @@
 
             </div>
 
-            <h1>{{ $event->title }}</h1>
+            <h1 {{ $event->translationAttributes('title') }}>{{ $event->title }}</h1>
 
-            <p>{{ $event->description }}</p>
+            <p {{ $event->translationAttributes('description') }}>{{ $event->description }}</p>
 
         </div>
 
@@ -207,7 +207,7 @@
                     </div>
                     @endif
 
-                    <span class="event-image-label">{{ $event->name }}</span>
+                    <span class="event-image-label" {{ $event->translationAttributes('name') }}>{{ $event->name }}</span>
 
                 </div>
 
@@ -221,9 +221,9 @@
                         ABOUT THE EVENT
                     </span>
 
-                    <h2>{{ $event->name }}</h2>
+                    <h2 {{ $event->translationAttributes('name') }}>{{ $event->name }}</h2>
                     @if (filled($event->second_description))
-                        <p>{{ $event->second_description }}</p>
+                        <p {{ $event->translationAttributes('second_description') }}>{{ $event->second_description }}</p>
                     @else
                         <p class="event-empty-content"
                            data-en="Detailed information is not available yet."
@@ -436,7 +436,7 @@
                                 Location
                             </span>
 
-                            <strong>{{ $event->location }}</strong>
+                            <strong {{ $event->translationAttributes('location') }}>{{ $event->location }}</strong>
                         </div>
 
                     </div>
@@ -455,7 +455,7 @@
                                 Event Type
                             </span>
 
-                            <strong>{{ $event->name }}</strong>
+                            <strong {{ $event->translationAttributes('name') }}>{{ $event->name }}</strong>
                         </div>
 
                     </div>

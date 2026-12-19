@@ -58,6 +58,12 @@
             </div>
         </div>
 
+        @include('admin.partials.translation-fields', ['model' => $program, 'fields' => [
+            ['name' => 'name', 'label' => 'اسم البرنامج', 'max' => 150],
+            ['name' => 'tag', 'label' => 'التصنيف', 'max' => 80],
+            ['name' => 'description', 'label' => 'وصف البرنامج', 'type' => 'textarea', 'max' => 10000],
+        ]])
+
         <div class="program-form-actions">
             <a class="program-button program-button-secondary" href="{{ route('admin.programs.index') }}">إلغاء</a>
             <button class="program-button program-button-primary" type="submit">{{ $program->exists ? 'حفظ التعديلات' : 'إضافة البرنامج' }}</button>

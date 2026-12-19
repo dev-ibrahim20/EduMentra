@@ -2,11 +2,19 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesTranslations;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreInstructorRequest extends FormRequest
 {
+    use ValidatesTranslations;
+
+    protected function prepareForValidation(): void
+    {
+        $this->splitTranslatedLists(['language', 'teaching_focus']);
+    }
+
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -18,6 +26,7 @@ class StoreInstructorRequest extends FormRequest
     public function rules(): array
     {
         return [
+            ...$this->translationRules(['name' => 150, 'description' => 10000, 'specialization' => 150, 'title_job' => 150], ['language' => 80, 'teaching_focus' => 150]),
             'name' => ['required', 'string', 'max:150'],
             'description' => ['required', 'string', 'max:10000'],
             'specialization' => ['required', 'string', 'max:150'],
@@ -37,8 +46,10 @@ class StoreInstructorRequest extends FormRequest
             'teaching_focus.*' => ['required', 'string', 'max:150', 'distinct'],
             'experience' => ['required', 'integer', 'min:0', 'max:80'],
             'certificates' => ['nullable', 'array'],
-            'certificates.*' => ['required', 'array:name,picture'],
+            'certificates.*' => ['required', 'array:name,name_ar,name_zh,picture'],
             'certificates.*.name' => ['required', 'string', 'max:200'],
+            'certificates.*.name_ar' => ['nullable', 'string', 'max:200'],
+            'certificates.*.name_zh' => ['nullable', 'string', 'max:200'],
             'certificates.*.picture' => [
                 'required',
                 'image',
@@ -56,6 +67,7 @@ class StoreInstructorRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            ...$this->translationAttributeNames(['name' => 'اسم المدرب', 'description' => 'الوصف', 'specialization' => 'التخصص', 'title_job' => 'المسمى الوظيفي', 'language' => 'اللغات', 'teaching_focus' => 'مجالات التركيز']),
             'name' => 'اسم المدرب',
             'description' => 'الوصف',
             'specialization' => 'التخصص',
@@ -68,6 +80,8 @@ class StoreInstructorRequest extends FormRequest
             'teaching_focus.*' => 'مجال التركيز',
             'experience' => 'سنوات الخبرة',
             'certificates.*.name' => 'اسم الشهادة',
+            'certificates.*.name_ar' => 'اسم الشهادة (بالعربية)',
+            'certificates.*.name_zh' => 'اسم الشهادة (بالصينية)',
             'certificates.*.picture' => 'صورة الشهادة',
         ];
     }

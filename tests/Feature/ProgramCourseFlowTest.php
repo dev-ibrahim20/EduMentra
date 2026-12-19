@@ -30,6 +30,44 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee(route('frontend.program.courses', ['program' => $program->id]), false);
     }
 
+    public function test_program_page_outputs_each_language_and_falls_back_to_english(): void
+    {
+        $program = $this->createProgram([
+            'name_ar' => 'أساسيات تطوير الويب',
+            'name_zh' => '网页开发基础',
+            'description_ar' => 'تعلم بناء المواقع.',
+        ]);
+
+        $this->get(route('frontend.program.show', ['program' => $program->id]))
+            ->assertOk()
+            ->assertSee('data-en="Web Development Basics" data-ar="أساسيات تطوير الويب" data-zh="网页开发基础"', false)
+            ->assertSee('data-en="Learn to build websites." data-ar="تعلم بناء المواقع." data-zh="Learn to build websites."', false);
+    }
+
+    public function test_translated_content_is_escaped_so_the_language_switcher_shows_it_as_text(): void
+    {
+        $program = $this->createProgram(['name_ar' => '<script>alert(1)</script>']);
+
+        $this->get(route('frontend.program.show', ['program' => $program->id]))
+            ->assertOk()
+            ->assertSee('data-ar="&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;"', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
+    }
+
+    public function test_course_details_page_outputs_translated_features_matched_by_position(): void
+    {
+        $course = $this->createCourse($this->createProgram(), [
+            'features' => ['HTML fundamentals', 'CSS layouts'],
+            'features_ar' => ['أساسيات HTML'],
+            'features_zh' => [null, 'CSS 布局'],
+        ]);
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSee('data-en="HTML fundamentals" data-ar="أساسيات HTML" data-zh="HTML fundamentals"', false)
+            ->assertSee('data-en="CSS layouts" data-ar="CSS layouts" data-zh="CSS 布局"', false);
+    }
+
     public function test_program_courses_page_lists_only_that_programs_courses(): void
     {
         $program = $this->createProgram();
@@ -55,6 +93,27 @@ class ProgramCourseFlowTest extends TestCase
         $this->get(route('frontend.program.courses', ['program' => $program->id]))
             ->assertOk()
             ->assertSee('No courses are available in this program yet.');
+    }
+
+    public function test_home_page_learning_paths_show_database_courses_linked_to_their_details(): void
+    {
+        $course = $this->createCourse($this->createProgram(), ['course_instructor' => 'Ahmed Ali']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Web Development Basics')
+            ->assertSee('Ahmed Ali')
+            ->assertSee(route('frontend.course.show', ['course' => $course->id]), false)
+            ->assertDontSee('No courses are available at the moment.')
+            ->assertDontSee('Modern Standard Arabic language learning');
+    }
+
+    public function test_home_page_learning_paths_show_empty_message_without_courses(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-ar="لا يوجد كورسات حاليًا."', false)
+            ->assertDontSee('Modern Standard Arabic language learning');
     }
 
     public function test_courses_page_links_each_course_to_its_details(): void

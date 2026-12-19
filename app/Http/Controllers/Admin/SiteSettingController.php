@@ -28,7 +28,7 @@ class SiteSettingController extends Controller
         $siteSetting = SiteSetting::query()
             ->where('setting_key', 'general')
             ->firstOrNew(['setting_key' => 'general']);
-        $attributes = $request->safe()->only([
+        $attributes = $request->safe()->only([...SiteSetting::translationColumns(),
             'address',
             'phone',
             'gmail',

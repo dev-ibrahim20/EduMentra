@@ -22,6 +22,11 @@ class UpdateInstructorRequest extends StoreInstructorRequest
                 ->where('instructor_id', $this->route('instructor')?->id),
         ];
 
+        $rules['certificate_translations'] = ['nullable', 'array'];
+        $rules['certificate_translations.*'] = ['array:name_ar,name_zh'];
+        $rules['certificate_translations.*.name_ar'] = ['nullable', 'string', 'max:200'];
+        $rules['certificate_translations.*.name_zh'] = ['nullable', 'string', 'max:200'];
+
         return $rules;
     }
 

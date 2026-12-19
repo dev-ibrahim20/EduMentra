@@ -4,9 +4,9 @@
         : Vite::asset('resources/images/program-1.jpg');
 
     $programFeatures = $program->programDetails
-        ->flatMap(fn ($course) => $course->features ?? [])
-        ->filter()
-        ->unique()
+        ->flatMap(fn ($course) => $course->translatedListItems('features'))
+        ->filter(fn (array $feature): bool => filled($feature['en']))
+        ->unique('en')
         ->take(3)
         ->values();
 @endphp
@@ -71,17 +71,17 @@
                         <i class="fas fa-chevron-right" aria-hidden="true"></i>
                         <a href="{{ route('home') }}#programs" data-en="Programs" data-ar="البرامج" data-zh="课程项目">Programs</a>
                         <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                        <span aria-current="page">{{ $program->name }}</span>
+                        <span aria-current="page" {{ $program->translationAttributes('name') }}>{{ $program->name }}</span>
                     </nav>
 
                     <div class="onsite-hero-eyebrow">
                         <span aria-hidden="true"></span>
-                        <p>{{ $program->tag ?: 'EduMentra' }}</p>
+                        <p {{ $program->translationAttributes('tag') }}>{{ $program->tag }}</p>
                     </div>
 
-                    <h1 id="programHeroTitle">{{ $program->name }}</h1>
+                    <h1 id="programHeroTitle" {{ $program->translationAttributes('name') }}>{{ $program->name }}</h1>
 
-                    <p class="online-hero-description">{{ $program->description }}</p>
+                    <p class="online-hero-description" {{ $program->translationAttributes('description') }}>{{ $program->description }}</p>
 
                     <div class="online-hero-actions">
                         <a href="{{ route('frontend.program.courses', ['program' => $program->id]) }}" class="online-hero-primary-btn">
@@ -127,9 +127,9 @@
                             <p data-en="ABOUT THE PROGRAM" data-ar="عن البرنامج" data-zh="关于课程项目">ABOUT THE PROGRAM</p>
                         </div>
 
-                        <h2 id="programAboutTitle">{{ $program->name }}</h2>
+                        <h2 id="programAboutTitle" {{ $program->translationAttributes('name') }}>{{ $program->name }}</h2>
 
-                        <p class="online-learning-description">{{ $program->description }}</p>
+                        <p class="online-learning-description" {{ $program->translationAttributes('description') }}>{{ $program->description }}</p>
 
                         @if($programFeatures->isNotEmpty())
                         <div class="onsite-lesson-steps">
@@ -137,7 +137,7 @@
                             <div class="onsite-lesson-step">
                                 <div class="onsite-step-number" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
                                 <div class="onsite-step-content">
-                                    <h3>{{ $feature }}</h3>
+                                    <h3 {{ \App\Models\ProgramDetail::translationDataAttributes($feature) }}>{{ $feature['en'] }}</h3>
                                 </div>
                             </div>
                             @endforeach

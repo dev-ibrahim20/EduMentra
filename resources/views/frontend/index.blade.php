@@ -643,11 +643,11 @@
 
                     <div class="program-content">
 
-                        <span class="program-category">{{ $program->tag }}</span>
+                        <span class="program-category" {{ $program->translationAttributes('tag') }}>{{ $program->tag }}</span>
 
-                        <h3>{{ $program->name }}</h3>
+                        <h3 {{ $program->translationAttributes('name') }}>{{ $program->name }}</h3>
 
-                        <p>{{ $program->description }}</p>
+                        <p {{ $program->translationAttributes('description') }}>{{ $program->description }}</p>
 
 
                         <a href="{{ route('frontend.courses') }}" class="program-link">
@@ -710,7 +710,7 @@
             </div>
 
             <h2 data-en="Find Your Arabic Learning Path"
-                data-ar="اكتشف مسارك المناسب لتعلم العربية"
+                data-ar="اكتشف مسارك المناسب للتعلم"
                 data-zh="找到适合您的阿拉伯语学习路径">
                 Find Your Arabic Learning Path
             </h2>
@@ -730,411 +730,250 @@
 
          <div class="row g-4">
 
-            @if ($courses->isNotEmpty())
-                @foreach ($courses as $course)
-                    <div class="col-lg-6 col-md-6">
-                        <div class="learning-path-card">
-                            <div class="learning-path-image">
-                                <img src="{{ asset('storage/'.$course->program->picture) }}"
-                                     alt="{{ $course->program->name }}">
+            @forelse ($courses as $course)
+                <div class="col-lg-6 col-md-6">
+                    <div class="learning-path-card">
+                        <div class="learning-path-image">
+                            <img src="{{ $course->program->picture ? asset('storage/'.$course->program->picture) : Vite::asset('resources/images/path-1.jpg') }}"
+                                 alt="{{ $course->program->name }}">
 
-                                <span class="learning-path-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                <div class="learning-path-image-overlay"></div>
+                            <span class="learning-path-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <div class="learning-path-image-overlay"></div>
 
-                                <span class="learning-path-tag">
-                                    {{ $course->program->tag }}
+                            <span class="learning-path-tag" {{ $course->program->translationAttributes('tag') }}>{{ $course->program->tag }}</span>
+                        </div>
+
+                        <div class="learning-path-content">
+                            <div class="learning-path-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+
+                            <h3 {{ $course->program->translationAttributes('name') }}>{{ $course->program->name }}</h3>
+                            <p {{ $course->translationAttributes('second_description', 180) }}>{{ \Illuminate\Support\Str::limit($course->second_description, 180) }}</p>
+
+                            <div class="learning-path-meta">
+                                <span>
+                                    <i class="fas fa-graduation-cap"></i>
+                                    {{ $course->number_of_levels }}
+                                    <span data-en="Levels" data-ar="مستويات" data-zh="个级别">Levels</span>
+                                </span>
+
+                                <span>
+                                    <i class="fas fa-clock"></i>
+                                    {{ $course->durationLabel() }}
+                                </span>
+
+                                <span>
+                                    <i class="fas fa-user-tie"></i>
+                                    <span {{ $course->translationAttributes('course_instructor') }}>{{ $course->course_instructor }}</span>
                                 </span>
                             </div>
 
-                            <div class="learning-path-content">
-                                <div class="learning-path-icon">
-                                    <i class="fas fa-book-open"></i>
-                                </div>
-
-                                <h3>{{ $course->program->name }}</h3>
-                                <p>{{ $course->second_description }}</p>
-
-                                <div class="learning-path-meta">
-                                    <span>
-                                        <i class="fas fa-graduation-cap"></i>
-                                        {{ $course->number_of_levels }} مستويات
-                                    </span>
-
-                                    <span>
-                                        <i class="fas fa-clock"></i>
-                                        {{ $course->durationLabel() }}
-                                    </span>
-                                </div>
-
-                                <a href="{{ route('frontend.courses') }}" class="learning-path-btn">
-                                    <span>اكتشف الكورس</span>
-                                    <i class="fas fa-arrow-right"></i>
-                                </a>
-                            </div>
+                            <a href="{{ route('frontend.course.show', ['course' => $course->id]) }}" class="learning-path-btn">
+                                <span data-en="Explore Course" data-ar="اكتشف الكورس" data-zh="了解课程">Explore Course</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
-                @endforeach
-            @else
+                </div>
+            @empty
+                <div class="col-12">
+                    <div class="courses-empty-state" role="status">
+                        <span class="courses-empty-ring courses-empty-ring-one" aria-hidden="true"></span>
+                        <span class="courses-empty-ring courses-empty-ring-two" aria-hidden="true"></span>
 
-             <div class="col-lg-6 col-md-6">
-
-                <div class="learning-path-card">
-
-                    <div class="learning-path-image">
-
-                        <img src="{{ Vite::asset('resources/images/path-1.jpg') }}"
-                             alt="Modern Standard Arabic language learning">
-
-                        <span class="learning-path-number">01</span>
-
-                        <div class="learning-path-image-overlay"></div>
-
-                        <span class="learning-path-tag"
-                              data-en="FOUNDATION & FLUENCY"
-                              data-ar="التأسيس والطلاقة"
-                              data-zh="基础与流利表达">
-                            FOUNDATION & FLUENCY
-                        </span>
-                    </div>
-
-
-                    <div class="learning-path-content">
-
-                        <div class="learning-path-icon">
+                        <div class="courses-empty-icon" aria-hidden="true">
                             <i class="fas fa-book-open"></i>
+                            <span class="courses-empty-icon-badge"><i class="fas fa-hourglass-half"></i></span>
                         </div>
 
-                        <h3 data-en="Modern Standard Arabic"
-                            data-ar="العربية الفصحى الحديثة"
-                            data-zh="现代标准阿拉伯语">
-                            Modern Standard Arabic
-                        </h3>
-
-                        <p data-en="Build a strong foundation in Arabic through reading, writing, listening, and speaking. Develop the skills you need to understand formal Arabic in education, media, and everyday contexts."
-                           data-ar="ابنِ أساساً قوياً في اللغة العربية من خلال القراءة والكتابة والاستماع والتحدث. طور المهارات اللازمة لفهم العربية الفصحى واستخدامها في التعليم والإعلام ومختلف المواقف."
-                           data-zh="通过阅读、写作、听力和口语建立扎实的阿拉伯语基础，提升在教育、媒体和日常正式场景中理解和使用标准阿拉伯语的能力。">
-
-                            Build a strong foundation in Arabic through
-                            reading, writing, listening, and speaking.
-                            Develop the skills you need to understand
-                            formal Arabic in education, media, and
-                            everyday contexts.
-
-                        </p>
-
-                        <div class="learning-path-meta">
-
-                            <span>
-                                <i class="fas fa-graduation-cap"></i>
-
-                                <span data-en="All Levels"
-                                      data-ar="جميع المستويات"
-                                      data-zh="所有级别">
-                                    All Levels
-                                </span>
-                            </span>
-
-                            <span>
-                                <i class="fas fa-globe"></i>
-
-                                <span data-en="Online & On-site"
-                                      data-ar="أونلاين وحضوري"
-                                      data-zh="在线与线下">
-                                    Online & On-site
-                                </span>
-                            </span>
-
-                        </div>
-
-                        <a href="course-details.html"
-                           class="learning-path-btn">
-                            <span data-en="Explore Course"
-                                  data-ar="اكتشف الكورس"
-                                  data-zh="了解课程">
-                                Explore Course
-                            </span>
- <i class="fas fa-arrow-left"></i>
-
-                            <i class="fas fa-arrow-right"></i>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-             <div class="col-lg-6 col-md-6">
-
-                <div class="learning-path-card">
-
-                    <div class="learning-path-image">
-
-                        <img src="{{ Vite::asset('resources/images/path-2.jpg') }}"
-                             alt="Egyptian Colloquial Arabic learning and Egyptian culture">
-
-                        <span class="learning-path-number">02</span>
-
-                        <div class="learning-path-image-overlay"></div>
-
-                        <span class="learning-path-tag"
-                              data-en="SPEAK LIKE A native"
-                              data-ar="تحدث مثل أهل مصر"
-                              data-zh="像当地人一样交流">
-                            SPEAK LIKE A native
+                        <span class="courses-empty-eyebrow"
+                              data-en="COMING SOON"
+                              data-ar="قريبًا"
+                              data-zh="即将推出">
+                            COMING SOON
                         </span>
 
-                    </div>
-
-
-                    <div class="learning-path-content">
-
-                        <div class="learning-path-icon">
-                            <i class="fas fa-comments"></i>
-                        </div>
-
-                        <h3 data-en="Egyptian Colloquial Arabic"
-                            data-ar="العامية المصرية"
-                            data-zh="埃及阿拉伯语">
-                            Egyptian Colloquial Arabic
+                        <h3 class="courses-empty-title"
+                            data-en="No courses are available at the moment."
+                            data-ar="لا يوجد كورسات حاليًا."
+                            data-zh="目前暂无课程。">
+                            No courses are available at the moment.
                         </h3>
 
-                        <p data-en="Learn the Egyptian dialect and communicate naturally in real-life situations. Practice everyday conversations, useful expressions, and listening skills while discovering Egyptian culture."
-                           data-ar="تعلم اللهجة المصرية وتواصل بطلاقة في مواقف الحياة اليومية. تدرب على المحادثات والتعبيرات الشائعة ومهارات الاستماع، واكتشف الثقافة المصرية."
-                           data-zh="学习埃及方言，在真实生活场景中自然交流。练习日常对话、常用表达和听力技能，同时了解埃及文化。">
-
-                            Learn the Egyptian dialect and communicate
-                            naturally in real-life situations. Practice
-                            everyday conversations, useful expressions,
-                            and listening skills while discovering
-                            Egyptian culture.
-
+                        <p class="courses-empty-text"
+                           data-en="We are preparing new learning paths for you. Contact our team and we will let you know as soon as new courses open."
+                           data-ar="نعمل حاليًا على تجهيز مسارات تعليمية جديدة لك. تواصل مع فريقنا وسنبلغك فور فتح الكورسات الجديدة."
+                           data-zh="我们正在为您准备新的学习路径。请联系我们的团队，新课程开放时我们会第一时间通知您。">
+                            We are preparing new learning paths for you. Contact our team and we will let you know as soon as new courses open.
                         </p>
 
-                        <div class="learning-path-meta">
-
-                            <span>
-                                <i class="fas fa-graduation-cap"></i>
-
-                                <span data-en="All Levels"
-                                      data-ar="جميع المستويات"
-                                      data-zh="所有级别">
-                                    All Levels
-                                </span>
-                            </span>
-
-                            <span>
-                                <i class="fas fa-globe"></i>
-
-                                <span data-en="Online & On-site"
-                                      data-ar="أونلاين وحضوري"
-                                      data-zh="在线与线下">
-                                    Online & On-site
-                                </span>
-                            </span>
-
+                        <div class="courses-empty-actions">
+                            <a href="{{ route('frontend.contact') }}" class="courses-empty-btn courses-empty-btn-primary">
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                <span data-en="Contact Us" data-ar="تواصل معنا" data-zh="联系我们">Contact Us</span>
+                            </a>
+                            <a href="{{ route('frontend.events') }}" class="courses-empty-btn courses-empty-btn-secondary">
+                                <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                                <span data-en="Browse Events" data-ar="تصفح الفعاليات" data-zh="浏览活动">Browse Events</span>
+                            </a>
                         </div>
-
-                        <a href="course-details.html"
-                           class="learning-path-btn">
-                            <span data-en="Explore Course"
-                                  data-ar="اكتشف الكورس"
-                                  data-zh="了解课程">
-                                Explore Course
-                            </span>
- <i class="fas fa-arrow-left"></i>
-
-                            <i class="fas fa-arrow-right"></i>
-
-                        </a>
-
                     </div>
 
+                    <style>
+                        .courses-empty-state {
+                            position: relative;
+                            overflow: hidden;
+                            max-width: 760px;
+                            margin: 0 auto;
+                            padding: 56px 32px 48px;
+                            text-align: center;
+                            background: linear-gradient(160deg, #ffffff 0%, #fbf8f0 100%);
+                            border: 1px solid rgba(201, 162, 83, 0.35);
+                            border-radius: 28px;
+                            box-shadow: 0 24px 60px rgba(6, 55, 47, 0.08);
+                        }
+
+                        .courses-empty-ring {
+                            position: absolute;
+                            border-radius: 50%;
+                            border: 1px solid rgba(201, 162, 83, 0.25);
+                            pointer-events: none;
+                        }
+
+                        .courses-empty-ring-one {
+                            width: 260px;
+                            height: 260px;
+                            top: -120px;
+                            inset-inline-end: -90px;
+                        }
+
+                        .courses-empty-ring-two {
+                            width: 180px;
+                            height: 180px;
+                            bottom: -90px;
+                            inset-inline-start: -60px;
+                            background: rgba(6, 55, 47, 0.03);
+                        }
+
+                        .courses-empty-icon {
+                            position: relative;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 96px;
+                            height: 96px;
+                            margin: 0 auto 22px;
+                            border-radius: 50%;
+                            color: var(--gold, #c9a253);
+                            font-size: 36px;
+                            background: var(--primary, #06372F);
+                            box-shadow: 0 0 0 10px rgba(6, 55, 47, 0.06), 0 16px 30px rgba(6, 55, 47, 0.25);
+                        }
+
+                        .courses-empty-icon-badge {
+                            position: absolute;
+                            bottom: 0;
+                            inset-inline-end: -4px;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 34px;
+                            height: 34px;
+                            border-radius: 50%;
+                            font-size: 14px;
+                            color: var(--primary, #06372F);
+                            background: var(--gold-light, #EBC675);
+                            border: 3px solid #ffffff;
+                        }
+
+                        .courses-empty-eyebrow {
+                            display: inline-block;
+                            margin-bottom: 12px;
+                            padding: 6px 16px;
+                            border-radius: 999px;
+                            font-size: 12px;
+                            font-weight: 700;
+                            letter-spacing: 0.12em;
+                            color: var(--gold, #c9a253);
+                            background: rgba(201, 162, 83, 0.12);
+                        }
+
+                        .courses-empty-title {
+                            margin-bottom: 12px;
+                            font-size: clamp(22px, 3vw, 30px);
+                            font-weight: 800;
+                            color: var(--primary, #06372F);
+                        }
+
+                        .courses-empty-text {
+                            max-width: 520px;
+                            margin: 0 auto 28px;
+                            font-size: 16px;
+                            line-height: 1.8;
+                            color: var(--text, #18352F);
+                            opacity: 0.75;
+                        }
+
+                        .courses-empty-actions {
+                            position: relative;
+                            display: flex;
+                            flex-wrap: wrap;
+                            justify-content: center;
+                            gap: 12px;
+                        }
+
+                        .courses-empty-btn {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 10px;
+                            padding: 13px 26px;
+                            border-radius: 999px;
+                            font-size: 15px;
+                            font-weight: 700;
+                            text-decoration: none;
+                            transition: var(--transition, all .35s ease);
+                        }
+
+                        .courses-empty-btn-primary {
+                            color: #ffffff;
+                            background: var(--primary, #06372F);
+                            box-shadow: 0 10px 24px rgba(6, 55, 47, 0.22);
+                        }
+
+                        .courses-empty-btn-primary:hover {
+                            color: var(--primary, #06372F);
+                            background: var(--gold, #c9a253);
+                            transform: translateY(-2px);
+                        }
+
+                        .courses-empty-btn-secondary {
+                            color: var(--primary, #06372F);
+                            background: transparent;
+                            border: 1.5px solid rgba(6, 55, 47, 0.25);
+                        }
+
+                        .courses-empty-btn-secondary:hover {
+                            color: var(--primary, #06372F);
+                            border-color: var(--gold, #c9a253);
+                            background: rgba(201, 162, 83, 0.1);
+                            transform: translateY(-2px);
+                        }
+
+                        @media (max-width: 575.98px) {
+                            .courses-empty-state {
+                                padding: 44px 20px 36px;
+                                border-radius: 22px;
+                            }
+
+                            .courses-empty-btn {
+                                width: 100%;
+                                justify-content: center;
+                            }
+                        }
+                    </style>
                 </div>
-
-            </div>
-
-
-             <div class="col-lg-6 col-md-6">
-
-                <div class="learning-path-card">
-
-                    <div class="learning-path-image">
-
-                        <img src="{{ Vite::asset('resources/images/path-3.jpg') }}"
-                             alt="Quran recitation and Tajweed learning">
-
-                        <span class="learning-path-number">03</span>
-
-                        <div class="learning-path-image-overlay"></div>
-
-                        <span class="learning-path-tag"
-                              data-en="RECITATION & PRONUNCIATION"
-                              data-ar="التلاوة وأحكام التجويد"
-                              data-zh="诵读与发音">
-                            RECITATION & PRONUNCIATION
-                        </span>
-
-                    </div>
-
-
-                    <div class="learning-path-content">
-
-                        <div class="learning-path-icon">
-                            <i class="fas fa-book-quran"></i>
-                        </div>
-
-                        <h3 data-en="Quran & Tajweed"
-                            data-ar="القرآن الكريم والتجويد"
-                            data-zh="古兰经与诵读规则">
-                            Quran & Tajweed
-                        </h3>
-
-                        <p data-en="Develop your Quran recitation skills through guided learning focused on pronunciation, articulation points, and the fundamentals of Tajweed, at a pace that suits your level."
-                           data-ar="طور مهاراتك في تلاوة القرآن الكريم من خلال تعلم موجه يركز على النطق الصحيح ومخارج الحروف وأساسيات أحكام التجويد، وفقاً لمستواك وسرعتك في التعلم."
-                           data-zh="通过有指导的学习提升古兰经诵读能力，重点掌握正确发音、发音部位和泰吉威德基础知识，并根据您的水平安排学习进度。">
-
-                            Develop your Quran recitation skills through
-                            guided learning focused on pronunciation,
-                            articulation points, and the fundamentals
-                            of Tajweed, at a pace that suits your level.
-
-                        </p>
-
-                        <div class="learning-path-meta">
-
-                            <span>
-                                <i class="fas fa-graduation-cap"></i>
-
-                                <span data-en="Beginner Friendly"
-                                      data-ar="مناسب للمبتدئين"
-                                      data-zh="适合初学者">
-                                    Beginner Friendly
-                                </span>
-                            </span>
-
-                             <span>
-                                <i class="fas fa-globe"></i>
-
-                                <span data-en="Online & On-site"
-                                      data-ar="أونلاين وحضوري"
-                                      data-zh="在线与线下">
-                                    Online & On-site
-                                </span>
-                            </span>
-
-                        </div>
-
-                        <a href="course-details.html"
-                           class="learning-path-btn">
-                            <span data-en="Explore Course"
-                                  data-ar="اكتشف الكورس"
-                                  data-zh="了解课程">
-                                Explore Course
-                            </span>
- <i class="fas fa-arrow-left"></i>
-
-                            <i class="fas fa-arrow-right"></i>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-             <div class="col-lg-6 col-md-6">
-
-                <div class="learning-path-card">
-
-                    <div class="learning-path-image">
-
-                        <img src="{{ Vite::asset('resources/images/path-4.jpg') }}"
-                             alt="Professional Arabic communication in a business environment">
-
-                        <span class="learning-path-number">04</span>
-
-                        <div class="learning-path-image-overlay"></div>
-
-                        <span class="learning-path-tag"
-                              data-en="ARABIC FOR PROFESSIONALS"
-                              data-ar="العربية للمهنيين"
-                              data-zh="职场阿拉伯语">
-                            ARABIC FOR PROFESSIONALS
-                        </span>
-
-                    </div>
-
-
-                    <div class="learning-path-content">
-
-                        <div class="learning-path-icon">
-                            <i class="fas fa-briefcase"></i>
-                        </div>
-
-                        <h3 data-en="Business Arabic"
-                            data-ar="العربية للأعمال"
-                            data-zh="商务阿拉伯语">
-                            Business Arabic
-                        </h3>
-
-                        <p data-en="Explore Arabic communication in professional settings, including workplace vocabulary, business conversations, formal expressions, and practical language skills for professional interactions."
-                           data-ar="اكتشف استخدام اللغة العربية في بيئة العمل، بما يشمل مفردات الأعمال والمحادثات المهنية والتعبيرات الرسمية والمهارات اللغوية العملية للتواصل في المجال المهني."
-                           data-zh="探索职场中的阿拉伯语交流，包括工作场所词汇、商务对话、正式表达以及专业沟通所需的实用语言技能。">
-
-                            Explore Arabic communication in professional
-                            settings, including workplace vocabulary,
-                            business conversations, formal expressions,
-                            and practical language skills for professional
-                            interactions.
-
-                        </p>
-
-                        <div class="learning-path-meta">
-
-                            <span>
-                                <i class="fas fa-graduation-cap"></i>
-
-                                <span data-en="Professional Focus"
-                                      data-ar="تركيز مهني"
-                                      data-zh="职业导向">
-                                    Professional Focus
-                                </span>
-                            </span>
-
-                            <span>
-                                <i class="fas fa-globe"></i>
-
-                                <span data-en="Online & On-site"
-                                      data-ar="أونلاين وحضوري"
-                                      data-zh="在线与线下">
-                                    Online & On-site
-                                </span>
-                            </span>
-                        </div>
-
-                        <a href="course-details.html"
-                           class="learning-path-btn">
-
-                            <span data-en="Explore Course"
-                                  data-ar="اكتشف الكورس"
-                                  data-zh="了解课程">
-                                Explore Course
-                            </span>
-                            <i class="fas fa-arrow-left"></i>
-                            <i class="fas fa-arrow-right"></i>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-                @endif
+            @endforelse
             </div>
 
         </div>
@@ -1913,7 +1752,7 @@
                                 </div>
                             </div>
 
-                            <p class="testimonial-text">{{ $customerReview->comment }}</p>
+                            <p class="testimonial-text" {{ $customerReview->translationAttributes('comment') }}>{{ $customerReview->comment }}</p>
 
                             <div class="testimonial-divider"></div>
 
@@ -1923,8 +1762,8 @@
                                 </div>
 
                                 <div class="author-info">
-                                    <h4>{{ $customerReview->name }}</h4>
-                                    <span>{{ $customerReview->system_type }}</span>
+                                    <h4 {{ $customerReview->translationAttributes('name') }}>{{ $customerReview->name }}</h4>
+                                    <span {{ $customerReview->translationAttributes('system_type') }}>{{ $customerReview->system_type }}</span>
                                 </div>
 
                                 <div class="author-location">
@@ -2127,7 +1966,7 @@
                             FULL ADDRESS
                         </span>
 
-                        <p>{{ $siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt' }}</p>
+                        <p @if ($siteSetting) {{ $siteSetting->translationAttributes('address') }} @endif>{{ $siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt' }}</p>
                     </div>
 
                 </div>

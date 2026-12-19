@@ -50,9 +50,7 @@
                             <li>
                                 <a href="{{ route('frontend.program.show', ['program' => $program->id]) }}"
                                     class="dropdown-item"
-                                    data-en="{{ $program->name }}"
-                                    data-ar="{{ $program->name }}"
-                                    data-zh="{{ $program->name }}">
+                                    {{ $program->translationAttributes('name') }}>
                                     {{ $program->name }}
                                 </a>
                             </li>

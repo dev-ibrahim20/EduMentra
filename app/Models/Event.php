@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -22,6 +23,16 @@ use Illuminate\Support\Str;
 ])]
 class Event extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @return list<string>
+     */
+    public static function translatableAttributes(): array
+    {
+        return ['name', 'title', 'description', 'second_description', 'location'];
+    }
+
     protected static function booted(): void
     {
         static::creating(function (Event $event): void {

@@ -50,7 +50,7 @@ class CustomerReviewController extends Controller
 
     public function store(StoreCustomerReviewRequest $request): RedirectResponse
     {
-        $attributes = $request->safe()->only(['name', 'comment', 'system_type']);
+        $attributes = $request->safe()->only([...CustomerReview::translationColumns(), 'name', 'comment', 'system_type']);
         $image = $request->file('image');
         $attributes['image_path'] = $image instanceof UploadedFile
             ? $this->storeImage($image)
@@ -72,7 +72,7 @@ class CustomerReviewController extends Controller
         UpdateCustomerReviewRequest $request,
         CustomerReview $customerReview,
     ): RedirectResponse {
-        $attributes = $request->safe()->only(['name', 'comment', 'system_type']);
+        $attributes = $request->safe()->only([...CustomerReview::translationColumns(), 'name', 'comment', 'system_type']);
         $previousImagePath = $customerReview->image_path;
         $image = $request->file('image');
 

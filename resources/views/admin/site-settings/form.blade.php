@@ -68,6 +68,10 @@
             </div>
         </div>
 
+        @include('admin.partials.translation-fields', ['model' => $siteSetting, 'fields' => [
+            ['name' => 'address', 'label' => 'العنوان', 'type' => 'textarea', 'max' => 2000],
+        ]])
+
         <div class="program-form-actions">
             <button class="program-button program-button-primary" type="submit">حفظ الإعدادات</button>
         </div>

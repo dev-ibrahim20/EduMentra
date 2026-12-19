@@ -158,6 +158,31 @@ class ProgramDetailControllerTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false);
     }
 
+    public function test_admin_can_save_translated_features_one_per_line_aligned_with_english_features(): void
+    {
+        $program = $this->createProgram();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.courses.store'), $this->courseAttributes([
+                'program_id' => $program->id,
+                'features' => ['Practical training', 'Final project'],
+                'features_ar' => "تدريب عملي\r\nمشروع نهائي\n",
+                'features_zh' => "-\n最终项目",
+                'course_instructor_ar' => 'مدرب',
+            ]))
+            ->assertRedirect(route('admin.courses.index', ['program_id' => $program->id]));
+
+        $course = $program->programDetails()->firstOrFail();
+
+        $this->assertSame(['تدريب عملي', 'مشروع نهائي'], $course->features_ar);
+        $this->assertSame(['', '最终项目'], $course->features_zh);
+        $this->assertSame('مدرب', $course->course_instructor_ar);
+        $this->assertSame([
+            ['en' => 'Practical training', 'ar' => 'تدريب عملي', 'zh' => 'Practical training'],
+            ['en' => 'Final project', 'ar' => 'مشروع نهائي', 'zh' => '最终项目'],
+        ], $course->translatedListItems('features'));
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      */

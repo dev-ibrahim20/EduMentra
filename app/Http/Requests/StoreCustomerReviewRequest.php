@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesTranslations;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCustomerReviewRequest extends FormRequest
 {
+    use ValidatesTranslations;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -23,6 +26,7 @@ class StoreCustomerReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
+            ...$this->translationRules(['name' => 150, 'comment' => 5000, 'system_type' => 100]),
             'name' => ['required', 'string', 'max:150'],
             'comment' => ['required', 'string', 'max:5000'],
             'system_type' => ['required', 'string', 'max:100'],
@@ -43,6 +47,7 @@ class StoreCustomerReviewRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            ...$this->translationAttributeNames(['name' => 'الاسم', 'comment' => 'التعليق', 'system_type' => 'نوع النظام']),
             'name' => 'الاسم',
             'comment' => 'التعليق',
             'system_type' => 'نوع النظام',

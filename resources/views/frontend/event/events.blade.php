@@ -218,7 +218,7 @@
                     </div>
                   @endif
                   <span class="event-week">{{ $event->date?->format('d/m/Y') }}</span>
-                  <span class="event-category">{{ $event->location }}</span>
+                  <span class="event-category" {{ $event->translationAttributes('location') }}>{{ $event->location }}</span>
                 </div>
                 <div class="event-content">
                   <div class="event-meta">
@@ -231,11 +231,11 @@
                       <span>{{ $event->event_time }}</span>
                     </span>
                   </div>
-                  <h3>{{ $event->title ?: $event->name }}</h3>
-                  <p>{{ $event->description }}</p>
+                  <h3 {{ $event->translationAttributes('title') }}>{{ $event->title }}</h3>
+                  <p {{ $event->translationAttributes('description') }}>{{ $event->description }}</p>
                   <div class="event-location">
                     <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                    <span>{{ $event->location }}</span>
+                    <span {{ $event->translationAttributes('location') }}>{{ $event->location }}</span>
                   </div>
                   <a href="{{ route('frontend.event-details', ['event' => $event->slug]) }}" class="event-card-btn">
                     <span>عرض التفاصيل</span>

@@ -2,12 +2,15 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesTranslations;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateSiteSettingRequest extends FormRequest
 {
+    use ValidatesTranslations;
+
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -23,6 +26,7 @@ class UpdateSiteSettingRequest extends FormRequest
             ->exists();
 
         return [
+            ...$this->translationRules(['address' => 2000]),
             'video' => [
                 Rule::requiredIf(! $settingsExist),
                 'nullable',
@@ -45,6 +49,7 @@ class UpdateSiteSettingRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            ...$this->translationAttributeNames(['address' => 'العنوان']),
             'video' => 'الفيديو',
             'address' => 'العنوان',
             'phone' => 'رقم الهاتف',

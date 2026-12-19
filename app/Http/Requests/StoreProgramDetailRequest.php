@@ -2,11 +2,19 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesTranslations;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreProgramDetailRequest extends FormRequest
 {
+    use ValidatesTranslations;
+
+    protected function prepareForValidation(): void
+    {
+        $this->splitTranslatedLists(['features']);
+    }
+
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -18,6 +26,7 @@ class StoreProgramDetailRequest extends FormRequest
     public function rules(): array
     {
         return [
+            ...$this->translationRules(['course_instructor' => 150, 'second_description' => 20000], ['features' => 255]),
             'program_id' => ['required', 'integer', 'exists:programs,id'],
             'programming_duration' => ['required', 'numeric', 'gt:0', 'max:999999.99'],
             'duration_unit' => ['required', 'in:hours,days,months'],
@@ -36,6 +45,7 @@ class StoreProgramDetailRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            ...$this->translationAttributeNames(['course_instructor' => 'اسم المدرب', 'second_description' => 'الوصف التفصيلي', 'features' => 'مميزات الكورس']),
             'program_id' => 'البرنامج',
             'programming_duration' => 'مدة الكورس',
             'duration_unit' => 'وحدة المدة',

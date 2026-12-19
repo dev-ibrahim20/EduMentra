@@ -111,6 +111,12 @@
                 </div>
             </div>
 
+            @include('admin.partials.translation-fields', ['model' => $customerReview, 'gridClass' => 'review-form-grid', 'fieldClass' => 'review-field', 'wideClass' => 'review-field-wide', 'errorClass' => 'review-error', 'fields' => [
+            ['name' => 'name', 'label' => 'اسم العميل', 'max' => 150],
+            ['name' => 'system_type', 'label' => 'النظام المستخدم', 'max' => 100],
+            ['name' => 'comment', 'label' => 'نص الرأي', 'type' => 'textarea', 'max' => 5000],
+        ]])
+
             <div class="review-form-actions">
                 <a class="review-button review-button-secondary" href="{{ route('admin.customer-reviews.index') }}">إلغاء</a>
                 <button class="review-button review-button-primary" type="submit">

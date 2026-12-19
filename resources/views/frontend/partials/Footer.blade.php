@@ -121,7 +121,7 @@
 
                 <div class="footer-contact-item">
                     <i class="fas fa-map-marker-alt"></i>
-                    <p>{{ $siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt' }}</p>
+                    <p @if ($siteSetting) {{ $siteSetting->translationAttributes('address') }} @endif>{{ $siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt' }}</p>
                 </div>
 
                 <div class="footer-contact-item">

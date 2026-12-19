@@ -101,6 +101,12 @@
             </div>
         </div>
 
+        @include('admin.partials.translation-fields', ['model' => $programDetail, 'fields' => [
+            ['name' => 'course_instructor', 'label' => 'اسم المدرب', 'max' => 150],
+            ['name' => 'second_description', 'label' => 'الوصف التفصيلي', 'type' => 'textarea', 'max' => 20000],
+            ['name' => 'features', 'label' => 'مميزات الكورس', 'type' => 'list'],
+        ]])
+
         <div class="program-form-actions">
             <a class="program-button program-button-secondary" href="{{ route('admin.courses.index') }}">إلغاء</a>
             <button class="program-button program-button-primary" type="submit" @disabled($programs->isEmpty())>{{ $programDetail->exists ? 'حفظ التعديلات' : 'إضافة الكورس' }}</button>

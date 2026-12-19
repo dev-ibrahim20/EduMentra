@@ -51,7 +51,7 @@ class EventController extends Controller
 
     public function store(StoreEventRequest $request): RedirectResponse
     {
-        $attributes = $request->safe()->only([
+        $attributes = $request->safe()->only([...Event::translationColumns(),
             'name',
             'title',
             'description',
@@ -82,7 +82,7 @@ class EventController extends Controller
 
     public function update(UpdateEventRequest $request, Event $event): RedirectResponse
     {
-        $attributes = $request->safe()->only([
+        $attributes = $request->safe()->only([...Event::translationColumns(),
             'name',
             'title',
             'description',

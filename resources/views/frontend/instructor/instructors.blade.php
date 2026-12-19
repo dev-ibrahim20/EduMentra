@@ -211,9 +211,9 @@
                     <div class="instructor-image-overlay" aria-hidden="true"></div>
                   </div>
                   <div class="instructor-card-content">
-                    <span class="instructor-card-role">{{ $instructor->specialization }}</span>
-                    <h3>{{ $instructor->name }}</h3>
-                    <p>{{ $instructor->description }}</p>
+                    <span class="instructor-card-role" {{ $instructor->translationAttributes('specialization') }}>{{ $instructor->specialization }}</span>
+                    <h3 {{ $instructor->translationAttributes('name') }}>{{ $instructor->name }}</h3>
+                    <p {{ $instructor->translationAttributes('description') }}>{{ $instructor->description }}</p>
                     <a href="{{ route('frontend.instructor.show', ['instructor' => $instructor->slug]) }}" class="instructor-discover-btn">
                       <span>اكتشف المزيد</span>
                       <i class="fas fa-arrow-right" aria-hidden="true"></i>
