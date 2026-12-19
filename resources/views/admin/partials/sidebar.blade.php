@@ -13,19 +13,6 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="5" rx="1.5"></rect><rect x="13" y="10" width="8" height="11" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect></svg>
                 <span>نظرة عامة</span>
             </a>
-            <a class="sidebar-link {{ request()->routeIs('admin.customer-reviews.*') ? 'is-active' : '' }}" href="{{ route('admin.customer-reviews.index') }}" @if (request()->routeIs('admin.customer-reviews.*')) aria-current="page" @endif>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path><path d="M8 11h.01M12 11h.01M16 11h.01"></path></svg>
-                <span>آراء العملاء</span>
-            </a>
-            <a class="sidebar-link {{ request()->routeIs('admin.social-media-links.*') ? 'is-active' : '' }}" href="{{ route('admin.social-media-links.index') }}" @if (request()->routeIs('admin.social-media-links.*')) aria-current="page" @endif>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8m-3-3 3 3-3 3"></path></svg>
-                <span>السوشيال ميديا</span>
-            </a>
-            <a class="sidebar-link" href="{{ route('admin.dashboard') }}#students">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                <span>الطلاب</span>
-                <span class="nav-count">12</span>
-            </a>
             <a class="sidebar-link {{ request()->routeIs('admin.programs.*') ? 'is-active' : '' }}" href="{{ route('admin.programs.index') }}" @if (request()->routeIs('admin.programs.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8m-8 4h8"></path></svg>
                 <span>البرامج</span>
@@ -62,14 +49,28 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"></path></svg>
                 <span>إعدادات الموقع</span>
             </a>
-            <a class="sidebar-link" href="{{ route('admin.dashboard') }}#attendance">
+            <a class="sidebar-link {{ request()->routeIs('admin.customer-reviews.*') ? 'is-active' : '' }}" href="{{ route('admin.customer-reviews.index') }}" @if (request()->routeIs('admin.customer-reviews.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path><path d="M8 11h.01M12 11h.01M16 11h.01"></path></svg>
+                <span>آراء العملاء</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.social-media-links.*') ? 'is-active' : '' }}" href="{{ route('admin.social-media-links.index') }}" @if (request()->routeIs('admin.social-media-links.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8m-3-3 3 3-3 3"></path></svg>
+                <span>السوشيال ميديا</span>
+            </a>
+            <!-- <a class="sidebar-link" href="{{ route('admin.dashboard') }}#students">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>الطلاب</span>
+                <span class="nav-count">12</span>
+            </a> -->
+
+            <!-- <a class="sidebar-link" href="{{ route('admin.dashboard') }}#attendance">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18m-12 5 2 2 4-4"></path></svg>
                 <span>الحضور</span>
             </a>
             <a class="sidebar-link" href="{{ route('admin.dashboard') }}#reports">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-5 5"></path><path d="M15 9h4v4"></path></svg>
                 <span>التقارير</span>
-            </a>
+            </a> -->
         </nav>
     </div>
 </aside>

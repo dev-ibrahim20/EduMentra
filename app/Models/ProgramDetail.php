@@ -41,6 +41,11 @@ class ProgramDetail extends Model
         return $this->hasMany(CourseApplication::class, 'required_course_id');
     }
 
+    public function priceLabel(): string
+    {
+        return rtrim(rtrim(number_format((float) $this->course_price, 2, '.', ''), '0'), '.');
+    }
+
     public function durationLabel(): string
     {
         $duration = (float) $this->programming_duration;

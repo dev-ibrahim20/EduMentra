@@ -12,14 +12,15 @@ Route::get('/contact', [FrontendController::class, 'contact'])->name('frontend.c
 Route::post('/contact', [FrontendController::class, 'storeContact'])->name('frontend.contact.store');
 Route::get('/courses', [FrontendController::class, 'courses'])->name('frontend.courses');
 Route::get('/courses/{course}', [FrontendController::class, 'courseDetails'])->name('frontend.course.show');
+Route::post('/courses/{course}/apply', [FrontendController::class, 'storeCourseApplication'])->name('frontend.course.apply');
 Route::get('/programs/{program}', [FrontendController::class, 'programDetails'])->name('frontend.program.show');
-Route::view('/course-details', 'frontend.courses.course-details')->name('frontend.course-details');
+Route::get('/programs/{program}/courses', [FrontendController::class, 'programCourses'])->name('frontend.program.courses');
+Route::redirect('/course-details', '/courses')->name('frontend.course-details');
 Route::get('/events', [FrontendController::class, 'events'])->name('frontend.events');
 Route::redirect('/event-details', '/events');
 Route::get('/instructors', [FrontendController::class, 'instructors'])->name('frontend.instructors');
 Route::redirect('/instructor-details', '/instructors')->name('frontend.instructor-details');
 
-Route::view('/courses/course-details', 'frontend.courses.course-details');
 Route::get('/event/events', [FrontendController::class, 'events']);
 Route::redirect('/event/event-details', '/events');
 Route::get('/event/{event:slug}', [FrontendController::class, 'eventDetails'])

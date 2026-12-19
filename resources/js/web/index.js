@@ -838,7 +838,39 @@ ${message}
             this.setCustomValidity("");
         });
 
-        courseForm.addEventListener("submit", event => {
+        function getSelectedLabel(name) {
+            const selected = courseForm.querySelector(
+                `input[name="${name}"]:checked`
+            );
+
+            return selected
+                ? selected.closest("label")?.querySelector("span")?.textContent.trim() || selected.value
+                : "";
+        }
+
+        function getFieldValue(...names) {
+            for (const name of names) {
+                const field = courseForm.querySelector(`[name="${name}"]`);
+
+                if (!field) {
+                    continue;
+                }
+
+                if (field.type === "radio") {
+                    return getSelectedLabel(name);
+                }
+
+                if (field.tagName === "SELECT") {
+                    return field.options[field.selectedIndex]?.text.trim() || "";
+                }
+
+                return field.value.trim();
+            }
+
+            return "";
+        }
+
+        courseForm.addEventListener("submit", async event => {
             event.preventDefault();
 
             if (!courseForm.reportValidity()) {
@@ -863,40 +895,62 @@ ${message}
 
             const selectedCourse = courseSelect?.value || "";
 
-            const course = selectedCourse === "Other"
-                ? otherCourseInput?.value.trim() || ""
-                : selectedCourse;
+            const course = courseForm.dataset.courseName
+                || (selectedCourse === "Other"
+                    ? otherCourseInput?.value.trim() || ""
+                    : selectedCourse);
 
             const formData = {
                 fullName: fullNameInput?.value.trim() || "",
-
-                gender: getSelectedValue("gender"),
-
+                gender: getFieldValue("gender"),
                 phone,
-
                 course,
-
-                level: document.getElementById("bookingLevel")?.value || "",
-
-                nationality:
-                    document.getElementById("bookingNationality")?.value.trim() || "",
-
-                city:
-                    document.getElementById("bookingCity")?.value.trim() || "",
-
-                age:
-                    document.getElementById("bookingAge")?.value || "",
-
-                communication: getSelectedValue("communication"),
-
-                learningMode: getSelectedValue("learningMode"),
-
-                objectives:
-                    document.getElementById("bookingObjectives")?.value.trim() || ""
+                level: getFieldValue("current_level", "level"),
+                nationality: getFieldValue("nationality"),
+                city: getFieldValue("city"),
+                age: getFieldValue("age"),
+                communication: getFieldValue("language_communication", "communication"),
+                learningMode: getFieldValue("learning_mode", "learningMode"),
+                objectives: getFieldValue("message_note", "objectives")
             };
 
+            const storeUrl = courseForm.dataset.storeUrl;
+            const submitButton = courseForm.querySelector('[type="submit"]');
+
+            if (storeUrl) {
+                submitButton?.setAttribute("disabled", "disabled");
+
+                try {
+                    const response = await fetch(storeUrl, {
+                        method: "POST",
+                        body: new FormData(courseForm),
+                        headers: {
+                            "Accept": "application/json",
+                            "X-Requested-With": "XMLHttpRequest"
+                        }
+                    });
+
+                    if (!response.ok) {
+                        const data = await response.json().catch(() => ({}));
+                        const errors = Object.values(data.errors || {}).map(messages => `- ${messages[0]}`);
+
+                        alert(errors.length
+                            ? ["يرجى تصحيح الأخطاء التالية:", ...errors].join("\n")
+                            : "Please check the form fields and try again.");
+
+                        return;
+                    }
+                } catch (error) {
+                    alert("Unable to send your application. Please try again.");
+
+                    return;
+                } finally {
+                    submitButton?.removeAttribute("disabled");
+                }
+            }
+
             const message = `
-*New Course Registration - EduMentra*
+*New Course Application - EduMentra*
 
 *Full Name:* ${formData.fullName}
 *Gender:* ${formData.gender}
@@ -913,24 +967,29 @@ ${message}
 ${formData.objectives}
             `.trim();
 
+            const targetNumber = courseForm.dataset.whatsappNumber || whatsappNumber;
+
             const whatsappURL =
-                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+                `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
 
             const whatsappWindow = window.open(
                 whatsappURL,
                 "_blank"
             );
 
-            if (!whatsappWindow) {
-                alert("Please allow pop-ups to continue to WhatsApp.");
-                return;
-            }
-
             courseForm.reset();
 
             updateOtherCourseField();
 
             closeCourseModal();
+
+            if (storeUrl) {
+                alert("تم إرسال طلب التقديم بنجاح. سيتواصل معك فريقنا قريبًا.");
+            }
+
+            if (!whatsappWindow) {
+                alert("Please allow pop-ups to continue to WhatsApp.");
+            }
         });
     }
 

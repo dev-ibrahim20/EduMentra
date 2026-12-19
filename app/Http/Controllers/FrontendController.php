@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreFrontendContactRequest;
+use App\Http\Requests\StoreFrontendCourseApplicationRequest;
 use App\Http\Requests\StoreFrontendEventRegistrationRequest;
 use App\Models\Contact;
+use App\Models\CourseApplication;
 use App\Models\CustomerReview;
 use App\Models\Event;
 use App\Models\EventRegistration;
@@ -12,7 +14,6 @@ use App\Models\Instructor;
 use App\Models\Program;
 use App\Models\ProgramDetail;
 use App\Models\SiteSetting;
-use App\Models\CourseApplication;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -34,6 +35,15 @@ class FrontendController extends Controller
     {
         return view('frontend.courses.courses', [
             'courses' => ProgramDetail::query()->with('program')->latest()->get(),
+            'program' => null,
+        ]);
+    }
+
+    public function programCourses(Program $program): View
+    {
+        return view('frontend.courses.courses', [
+            'courses' => $program->programDetails()->with('program')->latest()->get(),
+            'program' => $program,
         ]);
     }
 
@@ -80,7 +90,35 @@ class FrontendController extends Controller
     {
         $course->load('program');
 
-        return view('frontend.courses.course-details', compact('course'));
+        return view('frontend.courses.course-details', [
+            'course' => $course,
+            'siteSetting' => SiteSetting::query()->where('setting_key', 'general')->first(),
+        ]);
+    }
+
+    public function storeCourseApplication(StoreFrontendCourseApplicationRequest $request, ProgramDetail $course): JsonResponse|RedirectResponse
+    {
+        $attributes = $request->validated();
+
+        CourseApplication::create([
+            'required_course_id' => $course->id,
+            'name' => $attributes['fullName'],
+            'gender' => $attributes['gender'],
+            'whatsapp_number' => $attributes['phone'],
+            'nationality' => $attributes['nationality'],
+            'city' => $attributes['city'],
+            'age' => $attributes['age'],
+            'learning_mode' => $attributes['learning_mode'],
+            'message_note' => $attributes['message_note'] ?? null,
+            'current_level' => $attributes['current_level'],
+            'language_communication' => $attributes['language_communication'],
+        ]);
+
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true]);
+        }
+
+        return back()->with('status', 'تم إرسال طلب التسجيل بنجاح. سيتواصل معك فريقنا قريبًا.');
     }
 
     public function storeEventRegistration(StoreFrontendEventRegistrationRequest $request, Event $event): JsonResponse|RedirectResponse

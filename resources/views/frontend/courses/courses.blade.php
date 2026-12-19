@@ -145,7 +145,7 @@
              <nav class="courses-hero-breadcrumb"
                  aria-label="Breadcrumb">
 
-                <a href="index.html"
+                <a href="{{ route('home') }}"
                    data-en="Home"
                    data-ar="الرئيسية"
                    data-zh="首页">
@@ -155,16 +155,50 @@
                 <i class="fas fa-chevron-right"
                    aria-hidden="true"></i>
 
+                @if ($program)
+                <a href="{{ route('frontend.program.show', ['program' => $program->id]) }}">{{ $program->name }}</a>
+
+                <i class="fas fa-chevron-right"
+                   aria-hidden="true"></i>
+
+                <span aria-current="page"
+                      data-en="Courses"
+                      data-ar="الدورات"
+                      data-zh="课程">
+                    Courses
+                </span>
+                @else
                 <span aria-current="page"
                       data-en="Arabic Courses"
                       data-ar="دورات اللغة العربية"
                       data-zh="阿拉伯语课程">
                     Arabic Courses
                 </span>
+                @endif
 
             </nav>
 
 
+             @if ($program)
+             <div class="courses-hero-eyebrow">
+
+                <span aria-hidden="true"></span>
+
+                <p>{{ $program->tag ?: 'EduMentra' }}</p>
+
+            </div>
+
+
+             <h1 id="coursesHeroTitle">
+                <span data-en="Courses of" data-ar="دورات" data-zh="课程：">Courses of</span>
+                <span>{{ $program->name }}</span>
+            </h1>
+
+
+             <p class="courses-hero-description">{{ $program->description }}</p>
+
+
+             @else
              <div class="courses-hero-eyebrow">
 
                 <span aria-hidden="true"></span>
@@ -200,6 +234,9 @@
                 Nasr City, Cairo.
 
             </p>
+
+
+             @endif
 
 
              <a href="#coursesList"
@@ -274,7 +311,7 @@
             @foreach ($courses as $course)
               <div class="course-card" data-category="language">
                 <div class="course-card-image">
-                  <img src="{{ $course->program ? asset('storage/'.$course->program->picture) : asset('images/program-1.jpg') }}"
+                  <img src="{{ $course->program?->picture ? asset('storage/'.$course->program->picture) : Vite::asset('resources/images/program-1.jpg') }}"
                      alt="{{ $course->program?->name ?? 'Arabic course' }}">
                   <span class="course-card-category">{{ $course->program?->tag ?? 'دورة' }}</span>
                   <div class="course-card-overlay"></div>
@@ -282,19 +319,29 @@
                 <div class="course-card-content">
                   <div class="course-card-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
                   <h3>{{ $course->program?->name ?? 'دورة تعليمية' }}</h3>
-                  <p>{{ $course->program?->description }}</p>
-                  <span class="course-learning-mode">
-                    <span>{{ $course->durationLabel() }}</span>
+                  <p>{{ \Illuminate\Support\Str::limit($course->second_description, 140) }}</p>
+                  <span class="course-learning-mode" style="flex-wrap: wrap; gap: 6px 14px; white-space: normal; margin-left: 0;">
+                    <span><i class="fas fa-user-tie" aria-hidden="true"></i> {{ $course->course_instructor }}</span>
+                    <span><i class="far fa-clock" aria-hidden="true"></i> {{ $course->durationLabel() }}</span>
+                    <span><i class="fas fa-tag" aria-hidden="true"></i> ${{ $course->priceLabel() }}</span>
                   </span>
-                  <a href="{{ route('frontend.course-details') }}" class="course-card-link">
-                    <span>اكتشف البرنامج</span>
+                  <a href="{{ route('frontend.course.show', ['course' => $course->id]) }}" class="course-card-link">
+                    <span data-en="Details & Apply" data-ar="التفاصيل والتقديم" data-zh="详情与报名">التفاصيل والتقديم</span>
                     <i class="fas fa-arrow-right"></i>
                   </a>
                 </div>
               </div>
             @endforeach
           @endif
-          @if ($courses->isEmpty())
+          @if ($courses->isEmpty() && $program)
+            <p style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem;"
+               data-en="No courses are available in this program yet."
+               data-ar="لا توجد دورات متاحة في هذا البرنامج حاليًا."
+               data-zh="该项目暂时没有可用课程。">
+                No courses are available in this program yet.
+            </p>
+          @endif
+          @if ($courses->isEmpty() && ! $program)
             <div class="course-card" data-category="language">
 
                 <div class="course-card-image">
