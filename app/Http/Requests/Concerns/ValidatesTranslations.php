@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Concerns;
 
+use Closure;
+
 /**
  * Validation for the optional Arabic ("_ar") and Chinese ("_zh") copies of translatable fields.
  */
@@ -18,7 +20,7 @@ trait ValidatesTranslations
     /**
      * @param  array<string, int>  $fields  Text fields mapped to their maximum length.
      * @param  array<string, int>  $listFields  List fields mapped to the maximum length of each item.
-     * @return array<string, list<string>>
+     * @return array<string, list<string|Closure>>
      */
     protected function translationRules(array $fields, array $listFields = []): array
     {
@@ -30,7 +32,7 @@ trait ValidatesTranslations
             }
 
             foreach ($listFields as $field => $maxLength) {
-                $rules["{$field}_{$locale}"] = ['nullable', 'array', 'max:30'];
+                $rules["{$field}_{$locale}"] = ['nullable', 'array', 'max:30', $this->hasEnglishItemForEachTranslation($field)];
                 $rules["{$field}_{$locale}.*"] = ['nullable', 'string', "max:{$maxLength}"];
             }
         }
@@ -39,39 +41,49 @@ trait ValidatesTranslations
     }
 
     /**
-     * Turns the one-item-per-line textareas of translated list fields into arrays,
-     * keeping blank lines and "-" lines as empty items so each translation stays aligned
-     * with its English item (a leading blank line is trimmed by the TrimStrings middleware).
+     * Drops the empty rows at the end of translated lists. Empty rows in between are kept,
+     * so each translation stays aligned with its English item.
      *
      * @param  list<string>  $listFields
      */
-    protected function splitTranslatedLists(array $listFields): void
+    protected function trimTranslatedLists(array $listFields): void
     {
         $normalized = [];
 
         foreach (array_keys(self::TRANSLATION_LOCALE_LABELS) as $locale) {
             foreach ($listFields as $field) {
                 $key = "{$field}_{$locale}";
-                $value = $this->input($key);
+                $items = $this->input($key);
 
-                if (! is_string($value)) {
+                if (! is_array($items)) {
                     continue;
                 }
 
-                $lines = array_map(
-                    fn (string $line): string => trim($line) === '-' ? '' : trim($line),
-                    preg_split('/\R/u', $value) ?: [],
-                );
+                $items = array_values($items);
 
-                while ($lines !== [] && end($lines) === '') {
-                    array_pop($lines);
+                while ($items !== [] && blank(end($items))) {
+                    array_pop($items);
                 }
 
-                $normalized[$key] = $lines === [] ? null : $lines;
+                $normalized[$key] = $items === [] ? null : $items;
             }
         }
 
         $this->merge($normalized);
+    }
+
+    /**
+     * A translated item without an English item at the same position would never be shown.
+     */
+    private function hasEnglishItemForEachTranslation(string $field): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) use ($field): void {
+            $englishItems = $this->input($field);
+
+            if (is_array($value) && is_array($englishItems) && count($value) > count($englishItems)) {
+                $fail('عدد عناصر :attribute أكبر من عدد العناصر الإنجليزية. أضف العنصر بالإنجليزية أولًا أو احذف الزائد.');
+            }
+        };
     }
 
     /**

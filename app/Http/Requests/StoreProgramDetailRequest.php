@@ -12,7 +12,7 @@ class StoreProgramDetailRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $this->splitTranslatedLists(['features']);
+        $this->trimTranslatedLists(['features']);
     }
 
     public function authorize(): bool

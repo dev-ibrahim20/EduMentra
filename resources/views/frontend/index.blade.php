@@ -12,18 +12,18 @@
 
 <meta name="robots" content="index, follow">
 
-<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<link rel="canonical" href="{{ url('/') }}">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="EduMentra | Arabic Language Learning Centre in Cairo">
 <meta property="og:description" content="Explore Arabic language learning opportunities online and on-site with EduMentra in Cairo.">
-<meta property="og:url" content="https://YOUR-DOMAIN.com/">
-<meta property="og:image" content="https://YOUR-DOMAIN.com/resources/images/edumentra-video-cover.jpg">
+<meta property="og:url" content="{{ url('/') }}">
+<meta property="og:image" content="{{ Vite::asset('resources/images/logo.png') }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EduMentra | Arabic Language Learning Centre in Cairo">
 <meta name="twitter:description" content="Learn Arabic, build communication skills, and connect with Arabic culture.">
-<meta name="twitter:image" content="https://YOUR-DOMAIN.com/resources/images/edumentra-video-cover.jpg">
+<meta name="twitter:image" content="{{ Vite::asset('resources/images/logo.png') }}">
 
 
     @include('frontend.partials.assets')
@@ -48,12 +48,12 @@
   "@type": "EducationalOrganization",
   "@id": "https://edumentra.com/#organization",
   "name": "EduMentra Learning Centre",
-  "url": "https://edumentra.com/",
-  "logo": "https://edumentra.com/resources/images/logo.png",
-  "image": "https://edumentra.com/resources/images/edumentra-video-cover.jpg",
+  "url": {!! json_encode(url('/'), JSON_UNESCAPED_SLASHES) !!},
+  "logo": {!! json_encode(Vite::asset('resources/images/logo.png'), JSON_UNESCAPED_SLASHES) !!},
+  "image": {!! json_encode(Vite::asset('resources/images/logo.png'), JSON_UNESCAPED_SLASHES) !!},
   "description": "EduMentra is an education and Training centre based in Cairo, Egypt, specialising in Arabic language education for non-native speakers.",
-  "telephone": "+201130947464",
-  "email": "info@edumentra.com",
+  "telephone": {!! json_encode($siteSetting?->phone ?? '+201130947464', JSON_UNESCAPED_UNICODE) !!},
+  "email": {!! json_encode($siteSetting?->gmail ?? 'info@edumentra.com', JSON_UNESCAPED_UNICODE) !!},
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "16 Obour Buildings, Floor 6, Salah Salem Street",
@@ -556,7 +556,7 @@
                     </div>
 
 
-                     <a href="about-us.html" class="about-btn">
+                     <a href="{{ route('frontend.about') }}" class="about-btn">
 
                         <i class="fas fa-arrow-left"></i>
 
@@ -650,11 +650,9 @@
                         <p {{ $program->translationAttributes('description') }}>{{ $program->description }}</p>
 
 
-                        <a href="{{ route('frontend.courses') }}" class="program-link">
+                        <a href="{{ route('frontend.program.show', ['program' => $program->id]) }}" class="program-link">
 
-                            <i class="fas fa-arrow-left"></i>
-
-                                                        <span>اكتشف البرنامج</span>
+                            <span data-en="Discover Program" data-ar="اكتشف البرنامج" data-zh="了解项目">Discover Program</span>
 
                             <i class="fas fa-arrow-right"></i>
 
@@ -667,7 +665,14 @@
                 </div>
             @empty
                 <div class="col-12">
-                    <p>لا توجد برامج متاحة حاليًا.</p>
+                    @include('frontend.partials.empty-state', [
+                        'icon' => 'fas fa-layer-group',
+                        'title' => ['en' => 'No programs are available at the moment.', 'ar' => 'لا يوجد برامج حاليًا.', 'zh' => '目前暂无项目。'],
+                        'text' => ['en' => 'We are preparing new learning programs for you. Contact our team and we will let you know as soon as they open.', 'ar' => 'نعمل حاليًا على تجهيز برامج تعليمية جديدة لك. تواصل مع فريقنا وسنبلغك فور فتحها.', 'zh' => '我们正在为您准备新的学习项目。请联系我们的团队，项目开放时我们会第一时间通知您。'],
+                        'actions' => [
+                            ['url' => route('frontend.contact'), 'icon' => 'fas fa-paper-plane', 'label' => ['en' => 'Contact Us', 'ar' => 'تواصل معنا', 'zh' => '联系我们']],
+                        ],
+                    ])
                 </div>
             @endforelse
 
@@ -777,202 +782,15 @@
                     </div>
                 </div>
             @empty
-                <div class="col-12">
-                    <div class="courses-empty-state" role="status">
-                        <span class="courses-empty-ring courses-empty-ring-one" aria-hidden="true"></span>
-                        <span class="courses-empty-ring courses-empty-ring-two" aria-hidden="true"></span>
-
-                        <div class="courses-empty-icon" aria-hidden="true">
-                            <i class="fas fa-book-open"></i>
-                            <span class="courses-empty-icon-badge"><i class="fas fa-hourglass-half"></i></span>
-                        </div>
-
-                        <span class="courses-empty-eyebrow"
-                              data-en="COMING SOON"
-                              data-ar="قريبًا"
-                              data-zh="即将推出">
-                            COMING SOON
-                        </span>
-
-                        <h3 class="courses-empty-title"
-                            data-en="No courses are available at the moment."
-                            data-ar="لا يوجد كورسات حاليًا."
-                            data-zh="目前暂无课程。">
-                            No courses are available at the moment.
-                        </h3>
-
-                        <p class="courses-empty-text"
-                           data-en="We are preparing new learning paths for you. Contact our team and we will let you know as soon as new courses open."
-                           data-ar="نعمل حاليًا على تجهيز مسارات تعليمية جديدة لك. تواصل مع فريقنا وسنبلغك فور فتح الكورسات الجديدة."
-                           data-zh="我们正在为您准备新的学习路径。请联系我们的团队，新课程开放时我们会第一时间通知您。">
-                            We are preparing new learning paths for you. Contact our team and we will let you know as soon as new courses open.
-                        </p>
-
-                        <div class="courses-empty-actions">
-                            <a href="{{ route('frontend.contact') }}" class="courses-empty-btn courses-empty-btn-primary">
-                                <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                                <span data-en="Contact Us" data-ar="تواصل معنا" data-zh="联系我们">Contact Us</span>
-                            </a>
-                            <a href="{{ route('frontend.events') }}" class="courses-empty-btn courses-empty-btn-secondary">
-                                <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                <span data-en="Browse Events" data-ar="تصفح الفعاليات" data-zh="浏览活动">Browse Events</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <style>
-                        .courses-empty-state {
-                            position: relative;
-                            overflow: hidden;
-                            max-width: 760px;
-                            margin: 0 auto;
-                            padding: 56px 32px 48px;
-                            text-align: center;
-                            background: linear-gradient(160deg, #ffffff 0%, #fbf8f0 100%);
-                            border: 1px solid rgba(201, 162, 83, 0.35);
-                            border-radius: 28px;
-                            box-shadow: 0 24px 60px rgba(6, 55, 47, 0.08);
-                        }
-
-                        .courses-empty-ring {
-                            position: absolute;
-                            border-radius: 50%;
-                            border: 1px solid rgba(201, 162, 83, 0.25);
-                            pointer-events: none;
-                        }
-
-                        .courses-empty-ring-one {
-                            width: 260px;
-                            height: 260px;
-                            top: -120px;
-                            inset-inline-end: -90px;
-                        }
-
-                        .courses-empty-ring-two {
-                            width: 180px;
-                            height: 180px;
-                            bottom: -90px;
-                            inset-inline-start: -60px;
-                            background: rgba(6, 55, 47, 0.03);
-                        }
-
-                        .courses-empty-icon {
-                            position: relative;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            width: 96px;
-                            height: 96px;
-                            margin: 0 auto 22px;
-                            border-radius: 50%;
-                            color: var(--gold, #c9a253);
-                            font-size: 36px;
-                            background: var(--primary, #06372F);
-                            box-shadow: 0 0 0 10px rgba(6, 55, 47, 0.06), 0 16px 30px rgba(6, 55, 47, 0.25);
-                        }
-
-                        .courses-empty-icon-badge {
-                            position: absolute;
-                            bottom: 0;
-                            inset-inline-end: -4px;
-                            display: inline-flex;
-                            align-items: center;
-                            justify-content: center;
-                            width: 34px;
-                            height: 34px;
-                            border-radius: 50%;
-                            font-size: 14px;
-                            color: var(--primary, #06372F);
-                            background: var(--gold-light, #EBC675);
-                            border: 3px solid #ffffff;
-                        }
-
-                        .courses-empty-eyebrow {
-                            display: inline-block;
-                            margin-bottom: 12px;
-                            padding: 6px 16px;
-                            border-radius: 999px;
-                            font-size: 12px;
-                            font-weight: 700;
-                            letter-spacing: 0.12em;
-                            color: var(--gold, #c9a253);
-                            background: rgba(201, 162, 83, 0.12);
-                        }
-
-                        .courses-empty-title {
-                            margin-bottom: 12px;
-                            font-size: clamp(22px, 3vw, 30px);
-                            font-weight: 800;
-                            color: var(--primary, #06372F);
-                        }
-
-                        .courses-empty-text {
-                            max-width: 520px;
-                            margin: 0 auto 28px;
-                            font-size: 16px;
-                            line-height: 1.8;
-                            color: var(--text, #18352F);
-                            opacity: 0.75;
-                        }
-
-                        .courses-empty-actions {
-                            position: relative;
-                            display: flex;
-                            flex-wrap: wrap;
-                            justify-content: center;
-                            gap: 12px;
-                        }
-
-                        .courses-empty-btn {
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 10px;
-                            padding: 13px 26px;
-                            border-radius: 999px;
-                            font-size: 15px;
-                            font-weight: 700;
-                            text-decoration: none;
-                            transition: var(--transition, all .35s ease);
-                        }
-
-                        .courses-empty-btn-primary {
-                            color: #ffffff;
-                            background: var(--primary, #06372F);
-                            box-shadow: 0 10px 24px rgba(6, 55, 47, 0.22);
-                        }
-
-                        .courses-empty-btn-primary:hover {
-                            color: var(--primary, #06372F);
-                            background: var(--gold, #c9a253);
-                            transform: translateY(-2px);
-                        }
-
-                        .courses-empty-btn-secondary {
-                            color: var(--primary, #06372F);
-                            background: transparent;
-                            border: 1.5px solid rgba(6, 55, 47, 0.25);
-                        }
-
-                        .courses-empty-btn-secondary:hover {
-                            color: var(--primary, #06372F);
-                            border-color: var(--gold, #c9a253);
-                            background: rgba(201, 162, 83, 0.1);
-                            transform: translateY(-2px);
-                        }
-
-                        @media (max-width: 575.98px) {
-                            .courses-empty-state {
-                                padding: 44px 20px 36px;
-                                border-radius: 22px;
-                            }
-
-                            .courses-empty-btn {
-                                width: 100%;
-                                justify-content: center;
-                            }
-                        }
-                    </style>
-                </div>
+                @include('frontend.partials.empty-state', [
+                    'icon' => 'fas fa-book-open',
+                    'title' => ['en' => 'No courses are available at the moment.', 'ar' => 'لا يوجد كورسات حاليًا.', 'zh' => '目前暂无课程。'],
+                    'text' => ['en' => 'We are preparing new learning paths for you. Contact our team and we will let you know as soon as new courses open.', 'ar' => 'نعمل حاليًا على تجهيز مسارات تعليمية جديدة لك. تواصل مع فريقنا وسنبلغك فور فتح الكورسات الجديدة.', 'zh' => '我们正在为您准备新的学习路径。请联系我们的团队，新课程开放时我们会第一时间通知您。'],
+                    'actions' => [
+                        ['url' => route('frontend.contact'), 'icon' => 'fas fa-paper-plane', 'label' => ['en' => 'Contact Us', 'ar' => 'تواصل معنا', 'zh' => '联系我们']],
+                        ['url' => route('frontend.events'), 'icon' => 'far fa-calendar-alt', 'label' => ['en' => 'Browse Events', 'ar' => 'تصفح الفعاليات', 'zh' => '浏览活动'], 'variant' => 'secondary'],
+                    ],
+                ])
             @endforelse
             </div>
 
@@ -1038,7 +856,7 @@
                 </p>
 
 
-                <a href="about-us.html" class="why-cta">
+                <a href="{{ route('frontend.about') }}" class="why-cta">
 
                     <i class="fas fa-arrow-left"></i>
 
@@ -1270,7 +1088,7 @@
                                 data-zh="需要了解更多信息吗？">
                                 Need more information?
                             </h4>
-                            <a href="contact.html"
+                            <a href="{{ route('frontend.contact') }}"
                                data-en="Talk to our team"
                                data-ar="تواصل مع فريقنا"
                                data-zh="联系我们的团队">
@@ -1518,11 +1336,11 @@
         </p>
 
         <div class="d-flex justify-content-center align-items-center pb-3">
-            <a href="https://wa.me/201130947464"
+            <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSetting?->whatsapp_number ?? '201130947464') }}"
            target="_blank"
            rel="noopener noreferrer"
            class="faq-whatsapp-link">
-            +20 113 094 7464
+            {{ $siteSetting?->whatsapp_number ?? '+20 113 094 7464' }}
             <i class="fab fa-whatsapp"></i>
         </a>
         </div>
@@ -1611,7 +1429,7 @@
 
                 </div>
 
-                <a href="contact.html" class="video-cta">
+                <a href="{{ route('frontend.contact') }}" class="video-cta">
                     <i class="fas fa-arrow-left"></i>
                     <span data-en="Start Learning Arabic"
                           data-ar="ابدأ تعلم العربية"
@@ -1862,7 +1680,7 @@
 
                 </a>
 
-                <a href="contact.html" class="cta-secondary-btn">
+                <a href="{{ route('frontend.contact') }}" class="cta-secondary-btn">
 
                     <span data-en="Contact Us"
       data-ar="تواصل معنا"
@@ -1984,7 +1802,7 @@
                             CALL OUR TEAM
                         </span>
 
-                        <a href="tel:+201130947464">
+                        <a href="tel:{{ preg_replace('/[^\d+]+/', '', $siteSetting?->phone ?? '+201130947464') }}">
                             {{ $siteSetting?->phone ?? '+20 113 094 7464' }}
                         </a>
                     </div>
@@ -2003,7 +1821,7 @@
     Contact Us via WhatsApp
 </span>
 
-                        <a href="https://wa.me/{{ $siteSetting?->whatsapp ?? '201130947464' }}">
+                        <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSetting?->whatsapp_number ?? '201130947464') }}" target="_blank" rel="noopener noreferrer">
                             {{ $siteSetting?->whatsapp_number ?? '+20 113 094 7464' }}
                         </a>
                     </div>

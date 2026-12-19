@@ -342,7 +342,7 @@ class InstructorControllerTest extends TestCase
             ->get(route('admin.instructors.edit', $instructor))
             ->assertOk()
             ->assertSee('name="certificate_translations['.$certificate->id.'][name_ar]" value="شهادة"', false)
-            ->assertSee(">-\nقواعد البيانات</textarea>", false);
+            ->assertSee('name="teaching_focus_ar[]" value="قواعد البيانات"', false);
     }
 
     /**

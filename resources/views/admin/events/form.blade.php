@@ -96,9 +96,9 @@
         @include('admin.partials.translation-fields', ['model' => $event, 'fields' => [
             ['name' => 'name', 'label' => 'اسم الفعالية', 'max' => 150],
             ['name' => 'title', 'label' => 'عنوان الفعالية', 'max' => 200],
+            ['name' => 'description', 'label' => 'الوصف المختصر', 'type' => 'textarea', 'max' => 10000, 'rows' => 3],
+            ['name' => 'second_description', 'label' => 'التفاصيل الكاملة', 'type' => 'textarea', 'max' => 20000, 'rows' => 7],
             ['name' => 'location', 'label' => 'مكان الفعالية', 'max' => 255],
-            ['name' => 'description', 'label' => 'الوصف المختصر', 'type' => 'textarea', 'max' => 10000],
-            ['name' => 'second_description', 'label' => 'الوصف التفصيلي', 'type' => 'textarea', 'max' => 20000],
         ]])
 
         <div class="program-form-actions">

@@ -103,8 +103,8 @@
 
         @include('admin.partials.translation-fields', ['model' => $programDetail, 'fields' => [
             ['name' => 'course_instructor', 'label' => 'اسم المدرب', 'max' => 150],
-            ['name' => 'second_description', 'label' => 'الوصف التفصيلي', 'type' => 'textarea', 'max' => 20000],
-            ['name' => 'features', 'label' => 'مميزات الكورس', 'type' => 'list'],
+            ['name' => 'second_description', 'label' => 'الوصف التفصيلي', 'type' => 'textarea', 'max' => 20000, 'rows' => 6],
+            ['name' => 'features', 'label' => 'مميزات الكورس', 'type' => 'list', 'max' => 255, 'itemLabel' => 'الميزة', 'addLabel' => 'إضافة ميزة'],
         ]])
 
         <div class="program-form-actions">

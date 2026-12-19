@@ -27,7 +27,7 @@
 
 <!-- Canonical -->
 <link rel="canonical"
-      href="https://YOUR-DOMAIN.com/courses.html">
+      href="{{ url()->current() }}">
 
 
  <meta property="og:type" content="website">
@@ -41,10 +41,10 @@
       content="Discover Arabic learning paths at EduMentra, including Modern Standard Arabic, Egyptian Arabic, Business Arabic, and Quran & Tajweed. Learn online or in person in Cairo.">
 
 <meta property="og:url"
-      content="https://YOUR-DOMAIN.com/courses.html">
+      content="{{ url()->current() }}">
 
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/courses-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 <meta property="og:image:alt"
       content="Arabic language learning programmes at EduMentra">
@@ -61,7 +61,7 @@
       content="Explore Arabic courses for non-native speakers. Choose your learning path and study online or in person with EduMentra.">
 
 <meta name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/courses-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 
  <link rel="icon" type="image/png" href="{{ Vite::asset('resources/images/logo.png') }}">
@@ -100,12 +100,12 @@
   "@type": "CollectionPage",
   "name": "Arabic Courses for Non-Native Speakers",
   "description": "Explore Arabic language learning programmes at EduMentra, including Modern Standard Arabic, Egyptian Colloquial Arabic, Business Arabic, and Quran and Tajweed learning.",
-  "url": "https://YOUR-DOMAIN.com/courses.html",
+  "url": "{{ url()->current() }}",
   "inLanguage": "en",
   "isPartOf": {
     "@type": "WebSite",
     "name": "EduMentra",
-    "url": "https://YOUR-DOMAIN.com/"
+    "url": "{{ url('/') }}"
   },
   "about": {
     "@type": "EducationalOrganization",
@@ -333,284 +333,18 @@
               </div>
             @endforeach
           @endif
-          @if ($courses->isEmpty() && $program)
-            <p style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem;"
-               data-en="No courses are available in this program yet."
-               data-ar="لا توجد دورات متاحة في هذا البرنامج حاليًا."
-               data-zh="该项目暂时没有可用课程。">
-                No courses are available in this program yet.
-            </p>
-          @endif
-          @if ($courses->isEmpty() && ! $program)
-            <div class="course-card" data-category="language">
-
-                <div class="course-card-image">
-                    <img src="{{ Vite::asset('resources/images/program-1.jpg') }}"
-                         alt="Modern Standard Arabic learning">
-
-                    <span class="course-card-category"
-                          data-en="ARABIC LANGUAGE"
-                          data-ar="اللغة العربية"
-                          data-zh="阿拉伯语">
-                        ARABIC LANGUAGE
-                    </span>
-
-                    <div class="course-card-overlay"></div>
-                </div>
-
-                <div class="course-card-content">
-
-                    <div class="course-card-number">01</div>
-
-                    <h3 data-en="Modern Standard Arabic"
-                        data-ar="اللغة العربية الفصحى"
-                        data-zh="现代标准阿拉伯语">
-                        Modern Standard Arabic
-                    </h3>
-
-                    <p data-en="Build your Arabic language foundation and develop your skills in reading, writing, listening, and speaking."
-                       data-ar="أسّس مهاراتك في اللغة العربية وطوّر قدراتك في القراءة والكتابة والاستماع والتحدث."
-                       data-zh="建立阿拉伯语基础，提升阅读、写作、听力和口语能力。">
-                        Build your Arabic language foundation and develop your skills in reading, writing, listening, and speaking.
-                    </p>
-
-    <span class="course-learning-mode">
-        <input type="radio" disabled checked>
-        <span data-en="On-site"
-              data-ar="حضوري"
-              data-zh="线下学习">
-            On-site
-        </span>
-    </span>
-                    <a href="course-details.html" class="course-card-link">
-                        <span data-en="Discover Program"
-                              data-ar="اكتشف البرنامج"
-                              data-zh="了解课程">
-                            Discover Program
-                        </span>
-
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <div class="course-card" data-category="language">
-
-                <div class="course-card-image">
-                    <img src="{{ Vite::asset('resources/images/program-1.jpg') }}"
-                         alt="Egyptian Arabic language learning">
-
-                    <span class="course-card-category"
-                          data-en="ARABIC LANGUAGE"
-                          data-ar="اللغة العربية"
-                          data-zh="阿拉伯语">
-                        ARABIC LANGUAGE
-                    </span>
-
-                    <div class="course-card-overlay"></div>
-                </div>
-
-                <div class="course-card-content">
-
-                    <div class="course-card-number">02</div>
-
-                    <h3 data-en="Egyptian Colloquial Arabic"
-                        data-ar="العامية المصرية"
-                        data-zh="埃及阿拉伯语">
-                        Egyptian Colloquial Arabic
-                    </h3>
-
-                    <p data-en="Learn everyday Egyptian expressions and improve your ability to communicate naturally in real-life situations."
-                       data-ar="تعلّم التعبيرات المصرية اليومية وطوّر قدرتك على التواصل بطلاقة في المواقف الحياتية."
-                       data-zh="学习日常埃及语表达，提高在真实生活场景中的自然交流能力。">
-                        Learn everyday Egyptian expressions and improve your ability to communicate naturally in real-life situations.
-                    </p>
-
-    <span class="course-learning-mode">
-        <input type="radio" disabled checked>
-        <span data-en="On-site"
-              data-ar="حضوري"
-              data-zh="线下学习">
-            On-site
-        </span>
-    </span>
-                    <a href="course-details.html" class="course-card-link">
-                        <span data-en="Discover Program"
-                              data-ar="اكتشف البرنامج"
-                              data-zh="了解课程">
-                            Discover Program
-                        </span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <div class="course-card" data-category="culture">
-
-                <div class="course-card-image">
-                    <img src="{{ Vite::asset('resources/images/program-1.jpg') }}"
-                         alt="Quran and Islamic learning">
-
-                    <span class="course-card-category"
-                          data-en="ISLAMIC LEARNING"
-                          data-ar="التعلم الإسلامي"
-                          data-zh="伊斯兰学习">
-                        ISLAMIC LEARNING
-                    </span>
-
-                    <div class="course-card-overlay"></div>
-                </div>
-
-                <div class="course-card-content">
-
-                    <div class="course-card-number">03</div>
-
-                    <h3 data-en="Quran & Islamic Learning"
-                        data-ar="القرآن الكريم والتعلم الإسلامي"
-                        data-zh="古兰经与伊斯兰学习">
-                        Quran & Islamic Learning
-                    </h3>
-
-                    <p data-en="Explore Quranic and Islamic learning through an educational experience shaped around your learning needs."
-                       data-ar="استكشف تعلم القرآن الكريم والمعارف الإسلامية من خلال تجربة تعليمية تراعي احتياجاتك."
-                       data-zh="通过符合个人学习需求的教育体验，探索古兰经与伊斯兰知识。">
-                        Explore Quranic and Islamic learning through an educational experience shaped around your learning needs.
-                    </p>
-
-    <span class="course-learning-mode">
-        <input type="radio" disabled checked>
-        <span data-en="On-site"
-              data-ar="حضوري"
-              data-zh="线下学习">
-            On-site
-        </span>
-    </span>
-                    <a href="course-details.html" class="course-card-link">
-                        <span data-en="Discover Program"
-                              data-ar="اكتشف البرنامج"
-                              data-zh="了解课程">
-                            Discover Program
-                        </span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <div class="course-card" data-category="culture">
-
-                <div class="course-card-image">
-                    <img src="{{ Vite::asset('resources/images/program-1.jpg') }}"
-                         alt="Arabic and Islamic culture">
-
-                    <span class="course-card-category"
-                          data-en="CULTURAL LEARNING"
-                          data-ar="التعلم الثقافي"
-                          data-zh="文化学习">
-                        CULTURAL LEARNING
-                    </span>
-
-                    <div class="course-card-overlay"></div>
-                </div>
-
-                <div class="course-card-content">
-
-                    <div class="course-card-number">04</div>
-
-                    <h3 data-en="Arabic & Islamic Culture"
-                        data-ar="الثقافة العربية والإسلامية"
-                        data-zh="阿拉伯与伊斯兰文化">
-                        Arabic & Islamic Culture
-                    </h3>
-
-                    <p data-en="Discover the traditions, values, heritage, and cultural perspectives that shape Arabic and Islamic societies."
-                       data-ar="تعرّف على التقاليد والقيم والتراث والمنظورات الثقافية التي تشكل المجتمعات العربية والإسلامية."
-                       data-zh="了解塑造阿拉伯与伊斯兰社会的传统、价值观、遗产与文化视角。">
-                        Discover the traditions, values, heritage, and cultural perspectives that shape Arabic and Islamic societies.
-                    </p>
-
-    <span class="course-learning-mode">
-        <input type="radio" disabled checked>
-        <span data-en="On-site"
-              data-ar="حضوري"
-              data-zh="线下学习">
-            On-site
-        </span>
-    </span>
-                    <a href="course-details.html" class="course-card-link">
-                        <span data-en="Discover Program"
-                              data-ar="اكتشف البرنامج"
-                              data-zh="了解课程">
-                            Discover Program
-                        </span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <div class="course-card" data-category="teachers">
-
-                <div class="course-card-image">
-                    <img src="{{ Vite::asset('resources/images/program-1.jpg') }}"
-                         alt="Educator development">
-
-                    <span class="course-card-category"
-                          data-en="PROFESSIONAL DEVELOPMENT"
-                          data-ar="التطوير المهني"
-                          data-zh="专业发展">
-                        PROFESSIONAL DEVELOPMENT
-                    </span>
-
-                    <div class="course-card-overlay"></div>
-                </div>
-
-                <div class="course-card-content">
-
-                    <div class="course-card-number">05</div>
-
-                    <h3 data-en="Educator Development"
-                        data-ar="تطوير المعلمين"
-                        data-zh="教育工作者发展">
-                        Educator Development
-                    </h3>
-
-                    <p data-en="Explore opportunities to strengthen your teaching practice and expand your professional educational skills."
-                       data-ar="استكشف فرصًا لتعزيز ممارساتك التعليمية وتوسيع مهاراتك المهنية في مجال التعليم."
-                       data-zh="探索提升教学实践、拓展专业教育技能的机会。">
-                        Explore opportunities to strengthen your teaching practice and expand your professional educational skills.
-                    </p>
- <span class="course-learning-mode">
-        <input type="radio" disabled checked>
-        <span data-en="On-site"
-              data-ar="حضوري"
-              data-zh="线下学习">
-            On-site
-        </span>
-    </span>
-                    <a href="course-details.html" class="course-card-link">
-                        <span data-en="Discover Program"
-                              data-ar="اكتشف البرنامج"
-                              data-zh="了解课程">
-                            Discover Program
-                        </span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
+          @if ($courses->isEmpty())
+            @include('frontend.partials.empty-state', [
+                'icon' => 'fas fa-book-open',
+                'title' => ['en' => 'No courses are available at the moment.', 'ar' => 'لا يوجد كورسات حاليًا.', 'zh' => '目前暂无课程。'],
+                'text' => $program ? ['en' => 'New courses for this program are being prepared. Contact our team and we will let you know as soon as they open.', 'ar' => 'نعمل حاليًا على تجهيز كورسات جديدة لهذا البرنامج. تواصل مع فريقنا وسنبلغك فور فتحها.', 'zh' => '我们正在为该项目准备新课程。请联系我们的团队，课程开放时我们会第一时间通知您。'] : ['en' => 'We are preparing new learning paths for you. Contact our team and we will let you know as soon as new courses open.', 'ar' => 'نعمل حاليًا على تجهيز مسارات تعليمية جديدة لك. تواصل مع فريقنا وسنبلغك فور فتح الكورسات الجديدة.', 'zh' => '我们正在为您准备新的学习路径。请联系我们的团队，新课程开放时我们会第一时间通知您。'],
+                'actions' => [
+                    ['url' => route('frontend.contact'), 'icon' => 'fas fa-paper-plane', 'label' => ['en' => 'Contact Us', 'ar' => 'تواصل معنا', 'zh' => '联系我们']],
+                    $program
+                        ? ['url' => route('frontend.program.show', ['program' => $program->id]), 'icon' => 'fas fa-arrow-left', 'label' => ['en' => 'Back to Program', 'ar' => 'العودة للبرنامج', 'zh' => '返回项目'], 'variant' => 'secondary']
+                        : ['url' => route('home'), 'icon' => 'fas fa-home', 'label' => ['en' => 'Back to Home', 'ar' => 'العودة للرئيسية', 'zh' => '返回首页'], 'variant' => 'secondary'],
+                ],
+            ])
           @endif
         </div>
 
@@ -622,7 +356,7 @@
                 Not sure which program is right for you?
             </p>
 
-            <a href="contact.html">
+            <a href="{{ route('frontend.contact') }}">
                 <span data-en="Talk to Our Team"
                       data-ar="تواصل مع فريقنا"
                       data-zh="联系我们的团队">

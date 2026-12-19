@@ -85,30 +85,20 @@
                 </h4>
 
                 <ul>
-                    <li>
-                        <a href="{{ route('frontend.on-site') }}"
-                           data-en="On-site Learning"
-                           data-ar="التعلم الحضوري"
-                           data-zh="线下学习">
-                            On-site Learning
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('frontend.online') }}"
-                           data-en="Online Learning"
-                           data-ar="التعلم عبر الإنترنت"
-                           data-zh="在线学习">
-                            Online Learning
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('frontend.teachers') }}"
-                           data-en="Programs for Teachers"
-                           data-ar="برامج المعلمين"
-                           data-zh="教师培训课程">
-                            Programs for Teachers
-                        </a>
-                    </li>
+                    @forelse ($footerPrograms as $footerProgram)
+                        <li>
+                            <a href="{{ route('frontend.program.show', ['program' => $footerProgram->id]) }}" {{ $footerProgram->translationAttributes('name') }}>{{ $footerProgram->name }}</a>
+                        </li>
+                    @empty
+                        <li>
+                            <a href="{{ route('frontend.courses') }}"
+                               data-en="Browse Courses"
+                               data-ar="تصفح الكورسات"
+                               data-zh="浏览课程">
+                                Browse Courses
+                            </a>
+                        </li>
+                    @endforelse
                 </ul>
             </div>
 
@@ -126,7 +116,7 @@
 
                 <div class="footer-contact-item">
                     <i class="fas fa-phone-alt"></i>
-                    <a href="tel:{{ $siteSetting?->phone ?? '+201130947464' }}">
+                    <a href="tel:{{ preg_replace('/[^\d+]+/', '', $siteSetting?->phone ?? '+201130947464') }}">
                         {{ $siteSetting?->phone ?? '+20 113 094 7464' }}
                     </a>
                 </div>

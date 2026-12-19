@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\CourseApplication;
 use App\Models\Program;
 use App\Models\ProgramDetail;
+use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -92,7 +93,18 @@ class ProgramCourseFlowTest extends TestCase
 
         $this->get(route('frontend.program.courses', ['program' => $program->id]))
             ->assertOk()
-            ->assertSee('No courses are available in this program yet.');
+            ->assertSee('data-ar="لا يوجد كورسات حاليًا."', false)
+            ->assertSee('New courses for this program are being prepared.')
+            ->assertSee(route('frontend.program.show', ['program' => $program->id]), false)
+            ->assertDontSee('Modern Standard Arabic learning');
+    }
+
+    public function test_events_page_shows_empty_message_without_events(): void
+    {
+        $this->get(route('frontend.events'))
+            ->assertOk()
+            ->assertSee('data-ar="لا يوجد فعاليات حاليًا."', false)
+            ->assertDontSee('event-card', false);
     }
 
     public function test_home_page_learning_paths_show_database_courses_linked_to_their_details(): void
@@ -106,6 +118,69 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee(route('frontend.course.show', ['course' => $course->id]), false)
             ->assertDontSee('No courses are available at the moment.')
             ->assertDontSee('Modern Standard Arabic language learning');
+    }
+
+    public function test_home_page_program_cards_and_footer_link_to_each_program_page(): void
+    {
+        $program = $this->createProgram();
+        $programUrl = route('frontend.program.show', ['program' => $program->id]);
+
+        $response = $this->get(route('home'))->assertOk();
+
+        $this->assertGreaterThanOrEqual(3, substr_count($response->getContent(), 'href="'.$programUrl.'"'));
+        $response
+            ->assertDontSee('href="contact.html"', false)
+            ->assertDontSee('YOUR-DOMAIN.com')
+            ->assertDontSee(route('frontend.online'), false);
+    }
+
+    public function test_public_pages_have_no_placeholder_or_static_html_links(): void
+    {
+        $course = $this->createCourse($this->createProgram());
+
+        $pages = [
+            route('home'),
+            route('frontend.about'),
+            route('frontend.contact'),
+            route('frontend.courses'),
+            route('frontend.course.show', ['course' => $course->id]),
+            route('frontend.program.show', ['program' => $course->program_id]),
+            route('frontend.program.courses', ['program' => $course->program_id]),
+            route('frontend.events'),
+            route('frontend.instructors'),
+        ];
+
+        foreach ($pages as $page) {
+            $content = $this->get($page)->assertOk()->getContent();
+
+            $this->assertDoesNotMatchRegularExpression('/href="[\w-]+\.html/', $content, "Static .html link on {$page}");
+            $this->assertStringNotContainsString('YOUR-DOMAIN', $content, "Placeholder domain on {$page}");
+        }
+    }
+
+    public function test_old_program_type_urls_redirect_to_the_home_programs_section(): void
+    {
+        $this->get('/programs/online')->assertRedirect('/#programs');
+        $this->get('/programs/on-site')->assertRedirect('/#programs');
+        $this->get('/programs/teachers')->assertRedirect('/#programs');
+    }
+
+    public function test_home_page_whatsapp_and_phone_links_use_site_settings(): void
+    {
+        SiteSetting::create([
+            'setting_key' => 'general',
+            'video' => 'site-settings/video.mp4',
+            'address' => 'Cairo',
+            'phone' => '+20 100 000 0000',
+            'gmail' => 'team@example.com',
+            'whatsapp_number' => '+20 111 222 3333',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="https://wa.me/201112223333"', false)
+            ->assertSee('href="tel:+201000000000"', false)
+            ->assertDontSee('wa.me/201130947464', false);
     }
 
     public function test_home_page_learning_paths_show_empty_message_without_courses(): void

@@ -25,7 +25,7 @@
     />
     <meta name="googlebot" content="index, follow" />
 
-    <link rel="canonical" href="https://YOUR-DOMAIN/about.html" />
+    <link rel="canonical" href="{{ url()->current() }}" />
 
     <meta name="theme-color" content="#06372F" />
     <meta name="msapplication-TileColor" content="#06372F" />
@@ -43,14 +43,14 @@
       property="og:description"
       content="Learn more about EduMentra, our vision, mission and approach to Arabic language education for non-native speakers in Cairo."
     />
-    <meta property="og:url" content="https://YOUR-DOMAIN/about.html" />
+    <meta property="og:url" content="{{ url()->current() }}" />
     <meta
       property="og:image"
-      content="https://YOUR-DOMAIN/images/about-og.jpg"
+      content="{{ Vite::asset('resources/images/logo.png') }}"
     />
     <meta
       property="og:image:secure_url"
-      content="https://YOUR-DOMAIN/images/about-og.jpg"
+      content="{{ Vite::asset('resources/images/logo.png') }}"
     />
     <meta property="og:image:type" content="image/jpeg" />
     <meta
@@ -71,7 +71,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://YOUR-DOMAIN/images/about-og.jpg"
+      content="{{ Vite::asset('resources/images/logo.png') }}"
     />
     <meta
       name="twitter:image:alt"
@@ -102,9 +102,9 @@
         "@@context": "https://schema.org",
         "@type": "EducationalOrganization",
         "name": "EduMentra Learning Centre",
-        "url": "https://YOUR-DOMAIN/",
-        "logo": "https://YOUR-DOMAIN/images/logo.png",
-        "image": "https://YOUR-DOMAIN/images/about-og.jpg",
+        "url": "{{ url('/') }}",
+        "logo": "{{ Vite::asset('resources/images/logo.png') }}",
+        "image": "{{ Vite::asset('resources/images/logo.png') }}",
         "description": "EduMentra Learning Centre provides Arabic language education for non-native speakers through on-site and online learning programmes in Cairo, Egypt.",
         "email": "info@edumentra.com",
         "telephone": "+201130947464",
@@ -2157,7 +2157,7 @@
                   in exploring potential areas of cooperation.
                 </p>
 
-                <a href="contact.html" class="partnership-contact-btn">
+                <a href="{{ route('frontend.contact') }}" class="partnership-contact-btn">
                     <i class="fas fa-arrow-left" aria-hidden="true"></i>
                   <span
     data-en="Contact Us"

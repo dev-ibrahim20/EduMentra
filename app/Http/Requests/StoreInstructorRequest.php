@@ -12,7 +12,7 @@ class StoreInstructorRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $this->splitTranslatedLists(['language', 'teaching_focus']);
+        $this->trimTranslatedLists(['language', 'teaching_focus']);
     }
 
     public function authorize(): bool

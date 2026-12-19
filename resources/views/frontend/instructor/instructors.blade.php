@@ -16,7 +16,7 @@
       content="Arabic language instructors, Arabic teachers in Cairo, Arabic tutors for foreigners, Arabic language educators, Arabic teachers for non-native speakers, EduMentra"
     />
 
-    <link rel="canonical" href="https://YOUR-DOMAIN.com/teachers.html" />
+    <link rel="canonical" href="{{ url()->current() }}" />
 
     <meta property="og:type" content="website" />
     <meta
@@ -27,10 +27,10 @@
       property="og:description"
       content="Discover the educators behind EduMentra's Arabic language programmes and their approach to helping non-native speakers learn Arabic."
     />
-    <meta property="og:url" content="https://YOUR-DOMAIN.com/teachers.html" />
+    <meta property="og:url" content="{{ url()->current() }}" />
     <meta
       property="og:image"
-      content="https://YOUR-DOMAIN.com/images/instructors-og.jpg"
+      content="{{ Vite::asset('resources/images/logo.png') }}"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,7 +41,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/instructors-og.jpg"
+      content="{{ Vite::asset('resources/images/logo.png') }}"
     />
 
     @include('frontend.partials.assets')
@@ -81,7 +81,7 @@
           <div class="courses-hero-content">
             <nav class="courses-hero-breadcrumb" aria-label="Breadcrumb">
               <a
-                href="index.html"
+                href="{{ route('home') }}"
                 data-en="Home"
                 data-ar="الرئيسية"
                 data-zh="首页"
@@ -223,23 +223,15 @@
               @endforeach
             @endif
             @if ($instructors->isEmpty())
-             <div class="instructors-empty-state">
-               <div class="instructors-empty-icon" aria-hidden="true">
-                 <i class="fas fa-chalkboard-teacher"></i>
-               </div>
-               <h3
-                 data-en="No instructors available currently"
-                 data-ar="لا يوجد معلمين حاليا"
-                 data-zh="目前暂无教师">
-                 لا يوجد معلمين حاليا
-               </h3>
-               <p
-                 data-en="Please check back soon for our new teaching team."
-                 data-ar="يرجى المراجعة قريبًا للاطلاع على فريق المعلمين الجديد."
-                 data-zh="请稍后再查看我们的新教师团队。">
-                 يرجى المراجعة قريبًا للاطلاع على فريق المعلمين الجديد.
-               </p>
-             </div>
+             @include('frontend.partials.empty-state', [
+                 'icon' => 'fas fa-chalkboard-teacher',
+                 'title' => ['en' => 'No instructors are available at the moment.', 'ar' => 'لا يوجد معلمين حاليا.', 'zh' => '目前暂无教师。'],
+                 'text' => ['en' => 'We are preparing the profiles of our teaching team. Contact us and we will help you find the right instructor for your level and goals.', 'ar' => 'نعمل حاليًا على تجهيز صفحات فريق المعلمين. تواصل معنا وسنساعدك في اختيار المعلم المناسب لمستواك وأهدافك.', 'zh' => '我们正在准备教师团队的介绍。请联系我们，我们会根据您的水平和目标帮您找到合适的教师。'],
+                 'actions' => [
+                     ['url' => route('frontend.contact'), 'icon' => 'fas fa-paper-plane', 'label' => ['en' => 'Contact Us', 'ar' => 'تواصل معنا', 'zh' => '联系我们']],
+                     ['url' => route('frontend.courses'), 'icon' => 'fas fa-book-open', 'label' => ['en' => 'Browse Courses', 'ar' => 'تصفح الكورسات', 'zh' => '浏览课程'], 'variant' => 'secondary'],
+                 ],
+             ])
              @php
                /* The static placeholder cards below are intentionally not rendered. */
              @endphp

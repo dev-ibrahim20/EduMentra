@@ -69,7 +69,7 @@
         </div>
 
         @include('admin.partials.translation-fields', ['model' => $siteSetting, 'fields' => [
-            ['name' => 'address', 'label' => 'العنوان', 'type' => 'textarea', 'max' => 2000],
+            ['name' => 'address', 'label' => 'العنوان', 'type' => 'textarea', 'max' => 2000, 'rows' => 3],
         ]])
 
         <div class="program-form-actions">

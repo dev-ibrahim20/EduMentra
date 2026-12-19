@@ -189,8 +189,8 @@
             ['name' => 'title_job', 'label' => 'المسمى الوظيفي', 'max' => 150],
             ['name' => 'specialization', 'label' => 'التخصص', 'max' => 150],
             ['name' => 'description', 'label' => 'الوصف', 'type' => 'textarea', 'max' => 10000],
-            ['name' => 'language', 'label' => 'اللغات', 'type' => 'list'],
-            ['name' => 'teaching_focus', 'label' => 'مجالات التركيز', 'type' => 'list'],
+            ['name' => 'language', 'label' => 'اللغات', 'type' => 'list', 'max' => 80, 'itemLabel' => 'اللغة', 'addLabel' => 'إضافة لغة'],
+            ['name' => 'teaching_focus', 'label' => 'مجالات التركيز', 'type' => 'list', 'max' => 150, 'itemLabel' => 'مجال التركيز', 'addLabel' => 'إضافة مجال'],
         ]])
 
         <div class="program-form-actions">

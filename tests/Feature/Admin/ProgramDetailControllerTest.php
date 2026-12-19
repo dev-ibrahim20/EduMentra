@@ -158,7 +158,7 @@ class ProgramDetailControllerTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false);
     }
 
-    public function test_admin_can_save_translated_features_one_per_line_aligned_with_english_features(): void
+    public function test_admin_can_save_translated_features_aligned_with_english_features(): void
     {
         $program = $this->createProgram();
 
@@ -166,8 +166,8 @@ class ProgramDetailControllerTest extends TestCase
             ->post(route('admin.courses.store'), $this->courseAttributes([
                 'program_id' => $program->id,
                 'features' => ['Practical training', 'Final project'],
-                'features_ar' => "تدريب عملي\r\nمشروع نهائي\n",
-                'features_zh' => "-\n最终项目",
+                'features_ar' => ['تدريب عملي', 'مشروع نهائي', ''],
+                'features_zh' => ['', '最终项目'],
                 'course_instructor_ar' => 'مدرب',
             ]))
             ->assertRedirect(route('admin.courses.index', ['program_id' => $program->id]));
@@ -175,12 +175,45 @@ class ProgramDetailControllerTest extends TestCase
         $course = $program->programDetails()->firstOrFail();
 
         $this->assertSame(['تدريب عملي', 'مشروع نهائي'], $course->features_ar);
-        $this->assertSame(['', '最终项目'], $course->features_zh);
+        $this->assertSame([null, '最终项目'], $course->features_zh);
         $this->assertSame('مدرب', $course->course_instructor_ar);
         $this->assertSame([
             ['en' => 'Practical training', 'ar' => 'تدريب عملي', 'zh' => 'Practical training'],
             ['en' => 'Final project', 'ar' => 'مشروع نهائي', 'zh' => '最终项目'],
         ], $course->translatedListItems('features'));
+    }
+
+    public function test_admin_cannot_save_more_translated_features_than_english_features(): void
+    {
+        $program = $this->createProgram();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.courses.store'), $this->courseAttributes([
+                'program_id' => $program->id,
+                'features' => ['Practical training'],
+                'features_ar' => ['تدريب عملي', 'مشروع نهائي'],
+            ]))
+            ->assertSessionHasErrors('features_ar')
+            ->assertSessionDoesntHaveErrors('features_zh');
+
+        $this->assertDatabaseCount('programs_details', 0);
+    }
+
+    public function test_course_edit_form_shows_one_translation_row_per_english_feature(): void
+    {
+        $course = $this->createProgram()->programDetails()->create($this->courseAttributes([
+            'features' => ['Practical training', 'Final project'],
+            'features_ar' => [null, 'مشروع نهائي'],
+        ]));
+
+        $content = $this->actingAs(User::factory()->create())
+            ->get(route('admin.courses.edit', $course))
+            ->assertOk()
+            ->assertSee('name="features_ar[]" value="مشروع نهائي"', false)
+            ->getContent();
+
+        $this->assertSame(2, substr_count($content, 'name="features_ar[]"'));
+        $this->assertSame(2, substr_count($content, 'name="features_zh[]"'));
     }
 
     /**

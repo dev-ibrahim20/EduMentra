@@ -15,7 +15,7 @@
 <meta name="robots" content="index, follow">
 
 <link rel="canonical"
-      href="https://YOUR-DOMAIN.com/contact.html">
+      href="{{ url()->current() }}">
 
 <meta property="og:type" content="website">
 <meta property="og:title"
@@ -23,9 +23,9 @@
 <meta property="og:description"
       content="Get in touch with EduMentra about online Arabic learning, in-person classes in Cairo, and Arabic course options.">
 <meta property="og:url"
-      content="https://YOUR-DOMAIN.com/contact.html">
+      content="{{ url()->current() }}">
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/contact-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 <meta property="og:image:alt"
       content="Contact EduMentra Learning Centre">
 
@@ -35,7 +35,7 @@
 <meta name="twitter:description"
       content="Contact EduMentra to explore Arabic learning programmes and course options.">
 <meta name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/contact-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 
 
@@ -63,23 +63,19 @@
 <script type="application/ld+json">
 {
     "@@context": "https://schema.org",
-  "@type": "MovingCompany",
-  "name": "شركة نقل العفش",
-  "description": "خدمات نقل العفش وتغليف وحماية العفش وفك وتركيب العفش والمكيفات.",
-  "url": "https://www.YOUR-DOMAIN.com/",
-  "image": "https://www.YOUR-DOMAIN.com/images/furniture-moving-safa.jpg",
-  "telephone": "YOUR-REAL-PHONE-NUMBER",
-  "priceRange": "$$",
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "YOUR-CITY"
-    }
-  ],
-  "sameAs": [
-    "YOUR-FACEBOOK-PAGE",
-    "YOUR-INSTAGRAM-PAGE"
-  ]
+  "@type": "EducationalOrganization",
+  "name": "EduMentra Learning Centre",
+  "description": "EduMentra is an education and training centre in Cairo, Egypt, specialising in Arabic language education for non-native speakers.",
+  "url": {!! json_encode(url('/'), JSON_UNESCAPED_SLASHES) !!},
+  "logo": {!! json_encode(Vite::asset('resources/images/logo.png'), JSON_UNESCAPED_SLASHES) !!},
+  "telephone": {!! json_encode($siteSetting?->phone ?? '+201130947464', JSON_UNESCAPED_UNICODE) !!},
+  "email": {!! json_encode($siteSetting?->gmail ?? 'info@edumentra.com', JSON_UNESCAPED_UNICODE) !!},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {!! json_encode($siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6', JSON_UNESCAPED_UNICODE) !!},
+    "addressLocality": "Cairo",
+    "addressCountry": "EG"
+  }
 }
 </script>
 
@@ -107,7 +103,7 @@
             {{-- <nav class="contact-breadcrumb"
                  aria-label="Breadcrumb">
 
-                <a href="index.html"
+                <a href="{{ route('home') }}"
                    data-en="Home"
                    data-ar="الرئيسية"
                    data-zh="首页">
@@ -163,7 +159,7 @@
             </p>
 
 
-            <a href="#contactForm"
+            <a href="#contact"
                class="contact-hero-btn">
 
                 <span data-en="Talk to Our Team"
@@ -214,7 +210,7 @@
 
                 <div class="contact-info-content">
 
-                    <a href="index.html"
+                    <a href="{{ route('home') }}"
                        class="contact-logo"
                        aria-label="EduMentra Home">
 
@@ -279,7 +275,7 @@
                         </a>
 
 
-                         <a href="tel:{{ $siteSetting?->phone ?? '+201130947464' }}"
+                         <a href="tel:{{ preg_replace('/[^\d+]+/', '', $siteSetting?->phone ?? '+201130947464') }}"
                            class="contact-detail-item"
                            aria-label="Call EduMentra">
 

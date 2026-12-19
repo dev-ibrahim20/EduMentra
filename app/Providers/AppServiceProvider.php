@@ -40,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('frontend.partials.Footer', function ($view): void {
             $view->with([
+                'footerPrograms' => Program::query()->orderBy('name')->limit(5)->get(),
                 'siteSetting' => SiteSetting::query()->where('setting_key', 'general')->first(),
                 'socialMediaLinks' => SocialMediaLink::query()
                     ->where('is_active', true)

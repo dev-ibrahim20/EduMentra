@@ -13,8 +13,8 @@ Route::post('/contact', [FrontendController::class, 'storeContact'])->name('fron
 Route::get('/courses', [FrontendController::class, 'courses'])->name('frontend.courses');
 Route::get('/courses/{course}', [FrontendController::class, 'courseDetails'])->name('frontend.course.show');
 Route::post('/courses/{course}/apply', [FrontendController::class, 'storeCourseApplication'])->name('frontend.course.apply');
-Route::get('/programs/{program}', [FrontendController::class, 'programDetails'])->name('frontend.program.show');
-Route::get('/programs/{program}/courses', [FrontendController::class, 'programCourses'])->name('frontend.program.courses');
+Route::get('/programs/{program}', [FrontendController::class, 'programDetails'])->whereNumber('program')->name('frontend.program.show');
+Route::get('/programs/{program}/courses', [FrontendController::class, 'programCourses'])->whereNumber('program')->name('frontend.program.courses');
 Route::redirect('/course-details', '/courses')->name('frontend.course-details');
 Route::get('/events', [FrontendController::class, 'events'])->name('frontend.events');
 Route::redirect('/event-details', '/events');
@@ -31,9 +31,9 @@ Route::get('/instructor/instructors', [FrontendController::class, 'instructors']
 Route::redirect('/instructor/instructor-details', '/instructors');
 Route::get('/instructor/{instructor:slug}', [FrontendController::class, 'instructorDetails'])
     ->name('frontend.instructor.show');
-Route::redirect('/programs/on-site', '/programs/1')->name('frontend.on-site');
-Route::redirect('/programs/online', '/programs/1')->name('frontend.online');
-Route::redirect('/programs/teachers', '/programs/1')->name('frontend.teachers');
+Route::redirect('/programs/on-site', '/#programs')->name('frontend.on-site');
+Route::redirect('/programs/online', '/#programs')->name('frontend.online');
+Route::redirect('/programs/teachers', '/#programs')->name('frontend.teachers');
 
 Route::prefix('edu')->group(function (): void {
     Route::redirect('/', '/edu/admin/login');

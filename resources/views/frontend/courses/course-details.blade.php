@@ -82,12 +82,12 @@
   "@type": "Course",
   "name": "Egyptian Colloquial Arabic",
   "description": "An Egyptian Arabic language learning program for non-native speakers, focusing on everyday communication, listening, spoken interaction, and cultural awareness.",
-  "url": "https://YOUR-DOMAIN.com/egyptian-arabic.html",
+  "url": "{{ url()->current() }}",
   "inLanguage": "en",
   "provider": {
     "@type": "EducationalOrganization",
     "name": "EduMentra Learning Centre",
-    "url": "https://YOUR-DOMAIN.com/"
+    "url": "{{ url('/') }}"
   }
 }
 </script>

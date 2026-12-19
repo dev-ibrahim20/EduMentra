@@ -13,7 +13,7 @@
 <meta name="robots" content="index, follow">
 
 <link rel="canonical"
-      href="https://YOUR-DOMAIN.com/teachers.html">
+      href="{{ url()->current() }}">
 
 <meta property="og:type" content="website">
 <meta property="og:title"
@@ -21,7 +21,7 @@
 <meta property="og:description"
       content="{{ $instructor->description }}">
 <meta property="og:url"
-      content="https://YOUR-DOMAIN.com/teachers.html">
+      content="{{ url()->current() }}">
 <meta property="og:image"
       content="{{ asset('storage/'.$instructor->picture) }}">
 

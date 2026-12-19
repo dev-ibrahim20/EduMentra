@@ -111,10 +111,10 @@
                 </div>
             </div>
 
-            @include('admin.partials.translation-fields', ['model' => $customerReview, 'gridClass' => 'review-form-grid', 'fieldClass' => 'review-field', 'wideClass' => 'review-field-wide', 'errorClass' => 'review-error', 'fields' => [
+            @include('admin.partials.translation-fields', ['model' => $customerReview, 'gridClass' => 'review-form-grid', 'fieldClass' => 'review-field', 'wideClass' => 'review-field-wide', 'errorClass' => 'review-error', 'firstSectionNumber' => 4, 'fields' => [
             ['name' => 'name', 'label' => 'اسم العميل', 'max' => 150],
             ['name' => 'system_type', 'label' => 'النظام المستخدم', 'max' => 100],
-            ['name' => 'comment', 'label' => 'نص الرأي', 'type' => 'textarea', 'max' => 5000],
+            ['name' => 'comment', 'label' => 'نص الرأي', 'type' => 'textarea', 'max' => 5000, 'rows' => 6],
         ]])
 
             <div class="review-form-actions">

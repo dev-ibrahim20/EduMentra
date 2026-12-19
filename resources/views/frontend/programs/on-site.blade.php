@@ -18,7 +18,7 @@
 
 <!-- Canonical URL -->
 <link rel="canonical"
-      href="https://YOUR-DOMAIN.com/onsite.html">
+      href="{{ url()->current() }}">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
@@ -31,10 +31,10 @@
       content="Join on-site Arabic classes at EduMentra in Nasr City, Cairo. Develop your Arabic skills through guided lessons, classroom interaction and practical learning.">
 
 <meta property="og:url"
-      content="https://YOUR-DOMAIN.com/onsite.html">
+      content="{{ url()->current() }}">
 
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/onsite-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 <meta property="og:image:alt"
       content="On-site Arabic language classes at EduMentra Learning Centre in Cairo">
@@ -51,7 +51,7 @@
       content="Learn Arabic in person at EduMentra in Nasr City, Cairo. Explore Arabic courses for foreigners and non-native speakers.">
 
 <meta name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/onsite-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 <meta name="twitter:image:alt"
       content="EduMentra on-site Arabic learning experience in Cairo">
@@ -88,17 +88,17 @@
     "@@context": "https://schema.org",
   "@type": "WebPage",
   "name": "On-site Arabic Classes in Cairo",
-  "url": "https://YOUR-DOMAIN.com/onsite.html",
+  "url": "{{ url()->current() }}",
   "description": "Explore in-person Arabic language classes at EduMentra Learning Centre in Nasr City, Cairo, for foreigners and non-native Arabic speakers.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "EduMentra Learning Centre",
-    "url": "https://YOUR-DOMAIN.com/"
+    "url": "{{ url('/') }}"
   },
   "about": {
     "@type": "EducationalOrganization",
     "name": "EduMentra Learning Centre",
-    "url": "https://YOUR-DOMAIN.com/",
+    "url": "{{ url('/') }}",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "16 Obour Buildings, Floor 6, Salah Salem Street",
@@ -134,7 +134,7 @@
              <nav class="onsite-hero-breadcrumb"
                  aria-label="Breadcrumb">
 
-                <a href="index.html"
+                <a href="{{ route('home') }}"
                    data-en="Home"
                    data-ar="الرئيسية"
                    data-zh="首页">Home</a>
@@ -142,7 +142,7 @@
                 <i class="fas fa-chevron-right"
                    aria-hidden="true"></i>
 
-                <a href="index.html#programs"
+                <a href="{{ route('home') }}#programs"
                    data-en="Programs"
                    data-ar="البرامج"
                    data-zh="课程项目">Programs</a>
@@ -192,7 +192,7 @@
 
              <div class="onsite-hero-actions">
 
-                <a href="courses.html"
+                <a href="{{ route('frontend.courses') }}"
                    class="onsite-hero-primary-btn">
 
                     <span data-en="Explore Arabic Courses"
@@ -206,7 +206,7 @@
 
                 </a>
 
-                <a href="contact.html"
+                <a href="{{ route('frontend.contact') }}"
                    class="onsite-hero-secondary-btn">
 
                     <span data-en="Contact Our Team"
@@ -687,7 +687,7 @@
 
                 </div>
 
-                 <a href="courses.html"
+                 <a href="{{ route('frontend.courses') }}"
                    class="onsite-lesson-btn">
 
                     <span data-en="Explore On-site Arabic Courses"
@@ -792,7 +792,7 @@
                     Whether you are looking to learn Arabic through face-to-face classes in Cairo, enjoy the flexibility of online learning, or strengthen your professional teaching skills, EduMentra offers learning and development opportunities designed to support your journey and help you achieve your goals.
                 </p>
 
-                <a href="contact.html"
+                <a href="{{ route('frontend.contact') }}"
                    class="courses-cta-button"
                    aria-label="Contact EduMentra to explore learning opportunities">
 

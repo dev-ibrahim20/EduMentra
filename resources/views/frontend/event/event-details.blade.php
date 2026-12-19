@@ -139,7 +139,7 @@
 
          <nav class="event-details-breadcrumb" aria-label="Breadcrumb">
 
-            <a href="index.html"
+            <a href="{{ route('home') }}"
                data-en="Home"
                data-ar="الرئيسية"
                data-zh="首页">
@@ -148,7 +148,7 @@
 
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-            <a href="events.html"
+            <a href="{{ route('frontend.events') }}"
                data-en="Events"
                data-ar="الفعاليات"
                data-zh="活动">

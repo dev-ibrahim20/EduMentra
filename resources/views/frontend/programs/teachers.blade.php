@@ -15,7 +15,7 @@
       content="teacher professional development, teacher training courses, teaching skills development, educational technology training, teacher development programmes, EdTech training, EduMentra">
 
 <link rel="canonical"
-      href="https://YOUR-DOMAIN.com/teachers.html">
+      href="{{ url()->current() }}">
 
 <meta property="og:type" content="website">
 <meta property="og:title"
@@ -23,9 +23,9 @@
 <meta property="og:description"
       content="Strengthen your teaching skills, explore educational technology, and discover professional development opportunities with EduMentra.">
 <meta property="og:url"
-      content="https://YOUR-DOMAIN.com/teachers.html">
+      content="{{ url()->current() }}">
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/teachers-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
@@ -33,7 +33,7 @@
 <meta name="twitter:description"
       content="Explore professional development and teacher training opportunities at EduMentra.">
 <meta name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/teachers-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 
     @include('frontend.partials.assets')
@@ -81,7 +81,7 @@
 
             <nav class="online-hero-breadcrumb" aria-label="Breadcrumb">
 
-                <a href="index.html"
+                <a href="{{ route('home') }}"
                    data-en="Home"
                    data-ar="الرئيسية"
                    data-zh="首页">
@@ -90,7 +90,7 @@
 
                 <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-                <a href="index.html#programs"
+                <a href="{{ route('home') }}#programs"
                    data-en="Programs"
                    data-ar="البرامج"
                    data-zh="课程项目">
@@ -153,7 +153,7 @@
 
                 </a>
 
-                <a href="contact.html"
+                <a href="{{ route('frontend.contact') }}"
                    class="online-hero-secondary-btn">
 
                     <span data-en="Discuss Your Development Goals"
@@ -607,7 +607,7 @@
 
                 </div>
 
-                <a href="courses.html" class="teachers-action-btn">
+                <a href="{{ route('frontend.courses') }}" class="teachers-action-btn">
 
                     <span data-en="Explore Teacher Development"
                           data-ar="استكشف برامج التطوير المهني"
@@ -711,7 +711,7 @@
                     Whether you are looking to learn Arabic through face-to-face classes in Cairo, enjoy the flexibility of online learning, or strengthen your professional teaching skills, EduMentra offers learning and development opportunities designed to support your journey and help you achieve your goals.
                 </p>
 
-                <a href="contact.html"
+                <a href="{{ route('frontend.contact') }}"
                    class="courses-cta-button"
                    aria-label="Contact EduMentra to explore learning opportunities">
 

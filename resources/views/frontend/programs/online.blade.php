@@ -23,7 +23,7 @@
 
 <!-- Canonical URL -->
 <link rel="canonical"
-      href="https://YOUR-DOMAIN.com/online.html">
+      href="{{ url()->current() }}">
 
 
 <!-- Open Graph / Facebook -->
@@ -39,10 +39,10 @@
       content="Discover online Arabic classes with EduMentra. Learn Arabic through interactive lessons, guided instruction and flexible learning programmes designed for non-native speakers.">
 
 <meta property="og:url"
-      content="https://YOUR-DOMAIN.com/online.html">
+      content="{{ url()->current() }}">
 
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/online-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 <meta property="og:image:alt"
       content="Online Arabic language learning with EduMentra">
@@ -61,7 +61,7 @@
       content="Explore interactive online Arabic courses for non-native speakers with EduMentra. Learn Arabic from wherever you are.">
 
 <meta name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/online-og.jpg">
+      content="{{ Vite::asset('resources/images/logo.png') }}">
 
 <meta name="twitter:image:alt"
       content="EduMentra online Arabic learning programmes">
@@ -82,17 +82,17 @@
     "@@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Learn Arabic Online with EduMentra",
-  "url": "https://YOUR-DOMAIN.com/online.html",
+  "url": "{{ url()->current() }}",
   "description": "Explore online Arabic language courses for non-native speakers with EduMentra Learning Centre.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "EduMentra Learning Centre",
-    "url": "https://YOUR-DOMAIN.com/"
+    "url": "{{ url('/') }}"
   },
   "about": {
     "@type": "EducationalOrganization",
     "name": "EduMentra Learning Centre",
-    "url": "https://YOUR-DOMAIN.com/",
+    "url": "{{ url('/') }}",
     "email": "info@edumentra.com",
     "telephone": "+201130947464",
     "address": {
@@ -159,7 +159,7 @@
             <nav class="online-hero-breadcrumb"
                  aria-label="Breadcrumb">
 
-                <a href="index.html"
+                <a href="{{ route('home') }}"
                    data-en="Home"
                    data-ar="الرئيسية"
                    data-zh="首页">
@@ -168,7 +168,7 @@
 
                 <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-                <a href="index.html#programs"
+                <a href="{{ route('home') }}#programs"
                    data-en="Programs"
                    data-ar="البرامج"
                    data-zh="课程项目">
@@ -221,7 +221,7 @@
 
             <div class="online-hero-actions">
 
-                <a href="courses.html"
+                <a href="{{ route('frontend.courses') }}"
                    class="online-hero-primary-btn">
 
                     <span data-en="Explore Online Arabic Courses"
@@ -236,7 +236,7 @@
                 </a>
 
 
-                <a href="contact.html"
+                <a href="{{ route('frontend.contact') }}"
                    class="online-hero-secondary-btn">
 
                     <span data-en="Talk to Our Team"
@@ -709,7 +709,7 @@
                 </div>
 
 
-                <a href="courses.html"
+                <a href="{{ route('frontend.courses') }}"
                     class="onsite-lesson-btn"
                    aria-label="Explore EduMentra online Arabic courses">
 
@@ -817,7 +817,7 @@
                     Whether you are looking to learn Arabic through face-to-face classes in Cairo, enjoy the flexibility of online learning, or strengthen your professional teaching skills, EduMentra offers learning and development opportunities designed to support your journey and help you achieve your goals.
                 </p>
 
-                <a href="contact.html"
+                <a href="{{ route('frontend.contact') }}"
                    class="courses-cta-button"
                    aria-label="Contact EduMentra to explore learning opportunities">
 
