@@ -27,6 +27,7 @@ class StoreEventRequest extends FormRequest
             'time' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:999999.99'],
             'duration_unit' => ['required', 'in:hours,days'],
             'location' => ['required', 'string', 'max:255'],
+            'picture' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'event_price' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
         ];
     }
@@ -46,6 +47,7 @@ class StoreEventRequest extends FormRequest
             'time' => 'مدة الفعالية',
             'duration_unit' => 'وحدة مدة الفعالية',
             'location' => 'مكان الفعالية',
+            'picture' => 'صورة الفعالية',
             'event_price' => 'سعر الفعالية',
         ];
     }

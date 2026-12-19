@@ -210,6 +210,13 @@
             @foreach ($events as $event)
               <article class="event-card">
                 <div class="event-image">
+                  @if ($event->picture)
+                    <img src="{{ asset('storage/'.$event->picture) }}" alt="{{ $event->title }}" loading="lazy" decoding="async">
+                  @else
+                    <div class="event-card-empty-image" role="img" aria-label="لا توجد صورة لهذه الفعالية">
+                      <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                    </div>
+                  @endif
                   <span class="event-week">{{ $event->date?->format('d/m/Y') }}</span>
                   <span class="event-category">{{ $event->location }}</span>
                 </div>

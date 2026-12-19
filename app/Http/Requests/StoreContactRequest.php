@@ -26,6 +26,9 @@ class StoreContactRequest extends FormRequest
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:254'],
             'phone' => ['required', 'string', 'max:30'],
+            'course_id' => ['required', 'integer', 'exists:programs_details,id'],
+            'learning_mode' => ['required', 'in:online,offline,hybrid'],
+            'nationality' => ['required', 'string', 'max:100'],
             'message' => ['required', 'string', 'max:10000'],
         ];
     }
@@ -39,6 +42,9 @@ class StoreContactRequest extends FormRequest
             'name' => 'الاسم',
             'email' => 'البريد الإلكتروني',
             'phone' => 'رقم الهاتف',
+            'course_id' => 'الكورس',
+            'learning_mode' => 'طريقة التعلم',
+            'nationality' => 'الجنسية',
             'message' => 'الرسالة',
         ];
     }

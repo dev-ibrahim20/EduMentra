@@ -223,6 +223,27 @@
               @endforeach
             @endif
             @if ($instructors->isEmpty())
+             <div class="instructors-empty-state">
+               <div class="instructors-empty-icon" aria-hidden="true">
+                 <i class="fas fa-chalkboard-teacher"></i>
+               </div>
+               <h3
+                 data-en="No instructors available currently"
+                 data-ar="لا يوجد معلمين حاليا"
+                 data-zh="目前暂无教师">
+                 لا يوجد معلمين حاليا
+               </h3>
+               <p
+                 data-en="Please check back soon for our new teaching team."
+                 data-ar="يرجى المراجعة قريبًا للاطلاع على فريق المعلمين الجديد."
+                 data-zh="请稍后再查看我们的新教师团队。">
+                 يرجى المراجعة قريبًا للاطلاع على فريق المعلمين الجديد.
+               </p>
+             </div>
+             @php
+               /* The static placeholder cards below are intentionally not rendered. */
+             @endphp
+             @if (false)
              <article class="instructor-card">
               <div class="instructor-card-image">
                 <img
@@ -402,6 +423,7 @@
                 </a>
               </div>
             </article>
+            @endif
             @endif
           </div>
         </div>

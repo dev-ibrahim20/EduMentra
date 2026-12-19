@@ -8,7 +8,7 @@
 <title>{{ $instructor->name }} | EduMentra</title>
 
 <meta name="description"
-      content="Meet the Arabic language instructors at EduMentra. Explore their teaching backgrounds, areas of expertise, qualifications, and approach to Arabic language education.">
+      content="{{ $instructor->name }} — {{ $instructor->title_job }}. {{ $instructor->specialization }} at EduMentra.">
 
 <meta name="robots" content="index, follow">
 
@@ -17,21 +17,21 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title"
-      content="Meet Our Arabic Language Instructors | EduMentra">
+      content="{{ $instructor->name }} | EduMentra">
 <meta property="og:description"
-      content="Discover the educators supporting Arabic language learning at EduMentra. Explore their backgrounds, expertise, and qualifications.">
+      content="{{ $instructor->description }}">
 <meta property="og:url"
       content="https://YOUR-DOMAIN.com/teachers.html">
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/instructors-og.jpg">
+      content="{{ asset('storage/'.$instructor->picture) }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
-      content="Arabic Language Instructors | EduMentra">
+      content="{{ $instructor->name }} | EduMentra">
 <meta name="twitter:description"
-      content="Meet the educators behind Arabic language learning at EduMentra.">
+      content="{{ $instructor->description }}">
 <meta name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/instructors-og.jpg">
+      content="{{ asset('storage/'.$instructor->picture) }}">
 
 
 
@@ -124,11 +124,7 @@
                         <i class="fas fa-award" aria-hidden="true"></i>
                         <div>
                             <strong>{{ $instructor->experience }}+</strong>
-                            <span data-en="Arabic Language Educator"
-                                  data-ar="معلم لغة عربية"
-                                  data-zh="阿拉伯语教育者">
-                                Arabic Language Educator
-                            </span>
+                            <span>{{ $instructor->title_job }}</span>
                         </div>
                     </div>
 
@@ -212,7 +208,12 @@
                                     Teaching Format
                                 </span>
                                 <strong>
-                                    {{ $instructor->teacher_format }}
+                                    {{ match ($instructor->teacher_format) {
+                                        'online' => 'أونلاين',
+                                        'in_person' => 'حضوري',
+                                        'hybrid' => 'هجين',
+                                        default => $instructor->teacher_format,
+                                    } }}
                                 </strong>
                             </div>
                         </div>

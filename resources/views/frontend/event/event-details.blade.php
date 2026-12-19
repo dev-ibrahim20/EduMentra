@@ -19,13 +19,13 @@
 <meta property="og:description" content="{{ $event->description }}">
 <meta property="og:url" content="{{ route('frontend.event-details', ['event' => $event->slug]) }}">
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/events/arabic-language-cafe.jpg">
+      content="{{ $event->picture ? asset('storage/'.$event->picture) : asset('images/logo.png') }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $event->title }} | EduMentra">
 <meta name="twitter:description" content="{{ $event->description }}">
 <meta name="twitter:image"
-      content="https://YOUR-DOMAIN.com/images/events/arabic-language-cafe.jpg">
+      content="{{ $event->picture ? asset('storage/'.$event->picture) : asset('images/logo.png') }}">
 
 
 
@@ -46,6 +46,76 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
+
+    <style>
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s ease-in-out;
+        }
+
+        .success-message h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .success-message p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .success-close-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .success-close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+    </style>
 
 
 
@@ -120,19 +190,24 @@
 
 
                  <div class="event-details-image">
-
-                    <img src="{{ Vite::asset('resources/images/event-1.jpg') }}"
-                         alt="Arabic Language Café conversation event for Arabic learners"
+                    @if ($event->picture)
+                    <img src="{{ asset('storage/'.$event->picture) }}"
+                         alt="{{ $event->title }}"
                          loading="eager"
                          fetchpriority="high"
                          decoding="async">
+                    @else
+                    <div class="event-details-empty-media"
+                         role="img"
+                         aria-label="لا توجد صورة لهذه الفعالية">
+                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                        <span data-en="No event image available"
+                              data-ar="لا توجد صورة متاحة لهذه الفعالية"
+                              data-zh="暂无活动图片">لا توجد صورة متاحة لهذه الفعالية</span>
+                    </div>
+                    @endif
 
-                    <span class="event-image-label"
-                          data-en="EDUMENTRA LANGUAGE EVENTS"
-                          data-ar="فعاليات إدمينترا اللغوية"
-                          data-zh="EDUMENTRA 语言活动">
-                        EDUMENTRA LANGUAGE EVENTS
-                    </span>
+                    <span class="event-image-label">{{ $event->name }}</span>
 
                 </div>
 
@@ -147,8 +222,16 @@
                     </span>
 
                     <h2>{{ $event->name }}</h2>
-
-                    <p>{{ $event->second_description }}</p>
+                    @if (filled($event->second_description))
+                        <p>{{ $event->second_description }}</p>
+                    @else
+                        <p class="event-empty-content"
+                           data-en="Detailed information is not available yet."
+                           data-ar="لا توجد تفاصيل إضافية متاحة حاليًا لهذه الفعالية."
+                           data-zh="目前暂无此活动的详细信息。">
+                            لا توجد تفاصيل إضافية متاحة حاليًا لهذه الفعالية.
+                        </p>
+                    @endif
 
                 </div>
 
@@ -303,7 +386,21 @@
 
                             <strong>{{ $event->date->format('d/m/Y') }}</strong>
                         </div>
+                    </div>
 
+                     <div class="event-info-item">
+                        <div class="event-info-icon">
+                            <i class="fas fa-hourglass-half" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <span data-en="Duration"
+                                  data-ar="المدة"
+                                  data-zh="时长">Duration</span>
+                            <strong>
+                                {{ rtrim(rtrim(number_format((float) $event->time, 2, '.', ''), '0'), '.') }}
+                                {{ $event->duration_unit === 'hours' ? 'ساعة' : 'يوم' }}
+                            </strong>
+                        </div>
                     </div>
 
 
@@ -928,7 +1025,31 @@
 
         </div>
 
+        <div id="successMessage" class="success-message" style="display: none;">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 data-en="Registration Successful!"
+               data-ar="تم التسجيل بنجاح!"
+               data-zh="报名成功!">
+                Registration Successful!
+            </h3>
+            <p data-en="Your registration has been submitted successfully. WhatsApp has been opened to send your details to our team."
+               data-ar="تم إرسال طلب التسجيل بنجاح. تم فتح واتساب لإرسال بياناتك إلى فريقنا."
+               data-zh="您的报名已成功提交。WhatsApp已打开以将您的详细信息发送给我们的团队。">
+                Your registration has been submitted successfully. WhatsApp has been opened to send your details to our team.
+            </p>
+            <button type="button" class="success-close-btn" id="closeSuccessMessage">
+                <span data-en="Close"
+                      data-ar="إغلاق"
+                      data-zh="关闭">
+                    Close
+                </span>
+            </button>
+        </div>
+
         <form id="eventRegistrationForm">
+            @csrf
 
             <div class="booking-form-grid">
 
@@ -1061,6 +1182,84 @@
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        document.getElementById('eventRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const form = this;
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('.booking-submit-btn');
+            const originalBtnText = submitBtn.innerHTML;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+
+            fetch('{{ route('frontend.event.register', ['event' => $event->slug]) }}', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        throw data;
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    const fullName = document.getElementById('eventFullName').value;
+                    const phone = document.getElementById('eventPhone').value;
+                    const participants = document.getElementById('eventParticipants').value;
+                    const nationality = document.getElementById('eventNationality').value;
+                    const notes = document.getElementById('eventNotes').value;
+
+                    const message = `*تسجيل جديد في فعالية*\n\n` +
+                        `📌 *الفعالية*: {{ $event->title }}\n` +
+                        `👤 *الاسم*: ${fullName}\n` +
+                        `📱 *رقم الواتساب*: ${phone}\n` +
+                        `👥 *عدد المشاركين*: ${participants}\n` +
+                        `🌍 *الجنسية*: ${nationality || 'غير محدد'}\n` +
+                        `📝 *ملاحظات*: ${notes || 'لا توجد ملاحظات'}`;
+
+                    const whatsappNumber = '{{ $siteSetting?->whatsapp_number ?? '201011111111' }}';
+                    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+                    window.open(whatsappUrl, '_blank');
+
+                    form.style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                if (error.errors) {
+                    let errorMessage = 'يرجى تصحيح الأخطاء التالية:\n';
+                    for (const field in error.errors) {
+                        errorMessage += `- ${error.errors[field][0]}\n`;
+                    }
+                    alert(errorMessage);
+                } else {
+                    alert('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.');
+                }
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            });
+        });
+
+        document.getElementById('closeSuccessMessage').addEventListener('click', function() {
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('eventRegistrationForm').style.display = 'block';
+            document.getElementById('eventRegistrationForm').reset();
+        });
+    </script>
 
   </body>
 </html>

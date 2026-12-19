@@ -36,7 +36,7 @@
 
                     <li class="nav-item dropdown">
                         <a href="{{ route('home') }}#programs"
-                            class="nav-link dropdown-toggle{{ request()->routeIs('frontend.on-site', 'frontend.online', 'frontend.teachers') ? ' active' : '' }}"
+                            class="nav-link dropdown-toggle"
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
                             data-en="Programs"
@@ -46,35 +46,26 @@
                         </a>
 
                         <ul class="dropdown-menu">
+                            @forelse($programs as $program)
                             <li>
-                                <a href="{{ route('frontend.on-site') }}"
-                                    class="dropdown-item{{ request()->routeIs('frontend.on-site') ? ' active' : '' }}"
-                                    data-en="On-site Programs"
-                                    data-ar="البرامج الحضورية"
-                                    data-zh="线下课程">
-                                    On-site Programs
+                                <a href="{{ route('frontend.program.show', ['program' => $program->id]) }}"
+                                    class="dropdown-item"
+                                    data-en="{{ $program->name }}"
+                                    data-ar="{{ $program->name }}"
+                                    data-zh="{{ $program->name }}">
+                                    {{ $program->name }}
                                 </a>
                             </li>
-
+                            @empty
                             <li>
-                                <a href="{{ route('frontend.online') }}"
-                                    class="dropdown-item{{ request()->routeIs('frontend.online') ? ' active' : '' }}"
-                                    data-en="Online Programs"
-                                    data-ar="البرامج أونلاين"
-                                    data-zh="在线课程">
-                                    Online Programs
-                                </a>
+                                <span class="dropdown-item text-muted"
+                                      data-en="No programs available"
+                                      data-ar="لا توجد برامج متاحة"
+                                      data-zh="没有可用的项目">
+                                    No programs available
+                                </span>
                             </li>
-
-                            <li>
-                                <a href="{{ route('frontend.teachers') }}"
-                                    class="dropdown-item{{ request()->routeIs('frontend.teachers') ? ' active' : '' }}"
-                                    data-en="For Teachers"
-                                    data-ar="للمعلمين"
-                                    data-zh="教师培训">
-                                    For Teachers
-                                </a>
-                            </li>
+                            @endforelse
                         </ul>
                     </li>
 

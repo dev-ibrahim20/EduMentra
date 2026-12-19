@@ -22,7 +22,7 @@ class StoreEventRegistrationRequest extends FormRequest
             'name' => ['required', 'string', 'max:150'],
             'whatsapp_number' => ['required', 'string', 'regex:/^\+?[0-9]{8,15}$/'],
             'count' => ['required', 'integer', 'min:1', 'max:1000000'],
-            'nationality' => ['required', 'string', 'max:100'],
+            'nationality' => ['nullable', 'string', 'max:100'],
             'notes' => ['nullable', 'string', 'max:5000'],
         ];
     }

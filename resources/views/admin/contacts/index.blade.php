@@ -59,6 +59,9 @@
                             <th scope="col">الاسم</th>
                             <th scope="col">البريد الإلكتروني</th>
                             <th scope="col">الهاتف</th>
+                            <th scope="col">الكورس</th>
+                            <th scope="col">طريقة التعلم</th>
+                            <th scope="col">الجنسية</th>
                             <th scope="col">الرسالة</th>
                             <th scope="col"><span class="visually-hidden">إجراءات</span></th>
                         </tr>
@@ -69,6 +72,11 @@
                                 <td data-label="الاسم"><strong>{{ $contact->name }}</strong></td>
                                 <td data-label="البريد الإلكتروني" dir="ltr">{{ $contact->email }}</td>
                                 <td data-label="الهاتف" dir="ltr">{{ $contact->phone }}</td>
+                                <td data-label="الكورس">{{ $contact->course?->program?->name ?? '—' }}</td>
+                                <td data-label="طريقة التعلم">
+                                    {{ match ($contact->learning_mode) { 'online' => 'أونلاين', 'offline' => 'أوف لاين', 'hybrid' => 'هجين', default => '—' } }}
+                                </td>
+                                <td data-label="الجنسية">{{ $contact->nationality ?? '—' }}</td>
                                 <td data-label="الرسالة">
                                     <div class="contact-message">{{ \Illuminate\Support\Str::limit($contact->message, 180) }}</div>
                                 </td>

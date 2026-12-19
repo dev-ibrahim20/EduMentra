@@ -25,12 +25,24 @@ class InstructorDetailsTest extends TestCase
             ->assertSee('Arabic language teaching')
             ->assertSee('Arabic, English')
             ->assertSee('Interactive lessons')
+            ->assertSee('Arabic Instructor')
+            ->assertSee('Amina Hassan')
             ->assertSee('5 years of teaching experience');
     }
 
     public function test_unknown_instructor_slug_returns_not_found(): void
     {
         $this->get('/instructor/unknown-instructor')->assertNotFound();
+    }
+
+    public function test_instructors_page_shows_empty_state_when_database_has_no_instructors(): void
+    {
+        $this->withoutVite();
+
+        $this->get(route('frontend.instructors'))
+            ->assertOk()
+            ->assertSee('لا يوجد معلمين حاليا')
+            ->assertDontSee('Instructor Name');
     }
 
     public function test_instructors_with_the_same_name_receive_unique_slugs(): void

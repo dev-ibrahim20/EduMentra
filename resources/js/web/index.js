@@ -605,7 +605,7 @@ if (contactForm) {
     contactInterest?.addEventListener("change", () => clearError(contactInterest));
     contactMode?.addEventListener("change", () => clearError(contactMode));
 
-    contactForm.addEventListener("submit", event => {
+    contactForm.addEventListener("submit", async event => {
         event.preventDefault();
 
         const isNameValid = validateName();
@@ -642,9 +642,28 @@ if (contactForm) {
         const email = contactEmail.value.trim();
         const phone = contactPhone.value.trim();
         const nationality = contactNationality.value.trim();
-        const interest = contactInterest.value;
-        const mode = contactMode.value;
+        const interest = contactInterest.options[contactInterest.selectedIndex]?.text.trim() || "";
+        const mode = contactMode.options[contactMode.selectedIndex]?.text.trim() || "";
         const message = contactMessage.value.trim();
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json",
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                alert("Please check the form fields and try again.");
+                return;
+            }
+        } catch (error) {
+            alert("Unable to send your enquiry. Please try again.");
+            return;
+        }
 
         const whatsappMessage = `
 *New Contact Enquiry - EduMentra*

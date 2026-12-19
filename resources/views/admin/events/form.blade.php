@@ -20,7 +20,7 @@
         </div>
     @endif
 
-    <form class="panel program-form" method="POST" action="{{ $event->exists ? route('admin.events.update', $event) : route('admin.events.store') }}">
+    <form class="panel program-form" method="POST" enctype="multipart/form-data" action="{{ $event->exists ? route('admin.events.update', $event) : route('admin.events.store') }}">
         @csrf
         @if ($event->exists)
             @method('PUT')
@@ -76,6 +76,14 @@
                 <label for="location">مكان الفعالية <span aria-hidden="true">*</span></label>
                 <input id="location" name="location" type="text" maxlength="255" value="{{ old('location', $event->location) }}" required>
                 @error('location')<span class="program-field-error">{{ $message }}</span>@enderror
+            </div>
+            <div class="program-field">
+                <label for="picture">صورة الفعالية</label>
+                @if ($event->picture)
+                    <img src="{{ asset('storage/'.$event->picture) }}" alt="{{ $event->title }}" style="width:120px;height:80px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+                @endif
+                <input id="picture" name="picture" type="file" accept="image/jpeg,image/png,image/webp">
+                @error('picture')<span class="program-field-error">{{ $message }}</span>@enderror
             </div>
             <div class="program-field">
                 <label for="event_price">سعر الفعالية <span aria-hidden="true">*</span></label>

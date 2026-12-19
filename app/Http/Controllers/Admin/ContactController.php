@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreContactRequest;
 use App\Http\Requests\UpdateContactRequest;
 use App\Models\Contact;
+use App\Models\ProgramDetail;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -21,12 +22,15 @@ class ContactController extends Controller
         $search = trim($filters['search'] ?? '');
 
         $contacts = Contact::query()
+            ->with('course.program')
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $term = '%'.$search.'%';
                 $query->where(function (Builder $query) use ($term): void {
                     $query->where('name', 'like', $term)
                         ->orWhere('email', 'like', $term)
                         ->orWhere('phone', 'like', $term)
+                        ->orWhere('nationality', 'like', $term)
+                        ->orWhere('learning_mode', 'like', $term)
                         ->orWhere('message', 'like', $term);
                 });
             })
@@ -43,7 +47,10 @@ class ContactController extends Controller
 
     public function create(): View
     {
-        return view('admin.contacts.form', ['contact' => new Contact]);
+        return view('admin.contacts.form', [
+            'contact' => new Contact,
+            'courses' => ProgramDetail::query()->with('program')->latest()->get(),
+        ]);
     }
 
     public function store(StoreContactRequest $request): RedirectResponse
@@ -57,7 +64,10 @@ class ContactController extends Controller
 
     public function edit(Contact $contact): View
     {
-        return view('admin.contacts.form', ['contact' => $contact]);
+        return view('admin.contacts.form', [
+            'contact' => $contact,
+            'courses' => ProgramDetail::query()->with('program')->latest()->get(),
+        ]);
     }
 
     public function update(UpdateContactRequest $request, Contact $contact): RedirectResponse

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Contact;
 use App\Models\CourseApplication;
 use App\Models\EventRegistration;
+use App\Models\Program;
 use App\Models\SiteSetting;
 use App\Models\SocialMediaLink;
 use Illuminate\Support\Facades\View;
@@ -28,6 +29,12 @@ class AppServiceProvider extends ServiceProvider
         View::composer('frontend.contact', function ($view): void {
             $view->with([
                 'siteSetting' => SiteSetting::query()->where('setting_key', 'general')->first(),
+            ]);
+        });
+
+        View::composer('frontend.partials.Navbar', function ($view): void {
+            $view->with([
+                'programs' => Program::query()->orderBy('name')->get(),
             ]);
         });
 

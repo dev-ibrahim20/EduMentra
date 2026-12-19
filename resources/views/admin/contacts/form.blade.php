@@ -42,6 +42,32 @@
                 <input id="phone" name="phone" type="tel" maxlength="30" value="{{ old('phone', $contact->phone) }}" autocomplete="tel" inputmode="tel" dir="ltr" required>
                 @error('phone')<span class="program-field-error">{{ $message }}</span>@enderror
             </div>
+            <div class="program-field">
+                <label for="course_id">الكورس <span aria-hidden="true">*</span></label>
+                <select id="course_id" name="course_id" required>
+                    <option value="" disabled @selected(! old('course_id', $contact->course_id))>اختر الكورس</option>
+                    @foreach ($courses as $course)
+                        <option value="{{ $course->id }}" @selected((string) old('course_id', $contact->course_id) === (string) $course->id)>
+                            {{ $course->program?->name ?? 'Course '.$course->id }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('course_id')<span class="program-field-error">{{ $message }}</span>@enderror
+            </div>
+            <div class="program-field">
+                <label for="learning_mode">طريقة التعلم <span aria-hidden="true">*</span></label>
+                <select id="learning_mode" name="learning_mode" required>
+                    @foreach (['online' => 'أونلاين', 'offline' => 'أوف لاين', 'hybrid' => 'هجين'] as $value => $label)
+                        <option value="{{ $value }}" @selected(old('learning_mode', $contact->learning_mode) === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                @error('learning_mode')<span class="program-field-error">{{ $message }}</span>@enderror
+            </div>
+            <div class="program-field">
+                <label for="nationality">الجنسية <span aria-hidden="true">*</span></label>
+                <input id="nationality" name="nationality" type="text" maxlength="100" value="{{ old('nationality', $contact->nationality) }}" autocomplete="country-name" required>
+                @error('nationality')<span class="program-field-error">{{ $message }}</span>@enderror
+            </div>
             <div class="program-field program-field-full">
                 <label for="message">الرسالة <span aria-hidden="true">*</span></label>
                 <textarea id="message" name="message" rows="7" maxlength="10000" required>{{ old('message', $contact->message) }}</textarea>

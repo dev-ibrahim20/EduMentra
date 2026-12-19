@@ -44,6 +44,20 @@ class EventDetailsTest extends TestCase
         $this->get('/event/nonexistent-event')->assertNotFound();
     }
 
+    public function test_event_details_show_missing_information_messages(): void
+    {
+        $this->withoutVite();
+        $event = $this->createEvent([
+            'picture' => null,
+            'second_description' => '',
+        ]);
+
+        $this->get(route('frontend.event-details', ['event' => $event->slug]))
+            ->assertOk()
+            ->assertSee('لا توجد صورة متاحة لهذه الفعالية')
+            ->assertSee('لا توجد تفاصيل إضافية متاحة حاليًا لهذه الفعالية');
+    }
+
     public function test_events_with_the_same_title_receive_unique_slugs(): void
     {
         $firstEvent = $this->createEvent();

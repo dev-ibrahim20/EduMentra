@@ -17,6 +17,7 @@ use Illuminate\Support\Str;
     'time',
     'duration_unit',
     'location',
+    'picture',
     'event_price',
 ])]
 class Event extends Model

@@ -432,7 +432,9 @@
 
                  <form class="contact-form"
                       id="eduContactForm"
-                      method="POST">
+                      method="POST"
+                      action="{{ route('frontend.contact.store') }}">
+                     @csrf
 
                      <div class="form-group">
 
@@ -536,7 +538,7 @@
                             <i class="fas fa-book-open" aria-hidden="true"></i>
 
                             <select id="contactInterest"
-                                    name="learning_interest"
+                                    name="course_id"
                                     required>
 
                                 <option value=""
@@ -548,47 +550,11 @@
                                     Select a learning path
                                 </option>
 
-                                <option value="Modern Standard Arabic"
-                                        data-en="Modern Standard Arabic (Fusha)"
-                                        data-ar="اللغة العربية الفصحى"
-                                        data-zh="现代标准阿拉伯语（Fusha）">
-                                    Modern Standard Arabic (Fusha)
-                                </option>
-
-                                <option value="Business Arabic"
-                                        data-en="Business Arabic"
-                                        data-ar="العربية للأعمال"
-                                        data-zh="商务阿拉伯语">
-                                    Business Arabic
-                                </option>
-
-                                <option value="Quran and Tajweed"
-                                        data-en="Quran & Tajweed"
-                                        data-ar="القرآن الكريم والتجويد"
-                                        data-zh="古兰经与诵读规则">
-                                    Quran & Tajweed
-                                </option>
-
-                                <option value="Egyptian Colloquial Arabic"
-                                        data-en="Egyptian Colloquial Arabic"
-                                        data-ar="العامية المصرية"
-                                        data-zh="埃及口语阿拉伯语">
-                                    Egyptian Colloquial Arabic
-                                </option>
-
-                                <option value="Teacher Development"
-                                        data-en="Teacher Development"
-                                        data-ar="تطوير المعلمين"
-                                        data-zh="教师专业发展">
-                                    Teacher Development
-                                </option>
-
-                                <option value="Not Sure Yet"
-                                        data-en="I'm Not Sure Yet"
-                                        data-ar="لم أحدد بعد"
-                                        data-zh="我还不确定">
-                                    I'm Not Sure Yet
-                                </option>
+                                @foreach ($courses as $course)
+                                    <option value="{{ $course->id }}">
+                                        {{ $course->program?->name ?? 'Course '.$course->id }}
+                                    </option>
+                                @endforeach
 
                             </select>
 
@@ -623,25 +589,25 @@
                                     Choose your preferred mode
                                 </option>
 
-                                <option value="Online"
+                                <option value="online"
                                         data-en="Online Learning"
                                         data-ar="التعلم أونلاين"
                                         data-zh="在线学习">
                                     Online Learning
                                 </option>
 
-                                <option value="In-person"
+                                <option value="offline"
                                         data-en="In-person Learning in Cairo"
                                         data-ar="التعلم الحضوري في القاهرة"
                                         data-zh="开罗线下学习">
                                     In-person Learning in Cairo
                                 </option>
 
-                                <option value="Need Guidance"
-                                        data-en="I Need Guidance"
-                                        data-ar="أحتاج إلى المساعدة في الاختيار"
-                                        data-zh="我需要选课建议">
-                                    I Need Guidance
+                                <option value="hybrid"
+                                        data-en="Hybrid Learning"
+                                        data-ar="التعلم الهجين"
+                                        data-zh="混合学习">
+                                    Hybrid Learning
                                 </option>
 
                             </select>

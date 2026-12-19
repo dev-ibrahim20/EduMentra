@@ -3,6 +3,8 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\Contact;
+use App\Models\Program;
+use App\Models\ProgramDetail;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -31,6 +33,9 @@ class ContactControllerTest extends TestCase
             'name' => 'أحمد محمد',
             'email' => 'ahmed@example.com',
             'phone' => '+201234567890',
+            'course_id' => $attributes['course_id'],
+            'learning_mode' => 'online',
+            'nationality' => 'مصري',
             'message' => 'أرغب في معرفة المزيد عن خدماتكم.',
         ]);
     }
@@ -43,6 +48,9 @@ class ContactControllerTest extends TestCase
                 'name' => '',
                 'email' => 'not-an-email',
                 'phone' => '',
+                'course_id' => '',
+                'learning_mode' => '',
+                'nationality' => '',
                 'message' => '',
             ])
             ->assertRedirect(route('admin.contacts.create'))
@@ -50,6 +58,9 @@ class ContactControllerTest extends TestCase
                 'name' => 'حقل الاسم مطلوب.',
                 'email' => 'أدخل بريدًا إلكترونيًا صحيحًا.',
                 'phone' => 'حقل رقم الهاتف مطلوب.',
+                'course_id' => 'حقل الكورس مطلوب.',
+                'learning_mode' => 'حقل طريقة التعلم مطلوب.',
+                'nationality' => 'حقل الجنسية مطلوب.',
                 'message' => 'حقل الرسالة مطلوب.',
             ]);
 
@@ -135,7 +146,31 @@ class ContactControllerTest extends TestCase
             'name' => 'أحمد محمد',
             'email' => 'ahmed@example.com',
             'phone' => '+201234567890',
+            'course_id' => $this->courseId(),
+            'learning_mode' => 'online',
+            'nationality' => 'مصري',
             'message' => 'أرغب في معرفة المزيد عن خدماتكم.',
         ], $overrides);
+    }
+
+    private function courseId(): int
+    {
+        $program = Program::create([
+            'name' => 'اللغة العربية',
+            'description' => 'تعلم اللغة العربية',
+            'tag' => 'arabic',
+            'picture' => 'programs/arabic.jpg',
+        ]);
+
+        return ProgramDetail::create([
+            'program_id' => $program->id,
+            'programming_duration' => 12,
+            'duration_unit' => 'months',
+            'number_of_levels' => 6,
+            'course_instructor' => 'أستاذ أحمد',
+            'course_price' => 1500,
+            'second_description' => 'تفاصيل الكورس',
+            'features' => ['محتوى شامل'],
+        ])->id;
     }
 }

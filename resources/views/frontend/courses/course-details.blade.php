@@ -7,15 +7,15 @@
 
 
 
-<title>Egyptian Arabic Course | Learn Egyptian Arabic | EduMentra</title>
+<title>{{ $course->course_instructor }} | {{ $course->program->name }} | EduMentra</title>
 
 <meta name="description"
-      content="Learn Egyptian Arabic with EduMentra. Develop everyday speaking and listening skills, understand common Egyptian expressions, and connect with Egyptian culture.">
+      content="{{ \Illuminate\Support\Str::limit($course->second_description, 160) }}">
 
 <meta name="robots" content="index, follow">
 
 <link rel="canonical"
-      href="https://YOUR-DOMAIN.com/egyptian-arabic.html">
+      href="{{ route('frontend.course.show', ['course' => $course->id]) }}">
 
 
 <!-- Open Graph -->
@@ -23,19 +23,19 @@
 <meta property="og:site_name" content="EduMentra">
 
 <meta property="og:title"
-      content="Egyptian Arabic Course | Learn Egyptian Arabic | EduMentra">
+      content="{{ $course->course_instructor }} | {{ $course->program->name }} | EduMentra">
 
 <meta property="og:description"
-      content="Explore the Egyptian Arabic program at EduMentra and develop practical communication skills for everyday life in Egypt.">
+      content="{{ \Illuminate\Support\Str::limit($course->second_description, 160) }}">
 
 <meta property="og:url"
-      content="https://YOUR-DOMAIN.com/egyptian-arabic.html">
+      content="{{ route('frontend.course.show', ['course' => $course->id]) }}">
 
 <meta property="og:image"
-      content="https://YOUR-DOMAIN.com/images/egyptian-arabic-og.jpg">
+      content="{{ $course->program->picture ? asset('storage/'.$course->program->picture) : asset('images/logo.png') }}">
 
 <meta property="og:image:alt"
-      content="Egyptian Arabic language learning at EduMentra">
+      content="{{ $course->course_instructor }}">
 
 <meta property="og:locale" content="en_US">
 
@@ -109,7 +109,7 @@
 
         <nav class="course-details-breadcrumb" aria-label="Breadcrumb">
 
-            <a href="index.html"
+            <a href="{{ route('home') }}"
                data-en="Home"
                data-ar="الرئيسية"
                data-zh="首页">
@@ -118,21 +118,16 @@
 
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-            <a href="courses.html"
-               data-en="Arabic Courses"
-               data-ar="دورات اللغة العربية"
-               data-zh="阿拉伯语课程">
-                Arabic Courses
+            <a href="{{ route('frontend.program.show', ['program' => $course->program->id]) }}"
+               data-en="{{ $course->program->name }}"
+               data-ar="{{ $course->program->name }}"
+               data-zh="{{ $course->program->name }}">
+                {{ $course->program->name }}
             </a>
 
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-            <span aria-current="page"
-                  data-en="Egyptian Arabic"
-                  data-ar="العامية المصرية"
-                  data-zh="埃及阿拉伯语">
-                Egyptian Arabic
-            </span>
+            <span aria-current="page">{{ $course->course_instructor }}</span>
 
         </nav>
 
@@ -174,18 +169,9 @@
                         </p>
                     </div>
 
-                    <h1 data-en="Egyptian Colloquial Arabic Course"
-                        data-ar="دورة تعلم العامية المصرية"
-                        data-zh="埃及阿拉伯语课程">
-                        Egyptian Colloquial Arabic Course
-                    </h1>
+                    <h1>{{ $course->course_instructor }}</h1>
 
-                    <p class="course-details-short"
-                       data-en="Learn Egyptian Arabic and develop the confidence to communicate in everyday situations. This program helps non-native Arabic speakers understand common expressions, follow conversations, and connect with people and culture in Egypt."
-                       data-ar="تعلّم العامية المصرية وطوّر ثقتك في التواصل بالمواقف اليومية. يساعد البرنامج غير الناطقين بالعربية على فهم التعبيرات الشائعة ومتابعة المحادثات والتواصل مع الناس والثقافة في مصر."
-                       data-zh="学习埃及阿拉伯语，增强在日常生活中交流的信心。本课程帮助非阿拉伯语母语者理解常用表达、听懂日常对话，并融入埃及的社会与文化。">
-                        Learn Egyptian Arabic and develop the confidence to communicate in everyday situations. This program helps non-native Arabic speakers understand common expressions, follow conversations, and connect with people and culture in Egypt.
-                    </p>
+                    <p class="course-details-short">{{ $course->second_description }}</p>
 
                 </div>
 
@@ -400,11 +386,7 @@
                                 Program Duration
                             </small>
 
-                            <strong data-en="To be confirmed"
-                                    data-ar="يتم تحديدها"
-                                    data-zh="待确认">
-                                To be confirmed
-                            </strong>
+                            <strong>{{ $course->programming_duration }} {{ $course->duration_unit }}</strong>
 
                         </div>
 
@@ -425,11 +407,7 @@
                                 Number of Levels
                             </small>
 
-                            <strong data-en="To be confirmed"
-                                    data-ar="يتم تحديده"
-                                    data-zh="待确认">
-                                To be confirmed
-                            </strong>
+                            <strong>{{ $course->number_of_levels }}</strong>
 
                         </div>
 
@@ -475,14 +453,7 @@
                                 Course Instructor
                             </small>
 
-                            <strong>
-                                <a href="instructor.html"
-                                   data-en="Assigned upon registration"
-                                   data-ar="يتم تحديده عند التسجيل"
-                                   data-zh="报名时安排">
-                                    Assigned upon registration
-                                </a>
-                            </strong>
+                            <strong>{{ $course->course_instructor }}</strong>
 
                         </div>
 
@@ -503,12 +474,7 @@
                                 Course Price
                             </small>
 
-                            <strong class="course-price"
-                                    data-en="$20"
-                                    data-ar="20 دولار"
-                                    data-zh="20美元">
-                                $20
-                            </strong>
+                            <strong class="course-price">${{ $course->course_price }}</strong>
 
                         </div>
 

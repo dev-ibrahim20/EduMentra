@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name', 150);
             $table->string('whatsapp_number', 16);
             $table->unsignedInteger('count');
-            $table->string('nationality', 100);
+            $table->string('nationality', 100)->nullable();
             $table->text('notes')->nullable();
             $table->decimal('event_price_snapshot', 10, 2);
             $table->decimal('cost', 18, 2);

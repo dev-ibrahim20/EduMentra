@@ -10,6 +10,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
@@ -50,7 +51,7 @@ class EventController extends Controller
 
     public function store(StoreEventRequest $request): RedirectResponse
     {
-        Event::create($request->safe()->only([
+        $attributes = $request->safe()->only([
             'name',
             'title',
             'description',
@@ -61,7 +62,13 @@ class EventController extends Controller
             'duration_unit',
             'location',
             'event_price',
-        ]));
+        ]);
+
+        if ($request->hasFile('picture')) {
+            $attributes['picture'] = $request->file('picture')->store('events', 'public');
+        }
+
+        Event::create($attributes);
 
         return redirect()
             ->route('admin.events.index')
@@ -75,7 +82,7 @@ class EventController extends Controller
 
     public function update(UpdateEventRequest $request, Event $event): RedirectResponse
     {
-        $event->update($request->safe()->only([
+        $attributes = $request->safe()->only([
             'name',
             'title',
             'description',
@@ -86,7 +93,16 @@ class EventController extends Controller
             'duration_unit',
             'location',
             'event_price',
-        ]));
+        ]);
+
+        if ($request->hasFile('picture')) {
+            if ($event->picture) {
+                Storage::disk('public')->delete($event->picture);
+            }
+            $attributes['picture'] = $request->file('picture')->store('events', 'public');
+        }
+
+        $event->update($attributes);
 
         return redirect()
             ->route('admin.events.index')
