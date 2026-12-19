@@ -43,7 +43,7 @@ button {
     z-index: 1000;
     padding: 0 28px;
     transition: var(--transition);
-    
+
 }
 
 .navbar {
@@ -119,7 +119,7 @@ button {
     color: var(--primary);
 }
 
- 
+
 
 .site-header.scrolled .nav-link:hover,
 .site-header.scrolled .nav-link.active {
@@ -351,7 +351,7 @@ display: none;
     height: 100%;
        overflow: hidden;
     border-radius: inherit;
-    
+
 }
 
 .hero-slide {
@@ -523,7 +523,7 @@ html[lang="ar"] .hero-content h1,html[lang="ar"] .hero-content h2{
     font-weight: 700;
     transition: var(--transition);
 }
-html[lang="ar"] .primary-btn, html[lang="ar"] .video-btn { 
+html[lang="ar"] .primary-btn, html[lang="ar"] .video-btn {
         font-weight: 800;
 }
 .primary-btn i {
@@ -851,7 +851,7 @@ html[dir="rtl"] .primary-btn:hover i {
         background-position: 60% center;
     }
 
-   
+
 
     .hero-container {
         padding: 160px 23px 120px;
@@ -866,7 +866,7 @@ html[dir="rtl"] .primary-btn:hover i {
         margin-bottom: 19px;
     }
 
-  
+
 
     .hero-eyebrow p {
         font-size: 14px;
@@ -1973,7 +1973,7 @@ html[lang="ar"] .programs-section::before{
 }
 .program-link .fa-arrow-left{
     display: none;
-    
+
 }
  html[lang="ar"] .program-link .fa-arrow-left{
     display: block;
@@ -2227,7 +2227,7 @@ html[lang="ar"] .program-link:hover i {
             rgba(6, 55, 47, .91) 50%,
             rgba(6, 35, 31, .94) 100%
         ),
-        url("../images/why-us-bg.jpg") center center / cover no-repeat;
+        url("../../images/why-us-bg.jpg") center center / cover no-repeat;
     overflow: hidden;
     isolation: isolate;
     margin: 10px;
@@ -2706,7 +2706,7 @@ html[lang="ar"] .why-bottom-note {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url(../images/faq-bg.jpg);
+    background-image: url(../../images/faq-bg.jpg);
     pointer-events: none;
         background-repeat: repeat;
     background-size: 200px 200px;
@@ -3380,7 +3380,7 @@ html[lang="ar"] .video-frame-caption {
     );
 }
 
- 
+
 .video-play-btn {
     position: absolute;
     top: 50%;
@@ -3944,7 +3944,7 @@ html[lang="ar"] .testimonial-prev i {
      content: "";
     position: absolute;
     inset: 0;
-    background-image: url(../images/faq-bg.jpg);
+    background-image: url(../../images/faq-bg.jpg);
     pointer-events: none;
         background-repeat: repeat;
     background-size: 200px 200px;
@@ -4284,7 +4284,7 @@ html[dir="rtl"] .map-caption-arrow {
 .site-footer {
     position: relative;
     padding: 90px 0 0;
-    background-image: url("../images/footer-bg.jpg");
+    background-image: url("../../images/footer-bg.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -4586,7 +4586,7 @@ html[dir="rtl"] .footer-bottom {
     display: flex;
     align-items: center;
     padding: 130px 0 100px;
-    background-image: url("../images/blog-hero.jpg");
+    background-image: url("../../images/blog-hero.jpg");
     background-size: cover;
     background-position: center 45%;
     background-repeat: no-repeat;
@@ -4893,7 +4893,7 @@ html[dir="rtl"] .blog-hero-bottom {
     position: absolute;
     inset: 0;
   opacity: 0.15;
-    background-image: url(../images/faq-bg.jpg);
+    background-image: url(../../images/faq-bg.jpg);
     background-size: cover;
     pointer-events: none;
     z-index: -1;
@@ -4911,7 +4911,7 @@ html[dir="rtl"] .blog-hero-bottom {
     max-width: 650px;
 }
 
- 
+
 
 .blog-section-heading h2 {
     color: var(--primary);
@@ -5270,7 +5270,7 @@ html[lang="zh-CN"] button {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background-image: url("../images/contact-hero-bg.jpg");
+    background-image: url("../../images/contact-hero-bg.jpg");
     background-size: cover;
     background-position: center;
     transform: scale(1.03);
@@ -5466,7 +5466,7 @@ html[dir="rtl"] .contact-hero-btn:hover i {
         content: "";
     position: absolute;
     inset: 0;
-    background-image: url(../images/faq-bg.jpg);
+    background-image: url(../../images/faq-bg.jpg);
     pointer-events: none;
         background-repeat: repeat;
     background-size: 200px 200px;
@@ -5501,7 +5501,7 @@ html[dir="rtl"] .contact-hero-btn:hover i {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background-image: url("../images/contact-form-bg.jpg");
+    background-image: url("../../images/contact-form-bg.jpg");
     background-size: cover;
     background-position: center;
     transform: scale(1.02);
@@ -6161,7 +6161,7 @@ html[dir="rtl"] .form-error-message {
     position: absolute;
     inset: 0;
     z-index: -3;
-    background-image: url("../images/blog-hero.jpg");
+    background-image: url("../../images/blog-hero.jpg");
     background-size: cover;
     background-position: center 42%;
     transform: scale(1.02);
@@ -6194,7 +6194,7 @@ html[dir="rtl"] .form-error-message {
 .about-hero .container {
     position: relative;
     z-index: 1;
-   
+
 }
 
 .about-hero-content {
@@ -6414,7 +6414,7 @@ html[lang="zh-CN"] .about-hero-description {
     position: absolute;
     inset: 0;
     z-index: -3;
-    background-image: url("../images/onsite-hero-bg.png");
+    background-image: url("../../images/onsite-hero-bg.png");
     background-size: cover;
     background-position: center;
     transform: scale(1.02);
@@ -6700,7 +6700,7 @@ html[lang="zh-CN"] .onsite-hero-description {
          margin: 0px;
          border-radius: 0;
          border: none;
-   
+
 }
 
     .onsite-hero .container {
@@ -6902,27 +6902,27 @@ html[lang="zh-CN"] .onsite-hero-description {
 }
 
 .feature-arabic .onsite-feature-image {
-    background-image: url("../images/onsite-1.png");
+    background-image: url("../../images/onsite-1.png");
 }
 
 .feature-environment .onsite-feature-image {
-    background-image: url("../images/onsite-1.jpg");
+    background-image: url("../../images/onsite-1.jpg");
 }
 
 .feature-support .onsite-feature-image {
-    background-image: url("../images/onsite-3.png");
+    background-image: url("../../images/onsite-3.png");
 }
 
 .feature-community .onsite-feature-image {
-    background-image: url("../images/onsite-4.jpg");
+    background-image: url("../../images/onsite-4.jpg");
 }
 
 .feature-culture .onsite-feature-image {
-    background-image: url("../images/onsite-5.jpg");
+    background-image: url("../../images/onsite-5.jpg");
 }
 
 .feature-guidance .onsite-feature-image {
-    background-image: url("../images/onsite-6.jpg");
+    background-image: url("../../images/onsite-6.jpg");
 }
 
 html[dir="rtl"] .onsite-features-heading,
@@ -7005,7 +7005,7 @@ html[lang="zh-CN"] .onsite-feature-content p {
     gap: 85px;
 }
 
- 
+
 .onsite-lesson-content {
     position: relative;
     z-index: 2;
@@ -7127,7 +7127,7 @@ html[lang="zh-CN"] .onsite-feature-content p {
     transform: translate(3px, -3px);
 }
 
- 
+
 .onsite-lesson-visual {
     position: relative;
     min-height: 590px;
@@ -7582,21 +7582,21 @@ html[dir="rtl"] .courses-cta-button:hover i {
     position: absolute;
     inset: 0;
     z-index: -3;
-    background: url("../images/contact-hero.jpg") center 45% / cover no-repeat;
+    background: url("../../images/contact-hero.jpg") center 45% / cover no-repeat;
     transform: scale(1.03);
 }
 .instructors-hero-bg {
     position: absolute;
     inset: 0;
     z-index: -3;
-    background: url("../images/instructors-bg.png") center 45% / cover no-repeat;
+    background: url("../../images/instructors-bg.png") center 45% / cover no-repeat;
     transform: scale(1.03);
 }
 .events-hero-bg {
     position: absolute;
     inset: 0;
     z-index: -3;
-    background: url("../images/events.png") center 45% / cover no-repeat;
+    background: url("../../images/events.png") center 45% / cover no-repeat;
     transform: scale(1.03);
 }
 
@@ -9738,7 +9738,7 @@ body.certificate-modal-open {
     position: absolute;
     inset: 0;
     z-index: -3;
-    background-image: url("../images/contact-hero.jpg");
+    background-image: url("../../images/contact-hero.jpg");
     background-size: cover;
     background-position: center;
     transform: scale(1.02);
@@ -10598,7 +10598,7 @@ html[dir="rtl"] .online-learning-btn:hover i {
 .teachers-hero-bg {
     position: absolute;
     inset: 0;
-    background: url("images/teachers-hero.jpg") center/cover no-repeat;
+    background: url("../../images/instructors-bg.png") center/cover no-repeat;
     opacity: .13;
     z-index: -3;
 }
@@ -16580,7 +16580,7 @@ html[dir="rtl"] .event-registration-dialog .booking-form-header {
     align-items: center;
     justify-content: center;
 
-    background-image: url("../images/cta-bg.jpg");
+    background-image: url("../../images/cta-bg.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -17088,34 +17088,34 @@ html[dir="rtl"] .form-input-wrap select {
 
 html[lang="ar"] .fa-arrow-left {
     display: flex;
-} 
+}
 .fa-arrow-right {
    display: block;
 }
 
 html[lang="ar"] .fa-arrow-right {
     display: none;
-} 
+}
 html[lang="ar"] .about-btn {
     font-weight: 700 !important;
-} 
+}
 .instructor-discover-btn .fa-arrow-left {
    display: none;
 }
 
 html[lang="ar"] .instructor-discover-btn .fa-arrow-left {
     display: flex;
-} 
+}
 .instructor-discover-btn .fa-arrow-right {
    display: flex;
 }
 
 html[lang="ar"] .instructor-discover-btn .fa-arrow-right {
     display: none;
-} 
+}
 html[lang="ar"] .about-btn {
     font-weight: 700 !important;
-} 
+}
 
 /* =====================================
    UNIFIED CTA - THREE LEARNING PATHS

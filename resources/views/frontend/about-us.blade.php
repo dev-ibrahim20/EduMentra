@@ -30,8 +30,8 @@
     <meta name="theme-color" content="#06372F" />
     <meta name="msapplication-TileColor" content="#06372F" />
 
-    <link rel="icon" type="image/png" href="images/favicon.png" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="{{ Vite::asset('resources/images/logo.png') }}" />
+    <link rel="apple-touch-icon" href="{{ Vite::asset('resources/images/logo.png') }}" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="EduMentra Learning Centre" />
@@ -78,9 +78,7 @@
       content="EduMentra Learning Centre in Cairo"
     />
 
-    <link rel="stylesheet" href="resources/css/web/bootstrap.min.css" />
-
-    <link rel="stylesheet" href="resources/css/web/all.min.css" />
+    @include('frontend.partials.assets')
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -98,11 +96,10 @@
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
 
-    <link rel="stylesheet" href="resources/css/web/index.css" />
 
     <script type="application/ld+json">
       {
-        "@context": "https://schema.org",
+        "@@context": "https://schema.org",
         "@type": "EducationalOrganization",
         "name": "EduMentra Learning Centre",
         "url": "https://YOUR-DOMAIN/",
@@ -136,203 +133,7 @@
   </head>
 
   <body>
-    <header class="site-header" id="siteHeader">
-      <nav class="navbar navbar-expand-xl">
-        <div class="container-fluid navbar-container">
-          <a href="index.html" class="navbar-brand">
-            <img src="images/logo.png" alt="EduMentra Logo" />
-          </a>
-
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNavigation"
-            aria-label="Toggle navigation"
-          >
-            <i class="fa-solid fa-bars"></i>
-          </button>
-
-          <div class="collapse navbar-collapse" id="mainNavigation">
-            <ul class="navbar-nav mx-auto">
-              <li class="nav-item">
-                <a
-                  href="index.html"
-                  class="nav-link active"
-                  data-en="Home"
-                  data-ar="الرئيسية"
-                  data-zh="首页"
-                >
-                  Home
-                </a>
-              </li>
-
-              <li class="nav-item">
-                <a
-                  href="index.html#about"
-                  class="nav-link"
-                  data-en="About"
-                  data-ar="من نحن"
-                  data-zh="关于我们"
-                >
-                  About
-                </a>
-              </li>
-
-              <li class="nav-item dropdown">
-                <a
-                  href="#programs"
-                  class="nav-link dropdown-toggle"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                  data-en="Programs"
-                  data-ar="البرامج"
-                  data-zh="课程项目"
-                >
-                  Programs
-                </a>
-
-                <ul class="dropdown-menu">
-                  <li>
-                    <a
-                      href="on-site.html"
-                      class="dropdown-item"
-                      data-en="On-site Programs"
-                      data-ar="البرامج الحضورية"
-                      data-zh="线下课程"
-                    >
-                      On-site Programs
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="online.html"
-                      class="dropdown-item"
-                      data-en="Online Programs"
-                      data-ar="البرامج أونلاين"
-                      data-zh="在线课程"
-                    >
-                      Online Programs
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="teachers.html"
-                      class="dropdown-item"
-                      data-en="For Teachers"
-                      data-ar="للمعلمين"
-                      data-zh="教师培训"
-                    >
-                      For Teachers
-                    </a>
-                  </li>
-                </ul>
-              </li>
-
-              <li class="nav-item">
-                <a
-                  href="events.html"
-                  class="nav-link"
-                  data-en="Events"
-                  data-ar="الفعاليات"
-                  data-zh="活动"
-                >
-                  Events
-                </a>
-              </li>
-              <li class="nav-item">
-                <a
-                  href="instructors.html"
-                  class="nav-link"
-                  data-en="Teachers"
-                  data-ar="المعلمون"
-                  data-zh="教师"
-                >
-                  Teachers
-                </a>
-              </li>
-
-              <li class="nav-item">
-                <a
-                  href="contact.html"
-                  class="nav-link"
-                  data-en="Contact"
-                  data-ar="تواصل معنا"
-                  data-zh="联系我们"
-                >
-                  Contact
-                </a>
-              </li>
-            </ul>
-
-            <div class="navbar-actions">
-              <div class="dropdown language-dropdown">
-                <button
-                  class="language-btn dropdown-toggle"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i class="fa-solid fa-globe"></i>
-                  <span class="selected-language">EN</span>
-                  <i class="fa-solid fa-chevron-down language-arrow"></i>
-                </button>
-
-                <ul class="dropdown-menu language-menu">
-                  <li>
-                    <button
-                      class="dropdown-item language-option active"
-                      data-lang="en"
-                      data-flag="🇬🇧"
-                    >
-                      <span>EN</span>
-                      English
-                    </button>
-                  </li>
-
-                  <li>
-                    <button
-                      class="dropdown-item language-option"
-                      data-lang="ar"
-                      data-flag="🇪🇬"
-                    >
-                      <span>AR</span>
-                      العربية
-                    </button>
-                  </li>
-
-                  <li>
-                    <button
-                      class="dropdown-item language-option"
-                      data-lang="zh"
-                      data-flag="🇨🇳"
-                    >
-                      <span>ZH</span>
-                      中文
-                    </button>
-                  </li>
-                </ul>
-              </div>
-
-              <a href="contact.html" class="enroll-btn">
-                
-                <span
-                  data-en="Enroll Now"
-                  data-ar="سجل الآن"
-                  data-zh="立即报名"
-                >
-                  Enroll Now
-                </span>
-
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </header>
+    @include('frontend.partials.Navbar')
 
     <main>
       <section class="about-hero" id="aboutHero">
@@ -342,7 +143,7 @@
 
         <div class="container">
           <div class="about-hero-content">
-         
+
 
             <div class="about-hero-eyebrow">
               <span aria-hidden="true"></span>
@@ -495,7 +296,7 @@
              <div class="about-who-visual">
               <div class="about-who-main-image">
                 <img
-                  src="images/about-us.png"
+                  src="{{ Vite::asset('resources/images/about-us.png') }}"
                   alt="Students learning Arabic in an educational environment at EduMentra in Cairo"
                   loading="lazy"
                   decoding="async"
@@ -573,7 +374,7 @@
              <div class="founder-visual">
               <div class="founder-image-frame">
                 <img
-                  src="images/about-us.png"
+                  src="{{ Vite::asset('resources/images/about-us.png') }}"
                   alt="Hend A. Elkhayyal, Founder and CEO of EduMentra Learning Centre in Cairo"
                   loading="lazy"
                   decoding="async"
@@ -1468,7 +1269,7 @@
            <div class="about-culture-experience">
             <div class="culture-experience-image">
               <img
-                src="images/education.png"
+                src="{{ Vite::asset('resources/images/education.png') }}"
                 alt="Egyptian cultural activities and Arabic language learning experience"
                 loading="lazy"
                 decoding="async"
@@ -1726,7 +1527,7 @@
            <article class="development-service-card quran-development-card">
             <div class="development-card-visual">
               <img
-                src="images/education-2.png"
+                src="{{ Vite::asset('resources/images/education-2.png') }}"
                 alt="Quranic Arabic learning and guided Quran education"
                 loading="lazy"
                 decoding="async"
@@ -1990,7 +1791,7 @@
 
             <div class="professional-development-visual">
               <img
-                src="images/education-3.png"
+                src="{{ Vite::asset('resources/images/education-3.png') }}"
                 alt="Educators developing their teaching and professional skills"
                 loading="lazy"
                 decoding="async"
@@ -2090,7 +1891,7 @@
             <article class="audience-card audience-card-main">
               <div class="audience-card-image">
                 <img
-                  src="images/education-4.png"
+                  src="{{ Vite::asset('resources/images/education-4.png') }}"
                   alt="International students learning Arabic at EduMentra"
                   loading="lazy"
                   decoding="async"
@@ -2502,213 +2303,11 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-overlay"></div>
-
-      <div class="container">
-        <div class="footer-main">
-           <div class="footer-brand">
-            <a href="index.html" class="navbar-brand">
-              <img src="images/logo-2.png" alt="EduMentra Logo" />
-            </a>
-
-            <p
-              data-en="Creating meaningful learning experiences that connect people, languages, cultures, and opportunities."
-              data-ar="نصنع تجارب تعليمية هادفة تربط بين الناس واللغات والثقافات والفرص."
-              data-zh="打造有意义的学习体验，连接人与语言、文化及更多机遇。"
-            >
-              Creating meaningful learning experiences that connect people,
-              languages, cultures, and opportunities.
-            </p>
-
-             <div class="footer-socials">
-              <a href="#" aria-label="Facebook">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-
-              <a href="#" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-              </a>
-
-              <a href="#" aria-label="Tiktok">
-                <i class="fab fa-tiktok"></i>
-              </a>
-
-             
-            </div>
-          </div>
-
-           <div class="footer-column">
-            <h4 data-en="Quick Links" data-ar="روابط سريعة" data-zh="快速链接">
-              Quick Links
-            </h4>
-
-            <ul>
-              <li>
-                <a
-                  href="index.html"
-                  data-en="Home"
-                  data-ar="الرئيسية"
-                  data-zh="首页"
-                  >Home</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="#whoWeAre"
-                  data-en="About Us"
-                  data-ar="من نحن"
-                  data-zh="关于我们"
-                  >About Us</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#programs"
-                  data-en="Our Programs"
-                  data-ar="برامجنا"
-                  data-zh="我们的课程"
-                  >Our Programs</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#testimonials"
-                  data-en="Testimonials"
-                  data-ar="آراء المتعلمين"
-                  data-zh="学员评价"
-                  >Testimonials</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#location"
-                  data-en="Our Location"
-                  data-ar="موقعنا"
-                  data-zh="我们的位置"
-                  >Our Location</a
-                >
-              </li>
-            </ul>
-          </div>
-
-           <div class="footer-column">
-            <h4 data-en="Our Programs" data-ar="برامجنا" data-zh="我们的课程">
-              Our Programs
-            </h4>
-
-            <ul>
-              <li>
-                <a
-                  href="on-site.html"
-                  data-en="On-site Learning"
-                  data-ar="التعلم الحضوري"
-                  data-zh="线下学习"
-                  >On-site Learning</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="online.html"
-                  data-en="Online Learning"
-                  data-ar="التعلم عبر الإنترنت"
-                  data-zh="在线学习"
-                  >Online Learning</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="teachers.html"
-                  data-en="Programs for Teachers"
-                  data-ar="برامج المعلمين"
-                  data-zh="教师培训课程"
-                  >Programs for Teachers</a
-                >
-              </li>
-            </ul>
-          </div>
-
-            <div class="footer-column footer-contact">
-
-                <h4 data-en="Get In Touch"
-                    data-ar="تواصل معنا"
-                    data-zh="联系我们">
-                    Get In Touch
-                </h4>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-map-marker-alt"></i>
-
-                                       <p data-en="16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt"
-   data-ar="16 عمارات العبور، شارع صلاح سالم، الدور السادس، القاهرة، مصر"
-   data-zh="埃及开罗，萨拉赫·萨利姆街，Obour 大厦 16 号，6 楼">
-    16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt
-</p>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-phone-alt"></i>
-
-                    <a href="tel:+201130947464">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                <div class="footer-contact-item">
-
-                    <i class="fab fa-whatsapp"></i>
-
-                    <a href="https://wa.me/201130947464"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Contact EduMentra on WhatsApp">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-envelope"></i>
-
-                    <a href="mailto:info@edumentra.com">
-                        info@edumentra.com
-                    </a>
-
-                </div>
-
-            </div>
-          
-        </div>
-
-         <div class="footer-bottom">
-          <p
-            data-en="© 2026 EduMentra. All Rights Reserved."
-            data-ar="© 2026 إديو منترا. جميع الحقوق محفوظة."
-            data-zh="© 2026 EduMentra。版权所有。"
-          >
-            © 2026 EduMentra. All Rights Reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="resources/js/web/bootstrap.bundle.min.js"></script>
+    @include('frontend.partials.Footer')
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <script src="resources/js/web/index.js"></script>
   </body>
 </html>

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
- 
+
 <title>Arabic Language & Cultural Events | EduMentra</title>
 
 <meta name="description"
@@ -34,10 +34,8 @@
 <meta name="twitter:image"
       content="https://YOUR-DOMAIN.com/images/events-og.jpg">
 
- 
-    <link rel="stylesheet" href="resources/css/web/bootstrap.min.css" />
 
-    <link rel="stylesheet" href="resources/css/web/all.min.css" />
+    @include('frontend.partials.assets')
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -55,8 +53,7 @@
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
 
-    <link rel="stylesheet" href="resources/css/web/index.css" />
-    
+
 
 
 
@@ -64,188 +61,7 @@
 
   <body>
 
-   <header class="site-header" id="siteHeader">
-
-    <nav class="navbar navbar-expand-xl">
-
-        <div class="container-fluid navbar-container">
-
-            <a href="index.html" class="navbar-brand">
-                <img src="images/logo.png" alt="EduMentra Logo">
-            </a>
-
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavigation"
-                aria-label="Toggle navigation">
-
-                <i class="fa-solid fa-bars"></i>
-
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNavigation">
-
-                <ul class="navbar-nav mx-auto">
-
-                    <li class="nav-item">
-                        <a href="index.html" class="nav-link active"
-                            data-en="Home"
-                            data-ar="الرئيسية"
-                            data-zh="首页">
-                            Home
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="about-us.html" class="nav-link"
-                            data-en="About"
-                            data-ar="من نحن"
-                            data-zh="关于我们">
-                            About
-                        </a>
-                    </li>
-
-                    <li class="nav-item dropdown">
-
-                        <a href="#programs"
-                            class="nav-link dropdown-toggle"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            data-en="Programs"
-                            data-ar="البرامج"
-                            data-zh="课程项目">
-                            Programs
-                        </a>
-
-                        <ul class="dropdown-menu">
-
-                            <li>
-                                <a href="on-site.html" class="dropdown-item"
-                                    data-en="On-site Programs"
-                                    data-ar="البرامج الحضورية"
-                                    data-zh="线下课程">
-                                    On-site Programs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="online.html" class="dropdown-item"
-                                    data-en="Online Programs"
-                                    data-ar="البرامج أونلاين"
-                                    data-zh="在线课程">
-                                    Online Programs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="teachers.html" class="dropdown-item"
-                                    data-en="For Teachers"
-                                    data-ar="للمعلمين"
-                                    data-zh="教师培训">
-                                    For Teachers
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#events" class="nav-link"
-                            data-en="Events"
-                            data-ar="الفعاليات"
-                            data-zh="活动">
-                            Events
-                        </a>
-                    </li>
-
-                  <li class="nav-item">
-                                <a href="instructors.html" class="nav-link"
-                                    data-en=" Teachers"
-                                    data-ar="المعلمين"
-                                    data-zh="教师培训">
-                                     Teachers
-                                </a>
-                            </li>
-
-                    <li class="nav-item">
-                        <a href="contact.html" class="nav-link"
-                            data-en="Contact"
-                            data-ar="تواصل معنا"
-                            data-zh="联系我们">
-                            Contact
-                        </a>
-                    </li>
-
-                </ul>
-
-                <div class="navbar-actions">
-
-                    <div class="dropdown language-dropdown">
-
-                        <button class="language-btn dropdown-toggle"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
-
-                            <i class="fa-solid fa-globe"></i>
-                            <span class="selected-language">EN</span>
-                            <i class="fa-solid fa-chevron-down language-arrow"></i>
-
-                        </button>
-
-                        <ul class="dropdown-menu language-menu">
-
-                            <li>
-                                <button class="dropdown-item language-option active"
-                                    data-lang="en" data-flag="🇬🇧">
-                                    <span>EN</span>
-                                    English
-                                </button>
-                            </li>
-
-                            <li>
-                                <button class="dropdown-item language-option"
-                                    data-lang="ar" data-flag="🇪🇬">
-                                    <span>AR</span>
-                                    العربية
-                                </button>
-                            </li>
-
-                            <li>
-                                <button class="dropdown-item language-option"
-                                    data-lang="zh" data-flag="🇨🇳">
-                                    <span>ZH</span>
-                                    中文
-                                </button>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                    <a href="contact.html" class="enroll-btn">
-
-                        <span
-                            data-en="Enroll Now"
-                            data-ar="سجل الآن"
-                            data-zh="立即报名">
-                            Enroll Now
-                        </span>
-
-                        <i class="fa-solid fa-arrow-right"></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-</header>
+   @include('frontend.partials.Navbar')
 
   <main>
 
@@ -390,11 +206,44 @@
 
         <div class="events-grid">
 
-             <article class="event-card">
+          @if ($events->isNotEmpty())
+            @foreach ($events as $event)
+              <article class="event-card">
+                <div class="event-image">
+                  <span class="event-week">{{ $event->date?->format('d/m/Y') }}</span>
+                  <span class="event-category">{{ $event->location }}</span>
+                </div>
+                <div class="event-content">
+                  <div class="event-meta">
+                    <span>
+                      <i class="far fa-calendar" aria-hidden="true"></i>
+                      <span>{{ $event->date?->format('d/m/Y') }}</span>
+                    </span>
+                    <span>
+                      <i class="far fa-clock" aria-hidden="true"></i>
+                      <span>{{ $event->event_time }}</span>
+                    </span>
+                  </div>
+                  <h3>{{ $event->title ?: $event->name }}</h3>
+                  <p>{{ $event->description }}</p>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                    <span>{{ $event->location }}</span>
+                  </div>
+                  <a href="{{ route('frontend.event-details', ['event' => $event->slug]) }}" class="event-card-btn">
+                    <span>عرض التفاصيل</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+            @endforeach
+          @endif
+          @if ($events->isEmpty())
+           <article class="event-card">
 
                 <div class="event-image">
 
-                    <img src="images/event-1.jpg"
+                    <img src="{{ Vite::asset('resources/images/event-1.jpg') }}"
                          alt="Arabic language conversation café and group speaking practice"
                          loading="lazy"
                          decoding="async">
@@ -463,7 +312,7 @@
                         </span>
                     </div>
 
-                    <a href="event-details.html" class="event-card-btn"
+                    <a href="{{ route('frontend.events') }}" class="event-card-btn"
                        aria-label="View Arabic Language Café event details">
 
                         <span data-en="View Details"
@@ -484,7 +333,7 @@
 
                 <div class="event-image">
 
-                    <img src="images/event-2.jpg"
+                    <img src="{{ Vite::asset('resources/images/event-2.jpg') }}"
                          alt="Egyptian cooking activity introducing food vocabulary and culture"
                          loading="lazy"
                          decoding="async">
@@ -553,7 +402,7 @@
                         </span>
                     </div>
 
-                    <a href="event-details.html" class="event-card-btn"
+                    <a href="{{ route('frontend.events') }}" class="event-card-btn"
                        aria-label="View Cook in Arabic event details">
 
                         <span data-en="View Details"
@@ -574,7 +423,7 @@
 
                 <div class="event-image">
 
-                    <img src="images/event-3.jpg"
+                    <img src="{{ Vite::asset('resources/images/event-3.jpg') }}"
                          alt="Arabic calligraphy workshop exploring traditional Arabic lettering"
                          loading="lazy"
                          decoding="async">
@@ -644,7 +493,7 @@
                         </span>
                     </div>
 
-                    <a href="event-details.html" class="event-card-btn"
+                    <a href="{{ route('frontend.events') }}" class="event-card-btn"
                        aria-label="View Arabic Calligraphy Workshop details">
 
                         <span data-en="View Details"
@@ -665,7 +514,7 @@
 
                 <div class="event-image">
 
-                    <img src="images/event-4.jpg"
+                    <img src="{{ Vite::asset('resources/images/event-4.jpg') }}"
                          alt="Cairo cultural exploration and practical Arabic language experience"
                          loading="lazy"
                          decoding="async">
@@ -734,7 +583,7 @@
                         </span>
                     </div>
 
-                    <a href="event-details.html" class="event-card-btn"
+                    <a href="{{ route('frontend.events') }}" class="event-card-btn"
                        aria-label="View Cairo in Arabic event details">
 
                         <span data-en="View Details"
@@ -750,6 +599,7 @@
                 </div>
             </article>
 
+          @endif
         </div>
 
     </div>
@@ -759,213 +609,11 @@
 
 
 
- <footer class="site-footer">
-      <div class="footer-overlay"></div>
-
-      <div class="container">
-        <div class="footer-main">
-           <div class="footer-brand">
-            <a href="index.html" class="navbar-brand">
-              <img src="images/logo-2.png" alt="EduMentra Logo" />
-            </a>
-
-            <p
-              data-en="Creating meaningful learning experiences that connect people, languages, cultures, and opportunities."
-              data-ar="نصنع تجارب تعليمية هادفة تربط بين الناس واللغات والثقافات والفرص."
-              data-zh="打造有意义的学习体验，连接人与语言、文化及更多机遇。"
-            >
-              Creating meaningful learning experiences that connect people,
-              languages, cultures, and opportunities.
-            </p>
-
-            <div class="footer-socials">
-              <a href="#" aria-label="Facebook">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-
-              <a href="#" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-              </a>
-
-              <a href="#" aria-label="Tiktok">
-                <i class="fab fa-tiktok"></i>
-              </a>
-
-             
-            </div>
-          </div>
-
-           <div class="footer-column">
-            <h4 data-en="Quick Links" data-ar="روابط سريعة" data-zh="快速链接">
-              Quick Links
-            </h4>
-
-            <ul>
-              <li>
-                <a
-                  href="index.html"
-                  data-en="Home"
-                  data-ar="الرئيسية"
-                  data-zh="首页"
-                  >Home</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="about-us.html"
-                  data-en="About Us"
-                  data-ar="من نحن"
-                  data-zh="关于我们"
-                  >About Us</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#programs"
-                  data-en="Our Programs"
-                  data-ar="برامجنا"
-                  data-zh="我们的课程"
-                  >Our Programs</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#testimonials"
-                  data-en="Testimonials"
-                  data-ar="آراء المتعلمين"
-                  data-zh="学员评价"
-                  >Testimonials</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#location"
-                  data-en="Our Location"
-                  data-ar="موقعنا"
-                  data-zh="我们的位置"
-                  >Our Location</a
-                >
-              </li>
-            </ul>
-          </div>
-
-           <div class="footer-column">
-            <h4 data-en="Our Programs" data-ar="برامجنا" data-zh="我们的课程">
-              Our Programs
-            </h4>
-
-            <ul>
-              <li>
-                <a
-                  href="on-site.html"
-                  data-en="On-site Learning"
-                  data-ar="التعلم الحضوري"
-                  data-zh="线下学习"
-                  >On-site Learning</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="online.html"
-                  data-en="Online Learning"
-                  data-ar="التعلم عبر الإنترنت"
-                  data-zh="在线学习"
-                  >Online Learning</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="teachers.html"
-                  data-en="Programs for Teachers"
-                  data-ar="برامج المعلمين"
-                  data-zh="教师培训课程"
-                  >Programs for Teachers</a
-                >
-              </li>
-            </ul>
-          </div>
-
-            <div class="footer-column footer-contact">
-
-                <h4 data-en="Get In Touch"
-                    data-ar="تواصل معنا"
-                    data-zh="联系我们">
-                    Get In Touch
-                </h4>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-map-marker-alt"></i>
-
-                                       <p data-en="16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt"
-   data-ar="16 عمارات العبور، شارع صلاح سالم، الدور السادس، القاهرة، مصر"
-   data-zh="埃及开罗，萨拉赫·萨利姆街，Obour 大厦 16 号，6 楼">
-    16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt
-</p>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-phone-alt"></i>
-
-                    <a href="tel:+201130947464">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                <div class="footer-contact-item">
-
-                    <i class="fab fa-whatsapp"></i>
-
-                    <a href="https://wa.me/201130947464"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Contact EduMentra on WhatsApp">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-envelope"></i>
-
-                    <a href="mailto:info@edumentra.com">
-                        info@edumentra.com
-                    </a>
-
-                </div>
-
-            </div>
-          
-        </div>
-
-         <div class="footer-bottom">
-          <p
-            data-en="© 2026 EduMentra. All Rights Reserved."
-            data-ar="© 2026 إديو منترا. جميع الحقوق محفوظة."
-            data-zh="© 2026 EduMentra。版权所有。"
-          >
-            © 2026 EduMentra. All Rights Reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
- 
-    <script src="resources/js/web/bootstrap.bundle.min.js"></script>
+ @include('frontend.partials.Footer')
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <script src="resources/js/web/index.js"></script>
   </body>
 </html>

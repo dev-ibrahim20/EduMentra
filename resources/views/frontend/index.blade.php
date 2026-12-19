@@ -25,10 +25,8 @@
 <meta name="twitter:description" content="Learn Arabic, build communication skills, and connect with Arabic culture.">
 <meta name="twitter:image" content="https://YOUR-DOMAIN.com/resources/images/edumentra-video-cover.jpg">
 
- 
-    <link rel="stylesheet" href="../../css/web/bootstrap.min.css" />
 
-    <link rel="stylesheet" href="../../css/web/all.min.css" />
+    @include('frontend.partials.assets')
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,13 +39,12 @@
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
 
-    <link rel="stylesheet" href="../../css/web/index.css" />
-    
+
 
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+    "@@context": "https://schema.org",
   "@type": "EducationalOrganization",
   "@id": "https://edumentra.com/#organization",
   "name": "EduMentra Learning Centre",
@@ -91,195 +88,14 @@
 
   <body>
 
-   
-<header class="site-header" id="siteHeader">
 
-    <nav class="navbar navbar-expand-xl">
-
-        <div class="container-fluid navbar-container">
-
-            <a href="#home" class="navbar-brand">
-                <img src="../../images/logo.png" alt="EduMentra Logo">
-            </a>
-
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavigation"
-                aria-label="Toggle navigation">
-
-                <i class="fa-solid fa-bars"></i>
-
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNavigation">
-
-                <ul class="navbar-nav mx-auto">
-
-                    <li class="nav-item">
-                        <a href="#home" class="nav-link active"
-                            data-en="Home"
-                            data-ar="الرئيسية"
-                            data-zh="首页">
-                            Home
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="about-us.html" class="nav-link"
-                            data-en="About"
-                            data-ar="من نحن"
-                            data-zh="关于我们">
-                            About
-                        </a>
-                    </li>
-
-                    <li class="nav-item dropdown">
-
-                        <a href="#programs"
-                            class="nav-link dropdown-toggle"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            data-en="Programs"
-                            data-ar="البرامج"
-                            data-zh="课程项目">
-                            Programs
-                        </a>
-
-                        <ul class="dropdown-menu">
-
-                            <li>
-                                <a href="on-site.html" class="dropdown-item"
-                                    data-en="On-site Programs"
-                                    data-ar="البرامج الحضورية"
-                                    data-zh="线下课程">
-                                    On-site Programs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="online.html" class="dropdown-item"
-                                    data-en="Online Programs"
-                                    data-ar="البرامج أونلاين"
-                                    data-zh="在线课程">
-                                    Online Programs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="teachers.html" class="dropdown-item"
-                                    data-en="For Teachers"
-                                    data-ar="للمعلمين"
-                                    data-zh="教师培训">
-                                    For Teachers
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="events.html" class="nav-link"
-                            data-en="Events"
-                            data-ar="الفعاليات"
-                            data-zh="活动">
-                            Events
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="instructors.html" class="nav-link"
-   data-en="Teachers"
-   data-ar="المعلمون"
-   data-zh="教师">
-    Teachers
-</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="contact.html" class="nav-link"
-                            data-en="Contact"
-                            data-ar="تواصل معنا"
-                            data-zh="联系我们">
-                            Contact
-                        </a>
-                    </li>
-
-                </ul>
-
-                <div class="navbar-actions">
-
-                    <div class="dropdown language-dropdown">
-
-                        <button class="language-btn dropdown-toggle"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
-
-                            <i class="fa-solid fa-globe"></i>
-                            <span class="selected-language">EN</span>
-                            <i class="fa-solid fa-chevron-down language-arrow"></i>
-
-                        </button>
-
-                        <ul class="dropdown-menu language-menu">
-
-                            <li>
-                                <button class="dropdown-item language-option active"
-                                    data-lang="en" data-flag="🇬🇧">
-                                    <span>EN</span>
-                                    English
-                                </button>
-                            </li>
-
-                            <li>
-                                <button class="dropdown-item language-option"
-                                    data-lang="ar" data-flag="🇪🇬">
-                                    <span>AR</span>
-                                    العربية
-                                </button>
-                            </li>
-
-                            <li>
-                                <button class="dropdown-item language-option"
-                                    data-lang="zh" data-flag="🇨🇳">
-                                    <span>ZH</span>
-                                    中文
-                                </button>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                    <a href="contact.html" class="enroll-btn">
-
-                        <span
-                            data-en="Enroll Now"
-                            data-ar="سجل الآن"
-                            data-zh="立即报名">
-                            Enroll Now
-                        </span>
-
-                        <i class="fa-solid fa-arrow-right"></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-</header>
+@include('frontend.partials.Navbar')
 
 
- 
+
     <main>
 
-       
+
 
 
 <section class="hero-section" id="home">
@@ -287,7 +103,7 @@
     <div class="hero-slider">
 
          <div class="hero-slide active"
-            style="background-image: url('../../images/hero-1.png');">
+            style="background-image: url('{{ Vite::asset('resources/images/hero-1.png') }}');">
 
             <div class="hero-overlay"></div>
 
@@ -364,7 +180,7 @@
 
 
          <div class="hero-slide"
-            style="background-image: url('../../images/hero2.png');">
+            style="background-image: url('{{ Vite::asset('resources/images/hero2.png') }}');">
 
             <div class="hero-overlay"></div>
 
@@ -440,7 +256,7 @@
 
 
          <div class="hero-slide"
-            style="background-image: url('../../images/hero-3.png');">
+            style="background-image: url('{{ Vite::asset('resources/images/hero-3.png') }}');">
 
             <div class="hero-overlay"></div>
 
@@ -541,7 +357,7 @@
 
 </section>
 
-        
+
 
 
 
@@ -557,7 +373,7 @@
 
                     <div class="about-main-image">
 
-                        <img src="../../images/about-2.jpg"
+                        <img src="{{ Vite::asset('resources/images/about-2.jpg') }}"
                              alt="EduMentra Arabic language learning and education">
 
                         <div class="about-image-overlay"></div>
@@ -806,16 +622,17 @@
 
         <div class="row g-4">
 
-             <div class="col-lg-4 col-md-6">
+              @forelse ($programs as $program)
+                 <div class="col-lg-4 col-md-6">
 
                 <div class="program-card">
 
                     <div class="program-image">
 
-                        <img src="../../images/program-1.jpg"
-                             alt="In-person Arabic language classes at EduMentra in Cairo">
+                        <img src="{{ asset('storage/'.$program->picture) }}"
+                            alt="{{ $program->name }}">
 
-                        <span class="program-number">01</span>
+                        <span class="program-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
 
                         <div class="program-icon">
                             <i class="fas fa-school"></i>
@@ -826,40 +643,18 @@
 
                     <div class="program-content">
 
-                        <span class="program-category"
-                              data-en="IN-PERSON ARABIC CLASSES"
-                              data-ar="دروس اللغة العربية الحضورية"
-                              data-zh="面对面阿拉伯语课程">
-                            IN-PERSON ARABIC CLASSES
-                        </span>
+                        <span class="program-category">{{ $program->tag }}</span>
 
-                        <h3 data-en="On-site Learning"
-                            data-ar="التعلم الحضوري"
-                            data-zh="线下学习">
-                            On-site Learning
-                        </h3>
+                        <h3>{{ $program->name }}</h3>
 
-                        <p data-en="Learn Arabic face-to-face at our Cairo centre through interactive lessons, guided practice, and opportunities to communicate and experience the language in a supportive learning environment."
-                           data-ar="تعلم اللغة العربية بشكل مباشر في مركزنا بالقاهرة من خلال دروس تفاعلية وتدريبات عملية وفرص للتواصل وممارسة اللغة داخل بيئة تعليمية داعمة."
-                           data-zh="在我们位于开罗的学习中心面对面学习阿拉伯语，通过互动课程、指导练习和交流机会，在良好的学习环境中体验和运用语言。">
-
-                            Learn Arabic face-to-face at our Cairo centre
-                            through interactive lessons, guided practice,
-                            and opportunities to communicate and experience
-                            the language in a supportive learning environment.
-
-                        </p>
+                        <p>{{ $program->description }}</p>
 
 
-                        <a href="onsite.html" class="program-link">
+                        <a href="{{ route('frontend.courses') }}" class="program-link">
 
                             <i class="fas fa-arrow-left"></i>
 
-                            <span data-en="Explore On-site Classes"
-                                  data-ar="اكتشف الدروس الحضورية"
-                                  data-zh="了解线下课程">
-                                Explore On-site Classes
-                            </span>
+                                                        <span>اكتشف البرنامج</span>
 
                             <i class="fas fa-arrow-right"></i>
 
@@ -869,144 +664,17 @@
 
                 </div>
 
-            </div>
-
-
-             <div class="col-lg-4 col-md-6">
-
-                <div class="program-card">
-
-                    <div class="program-image">
-
-                        <img src="../../images/program-2.jpg"
-                             alt="Online Arabic lessons for learners worldwide">
-
-                        <span class="program-number">02</span>
-
-                        <div class="program-icon">
-                            <i class="fas fa-laptop"></i>
-                        </div>
-
-                    </div>
-
-
-                    <div class="program-content">
-
-                        <span class="program-category"
-                              data-en="ONLINE ARABIC LEARNING"
-                              data-ar="تعلم العربية عبر الإنترنت"
-                              data-zh="在线阿拉伯语学习">
-                            ONLINE ARABIC LEARNING
-                        </span>
-
-                        <h3 data-en="Online Learning"
-                            data-ar="التعلم عبر الإنترنت"
-                            data-zh="在线学习">
-                            Online Learning
-                        </h3>
-
-                        <p data-en="Study Arabic online from anywhere in the world. Our flexible learning programmes help non-native speakers improve their language skills through engaging lessons and personalised learning support."
-                           data-ar="ادرس اللغة العربية عبر الإنترنت من أي مكان في العالم. تساعد برامجنا التعليمية المرنة غير الناطقين بالعربية على تطوير مهاراتهم من خلال دروس تفاعلية ودعم تعليمي مخصص."
-                           data-zh="无论身处世界何处，都可以在线学习阿拉伯语。我们的灵活课程通过互动教学和个性化学习支持，帮助非阿拉伯语母语者提升语言能力。">
-
-                            Study Arabic online from anywhere in the world.
-                            Our flexible learning programmes help non-native
-                            speakers improve their language skills through
-                            engaging lessons and personalised learning support.
-
-                        </p>
-
-
-                        <a href="online.html" class="program-link">
-
-                            <i class="fas fa-arrow-left"></i>
-
-                            <span data-en="Explore Online Classes"
-                                  data-ar="اكتشف الدروس أونلاين"
-                                  data-zh="了解在线课程">
-                                Explore Online Classes
-                            </span>
-
-                            <i class="fas fa-arrow-right"></i>
-
-                        </a>
-
-                    </div>
-
                 </div>
-
-            </div>
-
-
-             <div class="col-lg-4 col-md-6">
-
-                <div class="program-card">
-
-                    <div class="program-image">
-
-                        <img src="../../images/program-3.jpg"
-                             alt="Professional teacher Training and training programmes">
-
-                        <span class="program-number">03</span>
-
-                        <div class="program-icon">
-                            <i class="fas fa-chalkboard-teacher"></i>
-                        </div>
-
-                    </div>
-
-
-                    <div class="program-content">
-
-                        <span class="program-category"
-                              data-en="TEACHER Training"
-                              data-ar="التطوير المهني للمعلمين"
-                              data-zh="教师专业发展">
-                            TEACHER Training
-                        </span>
-
-                        <h3 data-en="Programs for Teachers"
-                            data-ar="برامج المعلمين"
-                            data-zh="教师发展项目">
-                            Programs for Teachers
-                        </h3>
-
-                        <p data-en="Develop your teaching skills through professional learning opportunities, effective educational approaches, and practical insights designed to support your growth as an educator."
-                           data-ar="طور مهاراتك التعليمية من خلال فرص التعلم المهني والأساليب التعليمية الفعالة والخبرات العملية المصممة لدعم تطورك كمعلم."
-                           data-zh="通过专业学习机会、有效的教育方法和实践经验，提升教学技能，助力您作为教育工作者不断成长。">
-
-                            Develop your teaching skills through professional
-                            learning opportunities, effective educational
-                            approaches, and practical insights designed to
-                            support your growth as an educator.
-
-                        </p>
-
-
-                        <a href="teachers.html" class="program-link">
-
-                            <i class="fas fa-arrow-left"></i>
-
-                            <span data-en="Explore Teacher Programs"
-                                  data-ar="اكتشف برامج المعلمين"
-                                  data-zh="了解教师发展项目">
-                                Explore Teacher Programs
-                            </span>
-
-                            <i class="fas fa-arrow-right"></i>
-
-                        </a>
-
-                    </div>
-
+            @empty
+                <div class="col-12">
+                    <p>لا توجد برامج متاحة حاليًا.</p>
                 </div>
-
-            </div>
+            @endforelse
 
         </div>
 
 
-        
+
         <div class="programs-footer">
 
             <p data-en="Your journey. Your goals. Your way to grow."
@@ -1062,6 +730,51 @@
 
          <div class="row g-4">
 
+            @if ($courses->isNotEmpty())
+                @foreach ($courses as $course)
+                    <div class="col-lg-6 col-md-6">
+                        <div class="learning-path-card">
+                            <div class="learning-path-image">
+                                <img src="{{ asset('storage/'.$course->program->picture) }}"
+                                     alt="{{ $course->program->name }}">
+
+                                <span class="learning-path-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <div class="learning-path-image-overlay"></div>
+
+                                <span class="learning-path-tag">
+                                    {{ $course->program->tag }}
+                                </span>
+                            </div>
+
+                            <div class="learning-path-content">
+                                <div class="learning-path-icon">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+
+                                <h3>{{ $course->program->name }}</h3>
+                                <p>{{ $course->second_description }}</p>
+
+                                <div class="learning-path-meta">
+                                    <span>
+                                        <i class="fas fa-graduation-cap"></i>
+                                        {{ $course->number_of_levels }} مستويات
+                                    </span>
+
+                                    <span>
+                                        <i class="fas fa-clock"></i>
+                                        {{ $course->durationLabel() }}
+                                    </span>
+                                </div>
+
+                                <a href="{{ route('frontend.courses') }}" class="learning-path-btn">
+                                    <span>اكتشف الكورس</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @else
 
              <div class="col-lg-6 col-md-6">
 
@@ -1069,7 +782,7 @@
 
                     <div class="learning-path-image">
 
-                        <img src="../../images/path-1.jpg"
+                        <img src="{{ Vite::asset('resources/images/path-1.jpg') }}"
                              alt="Modern Standard Arabic language learning">
 
                         <span class="learning-path-number">01</span>
@@ -1082,7 +795,6 @@
                               data-zh="基础与流利表达">
                             FOUNDATION & FLUENCY
                         </span>
-
                     </div>
 
 
@@ -1160,7 +872,7 @@
 
                     <div class="learning-path-image">
 
-                        <img src="../../images/path-2.jpg"
+                        <img src="{{ Vite::asset('resources/images/path-2.jpg') }}"
                              alt="Egyptian Colloquial Arabic learning and Egyptian culture">
 
                         <span class="learning-path-number">02</span>
@@ -1251,7 +963,7 @@
 
                     <div class="learning-path-image">
 
-                        <img src="../../images/path-3.jpg"
+                        <img src="{{ Vite::asset('resources/images/path-3.jpg') }}"
                              alt="Quran recitation and Tajweed learning">
 
                         <span class="learning-path-number">03</span>
@@ -1341,7 +1053,7 @@
 
                     <div class="learning-path-image">
 
-                        <img src="../../images/path-4.jpg"
+                        <img src="{{ Vite::asset('resources/images/path-4.jpg') }}"
                              alt="Professional Arabic communication in a business environment">
 
                         <span class="learning-path-number">04</span>
@@ -1413,7 +1125,7 @@
                                   data-zh="了解课程">
                                 Explore Course
                             </span>
- <i class="fas fa-arrow-left"></i>
+                            <i class="fas fa-arrow-left"></i>
                             <i class="fas fa-arrow-right"></i>
 
                         </a>
@@ -1422,6 +1134,7 @@
 
                 </div>
 
+                @endif
             </div>
 
         </div>
@@ -1956,7 +1669,7 @@
                             </span>
                         </button>
 
-                       
+
 <div class="faq-answer">
     <div class="faq-answer-inner">
         <p data-en="You can start by contacting our team through the contact page or WhatsApp at"
@@ -2075,7 +1788,7 @@
 
                 <div class="video-frame">
 
-                    <img src="../../images/program-1.jpg"
+                    <img src="{{ Vite::asset('resources/images/program-1.jpg') }}"
                          alt="Arabic language learning at EduMentra"
                          class="video-cover">
 
@@ -2182,6 +1895,7 @@
             <div class="swiper testimonialsSwiper">
                 <div class="swiper-wrapper">
 
+                    @forelse ($customerReviews as $customerReview)
                      <div class="swiper-slide">
                         <div class="testimonial-card">
 
@@ -2199,15 +1913,7 @@
                                 </div>
                             </div>
 
-                            <p class="testimonial-text"
-                               data-en="Learning Arabic can be an exciting journey when lessons connect language with real-life communication. Discover a learning approach that helps you build confidence step by step."
-                               data-ar="يمكن أن يكون تعلم اللغة العربية رحلة ممتعة عندما ترتبط الدروس بالتواصل في الحياة اليومية. اكتشف أسلوبًا تعليميًا يساعدك على بناء الثقة خطوة بخطوة."
-                               data-zh="当课程将语言学习与现实生活中的交流结合起来时，学习阿拉伯语会成为一段令人兴奋的旅程。通过循序渐进的学习建立自信。">
-                                Learning Arabic can be an exciting journey when
-                                lessons connect language with real-life communication.
-                                Discover a learning approach that helps you build
-                                confidence step by step.
-                            </p>
+                            <p class="testimonial-text">{{ $customerReview->comment }}</p>
 
                             <div class="testimonial-divider"></div>
 
@@ -2217,16 +1923,8 @@
                                 </div>
 
                                 <div class="author-info">
-                                    <h4 data-en="Arabic Language Learning"
-                                        data-ar="تعلم اللغة العربية"
-                                        data-zh="阿拉伯语学习">
-                                        Arabic Language Learning
-                                    </h4>
-                                    <span data-en="Learning Experience"
-                                          data-ar="تجربة تعليمية"
-                                          data-zh="学习体验">
-                                        Learning Experience
-                                    </span>
+                                    <h4>{{ $customerReview->name }}</h4>
+                                    <span>{{ $customerReview->system_type }}</span>
                                 </div>
 
                                 <div class="author-location">
@@ -2236,171 +1934,13 @@
 
                         </div>
                     </div>
-
-                     <div class="swiper-slide">
-                        <div class="testimonial-card">
-
-                            <div class="testimonial-top">
-                                <div class="testimonial-quote">
-                                    <i class="fas fa-quote-right"></i>
-                                </div>
-
-                                <div class="testimonial-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
+                    @empty
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">لا توجد تقييمات منشورة حتى الآن.</p>
                             </div>
-
-                            <p class="testimonial-text"
-                               data-en="Studying Arabic in Cairo offers an opportunity to connect language learning with the surrounding culture. Explore Arabic through a learning experience beyond textbooks."
-                               data-ar="توفر دراسة اللغة العربية في القاهرة فرصة لربط تعلم اللغة بالثقافة المحيطة بها. استكشف العربية من خلال تجربة تعليمية تتجاوز الكتب الدراسية."
-                               data-zh="在开罗学习阿拉伯语，可以将语言学习与当地文化联系起来。通过超越课本的学习体验探索阿拉伯语。">
-                                Studying Arabic in Cairo offers an opportunity
-                                to connect language learning with the surrounding
-                                culture. Explore Arabic through a learning experience
-                                beyond textbooks.
-                            </p>
-
-                            <div class="testimonial-divider"></div>
-
-                            <div class="testimonial-author">
-                                <div class="author-avatar">
-                                    <i class="fas fa-user"></i>
-                                </div>
-
-                                <div class="author-info">
-                                    <h4 data-en="On-site Arabic Learning"
-                                        data-ar="تعلم العربية حضوريًا"
-                                        data-zh="线下阿拉伯语学习">
-                                        On-site Arabic Learning
-                                    </h4>
-                                    <span data-en="Cairo Learning Experience"
-                                          data-ar="تجربة التعلم في القاهرة"
-                                          data-zh="开罗学习体验">
-                                        Cairo Learning Experience
-                                    </span>
-                                </div>
-
-                                <div class="author-location">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                </div>
-                            </div>
-
                         </div>
-                    </div>
-
-                     <div class="swiper-slide">
-                        <div class="testimonial-card">
-
-                            <div class="testimonial-top">
-                                <div class="testimonial-quote">
-                                    <i class="fas fa-quote-right"></i>
-                                </div>
-
-                                <div class="testimonial-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                            </div>
-
-                            <p class="testimonial-text"
-                               data-en="Online Arabic learning makes it possible to explore the language from different parts of the world. A flexible learning format can help learners work towards their personal goals."
-                               data-ar="يتيح تعلم اللغة العربية عبر الإنترنت فرصة دراسة اللغة من مختلف أنحاء العالم. كما تساعد مرونة التعلم المتعلمين على العمل نحو تحقيق أهدافهم الشخصية."
-                               data-zh="在线阿拉伯语学习让世界各地的学习者都有机会探索这门语言。灵活的学习方式有助于学习者朝着个人目标不断前进。">
-                                Online Arabic learning makes it possible to
-                                explore the language from different parts
-                                of the world. A flexible learning format can
-                                help learners work towards their personal goals.
-                            </p>
-
-                            <div class="testimonial-divider"></div>
-
-                            <div class="testimonial-author">
-                                <div class="author-avatar">
-                                    <i class="fas fa-user"></i>
-                                </div>
-
-                                <div class="author-info">
-                                    <h4 data-en="Online Arabic Learning"
-                                        data-ar="تعلم العربية عبر الإنترنت"
-                                        data-zh="在线阿拉伯语学习">
-                                        Online Arabic Learning
-                                    </h4>
-                                    <span data-en="Online Learning Experience"
-                                          data-ar="تجربة التعلم عن بُعد"
-                                          data-zh="在线学习体验">
-                                        Online Learning Experience
-                                    </span>
-                                </div>
-
-                                <div class="author-location">
-                                    <i class="fas fa-globe"></i>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                     <div class="swiper-slide">
-                        <div class="testimonial-card">
-
-                            <div class="testimonial-top">
-                                <div class="testimonial-quote">
-                                    <i class="fas fa-quote-right"></i>
-                                </div>
-
-                                <div class="testimonial-stars">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                            </div>
-
-                            <p class="testimonial-text"
-                               data-en="Understanding Arabic culture adds another dimension to learning the language. Discover how language and culture come together to create a richer learning experience."
-                               data-ar="يضيف فهم الثقافة العربية بُعدًا آخر إلى تعلم اللغة. اكتشف كيف تجتمع اللغة والثقافة لتقديم تجربة تعليمية أكثر ثراءً."
-                               data-zh="了解阿拉伯文化为语言学习增添了新的维度。探索语言与文化如何结合，带来更丰富的学习体验。">
-                                Understanding Arabic culture adds another
-                                dimension to learning the language. Discover
-                                how language and culture come together to
-                                create a richer learning experience.
-                            </p>
-
-                            <div class="testimonial-divider"></div>
-
-                            <div class="testimonial-author">
-                                <div class="author-avatar">
-                                    <i class="fas fa-user"></i>
-                                </div>
-
-                                <div class="author-info">
-                                    <h4 data-en="Arabic Language & Culture"
-                                        data-ar="اللغة العربية والثقافة"
-                                        data-zh="阿拉伯语言与文化">
-                                        Arabic Language & Culture
-                                    </h4>
-                                    <span data-en="Cultural Learning"
-                                          data-ar="التعلم الثقافي"
-                                          data-zh="文化学习">
-                                        Cultural Learning
-                                    </span>
-                                </div>
-
-                                <div class="author-location">
-                                    <i class="fas fa-globe"></i>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
+                    @endforelse
 
                 </div>
             </div>
@@ -2587,11 +2127,7 @@
                             FULL ADDRESS
                         </span>
 
-                      <p data-en="16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt"
-   data-ar="16 عمارات العبور، شارع صلاح سالم، الدور السادس، القاهرة، مصر"
-   data-zh="埃及开罗，萨拉赫·萨利姆街，Obour 大厦 16 号，6 楼">
-    16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt
-</p>
+                        <p>{{ $siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt' }}</p>
                     </div>
 
                 </div>
@@ -2610,7 +2146,7 @@
                         </span>
 
                         <a href="tel:+201130947464">
-                            +20 113 094 7464
+                            {{ $siteSetting?->phone ?? '+20 113 094 7464' }}
                         </a>
                     </div>
 
@@ -2628,8 +2164,8 @@
     Contact Us via WhatsApp
 </span>
 
-                        <a href="https://wa.me/201130947464">
-                            +20 113 094 7464
+                        <a href="https://wa.me/{{ $siteSetting?->whatsapp ?? '201130947464' }}">
+                            {{ $siteSetting?->whatsapp_number ?? '+20 113 094 7464' }}
                         </a>
                     </div>
 
@@ -2694,224 +2230,13 @@
 </section>
 
 
- 
+
 
     </main>
 
 
 
-<footer class="site-footer">
-
-    <div class="footer-overlay"></div>
-
-    <div class="container">
-
-        <div class="footer-main">
-
-             <div class="footer-brand">
-
-                <a href="index.html" class="navbar-brand">
-                    <img src="../../images/logo-2.png" alt="EduMentra Learning Centre Logo">
-                </a>
-
-                <p data-en="Creating meaningful learning experiences that connect people, languages, cultures, and opportunities."
-                   data-ar="نصنع تجارب تعليمية هادفة تربط بين الناس واللغات والثقافات والفرص."
-                   data-zh="打造有意义的学习体验，连接人与语言、文化及更多机遇。">
-                    Creating meaningful learning experiences that connect people, languages, cultures, and opportunities.
-                </p>
-
-               <div class="footer-socials">
-              <a href="#" aria-label="Facebook">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-
-              <a href="#" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-              </a>
-
-              <a href="#" aria-label="Tiktok">
-                <i class="fab fa-tiktok"></i>
-              </a>
-
-             
-            </div>
-
-            </div>
-
-
-             <div class="footer-column">
-
-                <h4 data-en="Quick Links"
-                    data-ar="روابط سريعة"
-                    data-zh="快速链接">
-                    Quick Links
-                </h4>
-
-                <ul>
-
-                    <li>
-                        <a href="index.html"
-                           data-en="Home"
-                           data-ar="الرئيسية"
-                           data-zh="首页">
-                            Home
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="about-us.html"
-                           data-en="About Us"
-                           data-ar="من نحن"
-                           data-zh="关于我们">
-                            About Us
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#programs"
-                           data-en="Our Programs"
-                           data-ar="برامجنا"
-                           data-zh="我们的课程">
-                            Our Programs
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#testimonials"
-                           data-en="Testimonials"
-                           data-ar="آراء المتعلمين"
-                           data-zh="学员评价">
-                            Testimonials
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#location"
-                           data-en="Our Location"
-                           data-ar="موقعنا"
-                           data-zh="我们的位置">
-                            Our Location
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-             <div class="footer-column">
-
-                <h4 data-en="Our Programs"
-                    data-ar="برامجنا"
-                    data-zh="我们的课程">
-                    Our Programs
-                </h4>
-
-                <ul>
-
-                    <li>
-                        <a href="on-site.html"
-                           data-en="On-site Learning"
-                           data-ar="التعلم الحضوري"
-                           data-zh="线下学习">
-                            On-site Learning
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="online.html"
-                           data-en="Online Learning"
-                           data-ar="التعلم عبر الإنترنت"
-                           data-zh="在线学习">
-                            Online Learning
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="teachers.html"
-                           data-en="Programs for Teachers"
-                           data-ar="برامج المعلمين"
-                           data-zh="教师培训课程">
-                            Programs for Teachers
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-             <div class="footer-column footer-contact">
-
-                <h4 data-en="Get In Touch"
-                    data-ar="تواصل معنا"
-                    data-zh="联系我们">
-                    Get In Touch
-                </h4>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-map-marker-alt"></i>
-
-                                       <p data-en="16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt"
-   data-ar="16 عمارات العبور، شارع صلاح سالم، الدور السادس، القاهرة، مصر"
-   data-zh="埃及开罗，萨拉赫·萨利姆街，Obour 大厦 16 号，6 楼">
-    16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt
-</p>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-phone-alt"></i>
-
-                    <a href="tel:+201130947464">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                <div class="footer-contact-item">
-
-                    <i class="fab fa-whatsapp"></i>
-
-                    <a href="https://wa.me/201130947464"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Contact EduMentra on WhatsApp">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-envelope"></i>
-
-                    <a href="mailto:info@edumentra.com">
-                        info@edumentra.com
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-         <div class="footer-bottom">
-
-            <p data-en="© 2026 EduMentra. All Rights Reserved."
-               data-ar="© 2026 إديو منترا. جميع الحقوق محفوظة."
-               data-zh="© 2026 EduMentra。版权所有。">
-                © 2026 EduMentra. All Rights Reserved.
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
+@include('frontend.partials.Footer')
 
 
      <div class="video-modal" id="videoModal" aria-hidden="true">
@@ -2926,20 +2251,17 @@
             </button>
 
             <video id="popupVideo" controls playsinline>
-                <source src="../../images/1.mp4" type="video/mp4">
+                <source src="{{ Vite::asset('resources/images/1.mp4') }}" type="video/mp4">
                 Your browser does not support HTML5 video.
             </video>
 
         </div>
 
     </div>
- 
-    <script src="../../js/web/bootstrap.bundle.min.js"></script>
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <script src="../../js/web/index.js"></script>
   </body>
 </html>

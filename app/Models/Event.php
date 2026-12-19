@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'name',
@@ -20,6 +21,26 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Event extends Model
 {
+    protected static function booted(): void
+    {
+        static::creating(function (Event $event): void {
+            if (filled($event->slug)) {
+                return;
+            }
+
+            $baseSlug = Str::slug($event->title ?: $event->name) ?: 'event';
+            $slug = $baseSlug;
+            $suffix = 2;
+
+            while (static::query()->where('slug', $slug)->exists()) {
+                $slug = "{$baseSlug}-{$suffix}";
+                $suffix++;
+            }
+
+            $event->slug = $slug;
+        });
+    }
+
     public function registrations(): HasMany
     {
         return $this->hasMany(EventRegistration::class);

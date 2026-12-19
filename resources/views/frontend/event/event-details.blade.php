@@ -5,40 +5,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
- 
-<title>Arabic Language Café | Arabic Conversation Event | EduMentra</title>
 
-<meta name="description"
-      content="Join EduMentra's Arabic Language Café. Practise speaking Arabic, learn everyday expressions, meet fellow learners, and build confidence through friendly conversations.">
+<title>{{ $event->title }} | EduMentra</title>
+
+<meta name="description" content="{{ $event->description }}">
 
 <meta name="robots" content="index, follow">
 
-<link rel="canonical"
-      href="https://YOUR-DOMAIN.com/event-details.html">
+<link rel="canonical" href="{{ route('frontend.event-details', ['event' => $event->slug]) }}">
 
 <meta property="og:type" content="event">
-<meta property="og:title"
-      content="Arabic Language Café | EduMentra">
-<meta property="og:description"
-      content="Practise Arabic, connect with fellow learners, and enjoy a friendly Arabic conversation experience with EduMentra.">
-<meta property="og:url"
-      content="https://YOUR-DOMAIN.com/event-details.html">
+<meta property="og:title" content="{{ $event->title }} | EduMentra">
+<meta property="og:description" content="{{ $event->description }}">
+<meta property="og:url" content="{{ route('frontend.event-details', ['event' => $event->slug]) }}">
 <meta property="og:image"
       content="https://YOUR-DOMAIN.com/images/events/arabic-language-cafe.jpg">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title"
-      content="Arabic Language Café | EduMentra">
-<meta name="twitter:description"
-      content="Practise speaking Arabic and connect with other learners through the EduMentra Arabic Language Café.">
+<meta name="twitter:title" content="{{ $event->title }} | EduMentra">
+<meta name="twitter:description" content="{{ $event->description }}">
 <meta name="twitter:image"
       content="https://YOUR-DOMAIN.com/images/events/arabic-language-cafe.jpg">
 
 
- 
-    <link rel="stylesheet" href="resources/css/web/bootstrap.min.css" />
 
-    <link rel="stylesheet" href="resources/css/web/all.min.css" />
+    @include('frontend.partials.assets')
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -56,199 +47,17 @@
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
 
-    <link rel="stylesheet" href="resources/css/web/index.css" />
-    
 
- 
+
+
 
 
   </head>
 
   <body>
 
- 
-  <header class="site-header" id="siteHeader">
 
-    <nav class="navbar navbar-expand-xl">
-
-        <div class="container-fluid navbar-container">
-
-            <a href="index.html" class="navbar-brand">
-                <img src="images/logo.png" alt="EduMentra Logo">
-            </a>
-
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavigation"
-                aria-label="Toggle navigation">
-
-                <i class="fa-solid fa-bars"></i>
-
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNavigation">
-
-                <ul class="navbar-nav mx-auto">
-
-                    <li class="nav-item">
-                        <a href="index.html" class="nav-link active"
-                            data-en="Home"
-                            data-ar="الرئيسية"
-                            data-zh="首页">
-                            Home
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="about-us.html" class="nav-link"
-                            data-en="About"
-                            data-ar="من نحن"
-                            data-zh="关于我们">
-                            About
-                        </a>
-                    </li>
-
-                    <li class="nav-item dropdown">
-
-                        <a href="#programs"
-                            class="nav-link dropdown-toggle"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            data-en="Programs"
-                            data-ar="البرامج"
-                            data-zh="课程项目">
-                            Programs
-                        </a>
-
-                        <ul class="dropdown-menu">
-
-                            <li>
-                                <a href="on-site.html" class="dropdown-item"
-                                    data-en="On-site Programs"
-                                    data-ar="البرامج الحضورية"
-                                    data-zh="线下课程">
-                                    On-site Programs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="online.html" class="dropdown-item"
-                                    data-en="Online Programs"
-                                    data-ar="البرامج أونلاين"
-                                    data-zh="在线课程">
-                                    Online Programs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="teachers.html" class="dropdown-item"
-                                    data-en="For Teachers"
-                                    data-ar="للمعلمين"
-                                    data-zh="教师培训">
-                                    For Teachers
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="events.html" class="nav-link"
-                            data-en="Events"
-                            data-ar="الفعاليات"
-                            data-zh="活动">
-                            Events
-                        </a>
-                    </li>
-
-                     <li class="nav-item">
-                                <a href="instructors.html" class="nav-link"
-                                    data-en=" Teachers"
-                                    data-ar="المعلمين"
-                                    data-zh="教师培训">
-                                     Teachers
-                                </a>
-                            </li>
-
-                    <li class="nav-item">
-                        <a href="contact.html" class="nav-link"
-                            data-en="Contact"
-                            data-ar="تواصل معنا"
-                            data-zh="联系我们">
-                            Contact
-                        </a>
-                    </li>
-
-                </ul>
-
-                <div class="navbar-actions">
-
-                    <div class="dropdown language-dropdown">
-
-                        <button class="language-btn dropdown-toggle"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
-
-                            <i class="fa-solid fa-globe"></i>
-                            <span class="selected-language">EN</span>
-                            <i class="fa-solid fa-chevron-down language-arrow"></i>
-
-                        </button>
-
-                        <ul class="dropdown-menu language-menu">
-
-                            <li>
-                                <button class="dropdown-item language-option active"
-                                    data-lang="en" data-flag="🇬🇧">
-                                    <span>EN</span>
-                                    English
-                                </button>
-                            </li>
-
-                            <li>
-                                <button class="dropdown-item language-option"
-                                    data-lang="ar" data-flag="🇪🇬">
-                                    <span>AR</span>
-                                    العربية
-                                </button>
-                            </li>
-
-                            <li>
-                                <button class="dropdown-item language-option"
-                                    data-lang="zh" data-flag="🇨🇳">
-                                    <span>ZH</span>
-                                    中文
-                                </button>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                    <a href="contact.html" class="enroll-btn">
-
-                        <span
-                            data-en="Enroll Now"
-                            data-ar="سجل الآن"
-                            data-zh="立即报名">
-                            Enroll Now
-                        </span>
-
-                        <i class="fa-solid fa-arrow-right"></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-</header>
+  @include('frontend.partials.Navbar')
   <main>
 
 
@@ -278,12 +87,7 @@
 
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
 
-            <span aria-current="page"
-                  data-en="Arabic Language Café"
-                  data-ar="مقهى اللغة العربية"
-                  data-zh="阿拉伯语咖啡馆">
-                Arabic Language Café
-            </span>
+            <span aria-current="page">{{ $event->title }}</span>
 
         </nav>
 
@@ -302,19 +106,9 @@
 
             </div>
 
-            <h1 data-en="Arabic Language <span>Café</span>"
-                data-ar="مقهى <span>اللغة العربية</span>"
-                data-zh="阿拉伯语<span>咖啡馆</span>">
-                Arabic Language <span>Café</span>
-            </h1>
+            <h1>{{ $event->title }}</h1>
 
-            <p data-en="Practise speaking Arabic, meet fellow learners, and build your confidence through friendly conversations in a relaxed and welcoming environment."
-               data-ar="مارس التحدث باللغة العربية، وتعرّف على متعلمين آخرين، وعزز ثقتك بنفسك من خلال محادثات ودية في أجواء مريحة ومرحّبة."
-               data-zh="在轻松友好的环境中练习阿拉伯语口语，结识其他学习者，并通过愉快的交流建立表达信心。">
-                Practise speaking Arabic, meet fellow learners, and build
-                your confidence through friendly conversations in a
-                relaxed and welcoming environment.
-            </p>
+            <p>{{ $event->description }}</p>
 
         </div>
 
@@ -327,7 +121,7 @@
 
                  <div class="event-details-image">
 
-                    <img src="images/event-1.jpg"
+                    <img src="{{ Vite::asset('resources/images/event-1.jpg') }}"
                          alt="Arabic Language Café conversation event for Arabic learners"
                          loading="eager"
                          fetchpriority="high"
@@ -352,34 +146,9 @@
                         ABOUT THE EVENT
                     </span>
 
-                    <h2 data-en="A Space to Speak, Connect & Grow."
-                        data-ar="مساحة للتحدث والتواصل والتطور."
-                        data-zh="一个交流、沟通与成长的空间。">
-                        A Space to Speak, Connect & Grow.
-                    </h2>
+                    <h2>{{ $event->name }}</h2>
 
-                    <p data-en="The Arabic Language Café is a friendly Arabic conversation event designed for non-native speakers and learners who want to practise using the language in a natural, welcoming setting. It gives participants an opportunity to apply what they have learned, practise everyday expressions, and communicate with other Arabic learners."
-                       data-ar="مقهى اللغة العربية هو لقاء ودي للمحادثة، مصمم للناطقين بغير العربية ومتعلميها ممن يرغبون في ممارسة اللغة في أجواء طبيعية ومرحّبة. يمنح المشاركين فرصة لتطبيق ما تعلموه، وممارسة التعبيرات اليومية، والتواصل مع متعلمين آخرين."
-                       data-zh="阿拉伯语咖啡馆是一项友好的阿拉伯语交流活动，专为非母语者和希望在自然、轻松的环境中练习语言的学习者设计。参与者可以运用所学知识，练习日常表达，并与其他阿拉伯语学习者交流。">
-                        The Arabic Language Café is a friendly Arabic
-                        conversation event designed for non-native speakers
-                        and learners who want to practise using the language
-                        in a natural, welcoming setting. It gives participants
-                        an opportunity to apply what they have learned,
-                        practise everyday expressions, and communicate with
-                        other Arabic learners.
-                    </p>
-
-                    <p data-en="Whether you are beginning your Arabic learning journey or already have some experience, the café encourages active participation and learning through real conversations. It is an opportunity to become more comfortable expressing yourself while connecting with a community of language learners."
-                       data-ar="سواء كنت في بداية رحلتك لتعلم اللغة العربية أو لديك خبرة سابقة، يشجعك المقهى على المشاركة والتعلم من خلال المحادثات الحقيقية. إنها فرصة لتصبح أكثر ارتياحًا في التعبير عن نفسك والتواصل مع مجتمع من متعلمي اللغة."
-                       data-zh="无论你刚刚开始学习阿拉伯语，还是已经具备一定经验，咖啡馆都鼓励你积极参与，通过真实对话学习。这也是一个让你更自在地表达自己，并与语言学习者社群建立联系的机会。">
-                        Whether you are beginning your Arabic learning
-                        journey or already have some experience, the café
-                        encourages active participation and learning through
-                        real conversations. It is an opportunity to become
-                        more comfortable expressing yourself while connecting
-                        with a community of language learners.
-                    </p>
+                    <p>{{ $event->second_description }}</p>
 
                 </div>
 
@@ -532,11 +301,7 @@
                                 Date
                             </span>
 
-                            <strong data-en="To be announced"
-                                    data-ar="سيتم الإعلان عنه"
-                                    data-zh="待公布">
-                                To be announced
-                            </strong>
+                            <strong>{{ $event->date->format('d/m/Y') }}</strong>
                         </div>
 
                     </div>
@@ -555,11 +320,7 @@
                                 Time
                             </span>
 
-                            <strong data-en="To be announced"
-                                    data-ar="سيتم الإعلان عنه"
-                                    data-zh="待公布">
-                                To be announced
-                            </strong>
+                            <strong>{{ substr((string) $event->event_time, 0, 5) }}</strong>
                         </div>
 
                     </div>
@@ -578,11 +339,7 @@
                                 Location
                             </span>
 
-                            <strong data-en="To be announced"
-                                    data-ar="سيتم الإعلان عنه"
-                                    data-zh="待公布">
-                                To be announced
-                            </strong>
+                            <strong>{{ $event->location }}</strong>
                         </div>
 
                     </div>
@@ -601,11 +358,7 @@
                                 Event Type
                             </span>
 
-                            <strong data-en="Arabic Conversation"
-                                    data-ar="محادثة باللغة العربية"
-                                    data-zh="阿拉伯语交流">
-                                Arabic Conversation
-                            </strong>
+                            <strong>{{ $event->name }}</strong>
                         </div>
 
                     </div>
@@ -624,12 +377,7 @@
                                 Event Price
                             </span>
 
-                            <strong class="event-price"
-                                    data-en="To be announced"
-                                    data-ar="سيتم الإعلان عنه"
-                                    data-zh="待公布">
-                                To be announced
-                            </strong>
+                            <strong class="event-price">{{ number_format((float) $event->event_price, 2) }}</strong>
                         </div>
 
                     </div>
@@ -685,7 +433,7 @@
     </div>
 
 </section>
- 
+
 <div class="course-booking-modal"
      id="courseBookingModal"
      aria-hidden="true">
@@ -1133,207 +881,8 @@
 </div>
   </main>
 
- <footer class="site-footer">
-      <div class="footer-overlay"></div>
+ @include('frontend.partials.Footer')
 
-      <div class="container">
-        <div class="footer-main">
-           <div class="footer-brand">
-            <a href="index.html" class="navbar-brand">
-              <img src="images/logo-2.png" alt="EduMentra Logo" />
-            </a>
-
-            <p
-              data-en="Creating meaningful learning experiences that connect people, languages, cultures, and opportunities."
-              data-ar="نصنع تجارب تعليمية هادفة تربط بين الناس واللغات والثقافات والفرص."
-              data-zh="打造有意义的学习体验，连接人与语言、文化及更多机遇。"
-            >
-              Creating meaningful learning experiences that connect people,
-              languages, cultures, and opportunities.
-            </p>
-
-            <div class="footer-socials">
-              <a href="#" aria-label="Facebook">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-
-              <a href="#" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-              </a>
-
-              <a href="#" aria-label="Tiktok">
-                <i class="fab fa-tiktok"></i>
-              </a>
-
-             
-            </div>
-          </div>
-
-           <div class="footer-column">
-            <h4 data-en="Quick Links" data-ar="روابط سريعة" data-zh="快速链接">
-              Quick Links
-            </h4>
-
-            <ul>
-              <li>
-                <a
-                  href="index.html"
-                  data-en="Home"
-                  data-ar="الرئيسية"
-                  data-zh="首页"
-                  >Home</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="about-us.html"
-                  data-en="About Us"
-                  data-ar="من نحن"
-                  data-zh="关于我们"
-                  >About Us</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#programs"
-                  data-en="Our Programs"
-                  data-ar="برامجنا"
-                  data-zh="我们的课程"
-                  >Our Programs</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#testimonials"
-                  data-en="Testimonials"
-                  data-ar="آراء المتعلمين"
-                  data-zh="学员评价"
-                  >Testimonials</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="index.html#location"
-                  data-en="Our Location"
-                  data-ar="موقعنا"
-                  data-zh="我们的位置"
-                  >Our Location</a
-                >
-              </li>
-            </ul>
-          </div>
-
-           <div class="footer-column">
-            <h4 data-en="Our Programs" data-ar="برامجنا" data-zh="我们的课程">
-              Our Programs
-            </h4>
-
-            <ul>
-              <li>
-                <a
-                  href="on-site.html"
-                  data-en="On-site Learning"
-                  data-ar="التعلم الحضوري"
-                  data-zh="线下学习"
-                  >On-site Learning</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="online.html"
-                  data-en="Online Learning"
-                  data-ar="التعلم عبر الإنترنت"
-                  data-zh="在线学习"
-                  >Online Learning</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="teachers.html"
-                  data-en="Programs for Teachers"
-                  data-ar="برامج المعلمين"
-                  data-zh="教师培训课程"
-                  >Programs for Teachers</a
-                >
-              </li>
-            </ul>
-          </div>
-
-            <div class="footer-column footer-contact">
-
-                <h4 data-en="Get In Touch"
-                    data-ar="تواصل معنا"
-                    data-zh="联系我们">
-                    Get In Touch
-                </h4>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-map-marker-alt"></i>
-
-                                       <p data-en="16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt"
-   data-ar="16 عمارات العبور، شارع صلاح سالم، الدور السادس، القاهرة، مصر"
-   data-zh="埃及开罗，萨拉赫·萨利姆街，Obour 大厦 16 号，6 楼">
-    16 Obour Buildings, Salah Salem Street, Floor 6, Cairo, Egypt
-</p>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-phone-alt"></i>
-
-                    <a href="tel:+201130947464">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                <div class="footer-contact-item">
-
-                    <i class="fab fa-whatsapp"></i>
-
-                    <a href="https://wa.me/201130947464"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Contact EduMentra on WhatsApp">
-                        +20 113 094 7464
-                    </a>
-
-                </div>
-
-                 <div class="footer-contact-item">
-
-                    <i class="fas fa-envelope"></i>
-
-                    <a href="mailto:info@edumentra.com">
-                        info@edumentra.com
-                    </a>
-
-                </div>
-
-            </div>
-          
-        </div>
-
-         <div class="footer-bottom">
-          <p
-            data-en="© 2026 EduMentra. All Rights Reserved."
-            data-ar="© 2026 إديو منترا. جميع الحقوق محفوظة."
-            data-zh="© 2026 EduMentra。版权所有。"
-          >
-            © 2026 EduMentra. All Rights Reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
- 
 
 
 <div class="event-registration-modal" id="eventRegistrationModal" aria-hidden="true">
@@ -1508,13 +1057,10 @@
 
 </div>
 
- 
-    <script src="resources/js/web/bootstrap.bundle.min.js"></script>
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <script src="resources/js/web/index.js"></script>
   </body>
 </html>

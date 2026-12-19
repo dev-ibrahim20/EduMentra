@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'name',
@@ -19,6 +20,26 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Instructor extends Model
 {
+    protected static function booted(): void
+    {
+        static::creating(function (Instructor $instructor): void {
+            if (filled($instructor->slug)) {
+                return;
+            }
+
+            $baseSlug = Str::slug($instructor->name) ?: 'instructor';
+            $slug = $baseSlug;
+            $suffix = 2;
+
+            while (static::query()->where('slug', $slug)->exists()) {
+                $slug = "{$baseSlug}-{$suffix}";
+                $suffix++;
+            }
+
+            $instructor->slug = $slug;
+        });
+    }
+
     protected function casts(): array
     {
         return [
