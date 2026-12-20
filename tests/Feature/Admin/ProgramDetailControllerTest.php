@@ -225,7 +225,7 @@ class ProgramDetailControllerTest extends TestCase
             'name' => 'برنامج تجريبي',
             'description' => 'وصف البرنامج.',
             'tag' => 'اختبار',
-            'picture' => 'programs/test.webp',
+            'picture' => ['programs/test.webp'],
         ], $overrides));
     }
 

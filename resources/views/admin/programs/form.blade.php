@@ -43,19 +43,19 @@
                 <small>هذا الوصف مشترك بين كل الكورسات التابعة للبرنامج.</small>
                 @error('description')<span class="program-field-error">{{ $message }}</span>@enderror
             </div>
-            <div class="program-field program-field-full">
-                <label for="picture">صورة البرنامج @if (! $program->exists)<span aria-hidden="true">*</span>@endif</label>
-                <input id="picture" name="picture" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" @required(! $program->exists) data-program-picture-input>
-                <small>JPG أو PNG أو WEBP، وبحجم لا يتجاوز 4 ميجابايت.</small>
-                @error('picture')<span class="program-field-error">{{ $message }}</span>@enderror
-                <div class="program-picture-preview-wrap">
-                    @if ($program->picture)
-                        <img class="program-picture-preview" src="{{ url('storage/'.$program->picture) }}" alt="صورة البرنامج الحالية" data-program-picture-preview>
-                    @else
-                        <img class="program-picture-preview" src="" alt="معاينة صورة البرنامج" data-program-picture-preview hidden>
-                    @endif
+            @foreach (['الصورة الأساسية', 'الصورة الثانية'] as $index => $pictureLabel)
+                @php($pictureRequired = $index === 0 && ! $program->exists)
+                <div class="program-field">
+                    <label for="picture_{{ $index }}">{{ $pictureLabel }} @if ($pictureRequired)<span aria-hidden="true">*</span>@endif</label>
+                    <input id="picture_{{ $index }}" name="picture[{{ $index }}]" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" @required($pictureRequired) data-program-picture>
+                    <small>{{ $index === 0 ? 'تظهر في كل صفحات الموقع.' : 'اختيارية. تظهر بجانب الصورة الأساسية في صفحة البرنامج.' }} JPG أو PNG أو WEBP، وبحجم لا يتجاوز 4 ميجابايت.</small>
+                    @error('picture.'.$index)<span class="program-field-error">{{ $message }}</span>@enderror
+                    <div class="program-picture-preview-wrap">
+                        <img class="program-picture-preview" src="{{ $program->pictureUrl($index) }}" alt="{{ $pictureLabel }}" @if ($program->pictureUrl($index) === null) hidden @endif>
+                    </div>
                 </div>
-            </div>
+            @endforeach
+            @error('picture')<span class="program-field-error program-field-full">{{ $message }}</span>@enderror
         </div>
 
         @include('admin.partials.translation-fields', ['model' => $program, 'fields' => [
@@ -70,4 +70,6 @@
         </div>
     </form>
 </div>
+
+@include('admin.partials.picture-preview-script')
 @endsection

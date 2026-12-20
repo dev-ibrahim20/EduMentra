@@ -24,7 +24,7 @@ class ExampleTest extends TestCase
             'name' => 'Arabic Program',
             'description' => 'Learn Arabic with expert teachers.',
             'tag' => 'Online',
-            'picture' => 'programs/arabic.jpg',
+            'picture' => ['programs/arabic.jpg'],
         ]);
         CustomerReview::create([
             'name' => 'Amina',
@@ -56,7 +56,7 @@ class ExampleTest extends TestCase
                 'name' => "Arabic Course {$courseNumber}",
                 'description' => 'Learn Arabic with expert teachers.',
                 'tag' => 'Online',
-                'picture' => 'programs/arabic.jpg',
+                'picture' => ['programs/arabic.jpg'],
             ]);
 
             $program->programDetails()->create([
@@ -87,7 +87,7 @@ class ExampleTest extends TestCase
             'name' => 'Modern Arabic',
             'description' => 'Build your Arabic skills.',
             'tag' => 'Arabic',
-            'picture' => 'programs/arabic.jpg',
+            'picture' => ['programs/arabic.jpg'],
         ]);
         ProgramDetail::create([
             'program_id' => $program->getKey(),

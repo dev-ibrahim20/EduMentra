@@ -29,7 +29,7 @@ class ProgramSampleSeeder extends Seeder
             [
                 'description' => 'ابدأ رحلتك في البرمجة من الأساسيات، وتعلّم بناء صفحات ويب تفاعلية بأسلوب عملي يناسب المبتدئين.',
                 'tag' => 'برمجة وتطوير',
-                'picture' => $picturePath,
+                'picture' => [$picturePath],
             ],
         );
 

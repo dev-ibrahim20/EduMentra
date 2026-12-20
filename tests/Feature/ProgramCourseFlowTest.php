@@ -45,6 +45,70 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee('data-en="Learn to build websites." data-ar="تعلم بناء المواقع." data-zh="Learn to build websites."', false);
     }
 
+    public function test_program_page_shows_the_features_of_all_its_courses_once(): void
+    {
+        $program = $this->createProgram();
+        $this->createCourse($program, [
+            'features' => ['HTML fundamentals', 'CSS layouts', 'Forms'],
+            'features_ar' => ['أساسيات HTML'],
+        ]);
+        $this->createCourse($program, ['features' => ['Forms', 'Final project']]);
+        $this->createCourse($this->createProgram(['name' => 'Other Program']), [
+            'features' => ['Other program feature'],
+        ]);
+
+        $content = $this->get(route('frontend.program.show', ['program' => $program->id]))
+            ->assertOk()
+            ->assertSee('data-en="HTML fundamentals" data-ar="أساسيات HTML"', false)
+            ->assertSeeInOrder(['HTML fundamentals', 'CSS layouts', 'Forms', 'Final project'])
+            ->assertDontSee('Other program feature')
+            ->assertDontSee('Build Your Arabic Foundations')
+            ->getContent();
+
+        $this->assertSame(4, substr_count($content, '<article class="onsite-lesson-step"'));
+    }
+
+    public function test_program_page_shows_both_program_pictures(): void
+    {
+        $program = $this->createProgram(['picture' => ['programs/main.jpg', 'programs/second.jpg']]);
+
+        $this->get(route('frontend.program.show', ['program' => $program->id]))
+            ->assertOk()
+            ->assertSee('<img src="'.asset('storage/programs/main.jpg').'"', false)
+            ->assertSee('<img src="'.asset('storage/programs/second.jpg').'"', false);
+    }
+
+    public function test_program_page_shows_only_its_own_feature_cards_ordered_by_number(): void
+    {
+        $program = $this->createProgram();
+        $otherProgram = $this->createProgram(['name' => 'Other Program']);
+        $feature = ['description' => 'Feature description.', 'picture' => 'program-features/card.jpg'];
+        $program->features()->create([...$feature, 'number' => 2, 'name' => 'Second card']);
+        $program->features()->create([...$feature, 'number' => 1, 'name' => 'First card', 'name_ar' => 'الكارت الأول']);
+        $otherProgram->features()->create([...$feature, 'number' => 1, 'name' => 'Other program card']);
+
+        $this->get(route('frontend.program.show', ['program' => $program->id]))
+            ->assertOk()
+            ->assertSeeInOrder(['First card', 'Second card'])
+            ->assertSee('data-en="First card" data-ar="الكارت الأول"', false)
+            ->assertSee(asset('storage/program-features/card.jpg'), false)
+            ->assertDontSee('Other program card');
+    }
+
+    public function test_program_page_hides_the_feature_cards_section_when_program_has_no_features(): void
+    {
+        $this->get(route('frontend.program.show', ['program' => $this->createProgram()->id]))
+            ->assertOk()
+            ->assertDontSee('onsiteFeatures', false);
+    }
+
+    public function test_program_page_hides_the_features_list_when_program_has_no_courses(): void
+    {
+        $this->get(route('frontend.program.show', ['program' => $this->createProgram()->id]))
+            ->assertOk()
+            ->assertDontSee('onsite-lesson-steps', false);
+    }
+
     public function test_translated_content_is_escaped_so_the_language_switcher_shows_it_as_text(): void
     {
         $program = $this->createProgram(['name_ar' => '<script>alert(1)</script>']);
@@ -292,7 +356,7 @@ class ProgramCourseFlowTest extends TestCase
             'name' => 'Web Development Basics',
             'description' => 'Learn to build websites.',
             'tag' => 'Programming',
-            'picture' => 'programs/web.jpg',
+            'picture' => ['programs/web.jpg'],
             ...$attributes,
         ]);
     }

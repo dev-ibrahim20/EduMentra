@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\InstructorController;
 use App\Http\Controllers\Admin\LearningActionController;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\ProgramDetailController;
+use App\Http\Controllers\Admin\ProgramFeatureController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\SocialMediaLinkController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,9 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::resource('customer-reviews', CustomerReviewController::class)->except('show');
         Route::resource('social-media-links', SocialMediaLinkController::class)->except('show');
         Route::resource('programs', ProgramController::class)->except('show');
+        Route::resource('program-features', ProgramFeatureController::class)
+            ->parameters(['program-features' => 'programFeature'])
+            ->except('show');
         Route::resource('events', EventController::class)->except('show');
         Route::resource('event-registrations', EventRegistrationController::class)
             ->parameters(['event-registrations' => 'eventRegistration'])

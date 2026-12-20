@@ -247,7 +247,7 @@
 
                      <div class="contact-details">
 
-                         <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSetting?->whatsapp_number ?? '201130947464') }}"
+                         <a href="https://wa.me/{{ $siteSetting?->whatsappLinkNumber() ?? '201130947464' }}"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="contact-detail-item"
@@ -371,7 +371,7 @@
                         </div>
 
 
-                        <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSetting?->whatsapp_number ?? '201130947464') }}"
+                        <a href="https://wa.me/{{ $siteSetting?->whatsappLinkNumber() ?? '201130947464' }}"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="contact-chat-link">
@@ -427,7 +427,7 @@
 
 
                  <form class="contact-form"
-                      id="eduContactForm"
+                      id="contactEnquiryForm"
                       method="POST"
                       action="{{ route('frontend.contact.store') }}">
                      @csrf
@@ -678,6 +678,8 @@
                     </button>
 
 
+                     <p id="contactFormStatus" role="status" style="margin: 14px 0 0; font-weight: 700;" hidden></p>
+
                      <div class="contact-form-note">
 
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
@@ -750,6 +752,165 @@
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        (() => {
+            const form = document.getElementById('contactEnquiryForm');
+
+            if (!form) {
+                return;
+            }
+
+            const whatsappNumber = @json($siteSetting?->whatsappLinkNumber() ?? '201130947464');
+            const submitButton = form.querySelector('.contact-submit-btn');
+            const status = document.getElementById('contactFormStatus');
+
+            const texts = {
+                name: { en: 'Please enter your full name.', ar: 'اكتب اسمك بالكامل.', zh: '请输入您的姓名。' },
+                email: { en: 'Please enter a valid email address.', ar: 'اكتب بريدًا إلكترونيًا صحيحًا.', zh: '请输入有效的电子邮箱。' },
+                phone: { en: 'Please enter a valid phone number.', ar: 'اكتب رقم هاتف صحيحًا.', zh: '请输入有效的电话号码。' },
+                course_id: { en: 'Please select a learning path.', ar: 'اختر المسار التعليمي.', zh: '请选择学习路径。' },
+                learning_mode: { en: 'Please select your preferred learning mode.', ar: 'اختر طريقة التعلم المفضلة.', zh: '请选择偏好的学习方式。' },
+                nationality: { en: 'Please enter your nationality.', ar: 'اكتب جنسيتك.', zh: '请输入您的国籍。' },
+                message: { en: 'Message must be at least 10 characters.', ar: 'اكتب رسالة لا تقل عن 10 أحرف.', zh: '留言至少需要 10 个字符。' },
+                sending: { en: 'Sending...', ar: 'جاري الإرسال...', zh: '发送中...' },
+                sent: { en: 'Your enquiry has been sent. Our team will contact you soon.', ar: 'تم إرسال استفسارك بنجاح. سيتواصل معك فريقنا قريبًا.', zh: '您的咨询已发送，我们的团队会尽快与您联系。' },
+                failed: { en: 'Unable to send your enquiry. Please try again.', ar: 'تعذر إرسال استفسارك. يرجى المحاولة مرة أخرى.', zh: '无法发送您的咨询，请重试。' },
+            };
+
+            const validators = {
+                name: value => value.length >= 3,
+                email: value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value),
+                phone: value => /^\d{7,15}$/.test(value.replace(/[\s\-().+]/g, '')),
+                course_id: value => value !== '',
+                learning_mode: value => value !== '',
+                nationality: value => value.length >= 2,
+                message: value => value.length >= 10,
+            };
+
+            const translate = key => {
+                const lang = document.documentElement.lang.toLowerCase();
+
+                return texts[key][lang.startsWith('ar') ? 'ar' : (lang.startsWith('zh') ? 'zh' : 'en')];
+            };
+
+            const fieldValue = name => form.elements[name].value.trim();
+            const selectedText = name => form.elements[name].selectedOptions[0]?.textContent.trim() || '';
+
+            const clearError = name => {
+                const input = form.elements[name];
+
+                input.classList.remove('input-error');
+                input.closest('.form-group').querySelector('.form-error-message')?.remove();
+            };
+
+            const showError = name => {
+                clearError(name);
+
+                const input = form.elements[name];
+                const error = document.createElement('small');
+
+                error.className = 'form-error-message';
+                error.textContent = translate(name);
+                input.classList.add('input-error');
+                input.closest('.form-input-wrap').insertAdjacentElement('afterend', error);
+            };
+
+            const showErrors = names => {
+                names.forEach(showError);
+                form.elements[names[0]].focus();
+            };
+
+            const showStatus = (key, isError = false) => {
+                status.textContent = translate(key);
+                status.style.color = isError ? '#b3362b' : '#1f7a4d';
+                status.hidden = false;
+            };
+
+            form.noValidate = true;
+
+            Object.keys(validators).forEach(name => {
+                form.elements[name].addEventListener('input', () => clearError(name));
+            });
+
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+                status.hidden = true;
+
+                const invalidFields = Object.keys(validators).filter(name => !validators[name](fieldValue(name)));
+
+                Object.keys(validators).forEach(clearError);
+
+                if (invalidFields.length) {
+                    showErrors(invalidFields);
+
+                    return;
+                }
+
+                const message = [
+                    '*استفسار جديد من صفحة التواصل - EduMentra*',
+                    '',
+                    `👤 *الاسم:* ${fieldValue('name')}`,
+                    `📧 *البريد الإلكتروني:* ${fieldValue('email')}`,
+                    `📱 *رقم الهاتف:* ${fieldValue('phone')}`,
+                    `🌍 *الجنسية:* ${fieldValue('nationality')}`,
+                    `📌 *المسار التعليمي:* ${selectedText('course_id')}`,
+                    `💻 *طريقة التعلم:* ${selectedText('learning_mode')}`,
+                    `📝 *الرسالة:* ${fieldValue('message')}`,
+                ].join('\n');
+
+                // Open the window synchronously so pop-up blockers allow it, then point it at WhatsApp after saving.
+                const whatsappWindow = window.open('', '_blank');
+                const buttonLabel = submitButton.querySelector('span');
+
+                submitButton.disabled = true;
+                buttonLabel.textContent = translate('sending');
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                    });
+
+                    if (!response.ok) {
+                        const data = await response.json().catch(() => ({}));
+                        const rejectedFields = Object.keys(data.errors || {}).filter(name => name in validators);
+
+                        whatsappWindow?.close();
+
+                        if (rejectedFields.length) {
+                            showErrors(rejectedFields);
+                        } else {
+                            showStatus('failed', true);
+                        }
+
+                        return;
+                    }
+
+                    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+                    if (whatsappWindow) {
+                        whatsappWindow.location.href = whatsappUrl;
+                    } else {
+                        window.location.href = whatsappUrl;
+                    }
+
+                    form.reset();
+                    showStatus('sent');
+                } catch (error) {
+                    whatsappWindow?.close();
+                    showStatus('failed', true);
+                } finally {
+                    submitButton.disabled = false;
+                    buttonLabel.textContent = buttonLabel.getAttribute(`data-${document.documentElement.lang.slice(0, 2).toLowerCase()}`) || buttonLabel.dataset.en;
+                }
+            });
+        })();
+    </script>
 
   </body>
 </html>

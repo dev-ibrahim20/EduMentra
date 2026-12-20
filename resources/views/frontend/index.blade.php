@@ -629,7 +629,7 @@
 
                     <div class="program-image">
 
-                        <img src="{{ asset('storage/'.$program->picture) }}"
+                        <img src="{{ $program->pictureUrl() }}"
                             alt="{{ $program->name }}">
 
                         <span class="program-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
@@ -739,7 +739,7 @@
                 <div class="col-lg-6 col-md-6">
                     <div class="learning-path-card">
                         <div class="learning-path-image">
-                            <img src="{{ $course->program->picture ? asset('storage/'.$course->program->picture) : Vite::asset('resources/images/path-1.jpg') }}"
+                            <img src="{{ $course->program->pictureUrl() ?? Vite::asset('resources/images/path-1.jpg') }}"
                                  alt="{{ $course->program->name }}">
 
                             <span class="learning-path-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
@@ -1336,7 +1336,7 @@
         </p>
 
         <div class="d-flex justify-content-center align-items-center pb-3">
-            <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSetting?->whatsapp_number ?? '201130947464') }}"
+            <a href="https://wa.me/{{ $siteSetting?->whatsappLinkNumber() ?? '201130947464' }}"
            target="_blank"
            rel="noopener noreferrer"
            class="faq-whatsapp-link">
@@ -1821,7 +1821,7 @@
     Contact Us via WhatsApp
 </span>
 
-                        <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSetting?->whatsapp_number ?? '201130947464') }}" target="_blank" rel="noopener noreferrer">
+                        <a href="https://wa.me/{{ $siteSetting?->whatsappLinkNumber() ?? '201130947464' }}" target="_blank" rel="noopener noreferrer">
                             {{ $siteSetting?->whatsapp_number ?? '+20 113 094 7464' }}
                         </a>
                     </div>

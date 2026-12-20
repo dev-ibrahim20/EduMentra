@@ -159,7 +159,7 @@ class ContactControllerTest extends TestCase
             'name' => 'اللغة العربية',
             'description' => 'تعلم اللغة العربية',
             'tag' => 'arabic',
-            'picture' => 'programs/arabic.jpg',
+            'picture' => ['programs/arabic.jpg'],
         ]);
 
         return ProgramDetail::create([

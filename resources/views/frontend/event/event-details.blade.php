@@ -1227,7 +1227,7 @@
                         `🌍 *الجنسية*: ${nationality || 'غير محدد'}\n` +
                         `📝 *ملاحظات*: ${notes || 'لا توجد ملاحظات'}`;
 
-                    const whatsappNumber = '{{ $siteSetting?->whatsapp_number ?? '201011111111' }}';
+                    const whatsappNumber = '{{ $siteSetting?->whatsappLinkNumber() ?? '201130947464' }}';
                     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
                     window.open(whatsappUrl, '_blank');

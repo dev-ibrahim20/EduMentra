@@ -20,8 +20,36 @@ class Program extends Model
         return ['name', 'description', 'tag'];
     }
 
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'picture' => 'array',
+        ];
+    }
+
+    /**
+     * The public URL of the main picture (0) or the second picture (1).
+     */
+    public function pictureUrl(int $index = 0): ?string
+    {
+        $path = $this->picture[$index] ?? null;
+
+        return filled($path) ? asset('storage/'.$path) : null;
+    }
+
     public function programDetails(): HasMany
     {
         return $this->hasMany(ProgramDetail::class);
+    }
+
+    /**
+     * The program's features in their display order.
+     */
+    public function features(): HasMany
+    {
+        return $this->hasMany(ProgramFeature::class)->orderBy('number');
     }
 }

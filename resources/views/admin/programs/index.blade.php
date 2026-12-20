@@ -71,7 +71,7 @@
                             <tr>
                                 <td data-label="البرنامج">
                                     <div class="program-identity">
-                                        <img src="{{ url('storage/'.$program->picture) }}" alt="" loading="lazy">
+                                        <img src="{{ $program->pictureUrl() }}" alt="" loading="lazy">
                                         <strong>{{ $program->name }}</strong>
                                     </div>
                                 </td>
@@ -86,6 +86,7 @@
                                 <td data-label="إجراءات">
                                     <div class="program-row-actions">
                                         <a class="program-action" href="{{ route('admin.courses.index', ['program_id' => $program->id]) }}">عرض الكورسات</a>
+                                        <a class="program-action" href="{{ route('admin.program-features.index', ['program_id' => $program->id]) }}">المميزات</a>
                                         <a class="program-action" href="{{ route('admin.programs.edit', $program) }}">تعديل</a>
                                         <form method="POST" action="{{ route('admin.programs.destroy', $program) }}" data-admin-confirm-form data-confirm-item="{{ $program->name }}">
                                             @csrf

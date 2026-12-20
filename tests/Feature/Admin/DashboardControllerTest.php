@@ -62,7 +62,7 @@ class DashboardControllerTest extends TestCase
             'name' => $programName,
             'description' => 'وصف',
             'tag' => 'برمجة',
-            'picture' => 'program.jpg',
+            'picture' => ['program.jpg'],
         ]);
 
         return ProgramDetail::create([

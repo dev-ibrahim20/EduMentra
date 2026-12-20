@@ -32,7 +32,7 @@
       content="{{ route('frontend.course.show', ['course' => $course->id]) }}">
 
 <meta property="og:image"
-      content="{{ $course->program->picture ? asset('storage/'.$course->program->picture) : asset('images/logo.png') }}">
+      content="{{ $course->program->pictureUrl() ?? asset('images/logo.png') }}">
 
 <meta property="og:image:alt"
       content="{{ $course->course_instructor }}">
@@ -50,7 +50,7 @@
       content="{{ \Illuminate\Support\Str::limit($course->second_description, 160) }}">
 
 <meta name="twitter:image"
-      content="{{ $course->program->picture ? asset('storage/'.$course->program->picture) : Vite::asset('resources/images/program-1.jpg') }}">
+      content="{{ $course->program->pictureUrl() ?? Vite::asset('resources/images/program-1.jpg') }}">
 
 
 
@@ -104,9 +104,8 @@
 
 
 @php
-    $coursePicture = $course->program->picture
-        ? asset('storage/'.$course->program->picture)
-        : Vite::asset('resources/images/program-1.jpg');
+    $coursePicture = $course->program->pictureUrl()
+        ?? Vite::asset('resources/images/program-1.jpg');
 @endphp
 <section class="course-details-section" id="courseDetails">
 
@@ -532,7 +531,7 @@
             const fullNameInput = document.getElementById('bookingFullName');
             const phoneInput = document.getElementById('bookingPhone');
             const submitButton = form.querySelector('.booking-submit-btn');
-            const whatsappNumber = @json($siteSetting?->whatsapp_number ?: '201130947464');
+            const whatsappNumber = @json($siteSetting?->whatsappLinkNumber() ?? '201130947464');
             const courseName = @json($course->program->name.' — '.$course->course_instructor);
 
             const openModal = () => {

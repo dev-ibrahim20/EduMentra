@@ -123,7 +123,7 @@
 
                 <div class="footer-contact-item">
                     <i class="fab fa-whatsapp"></i>
-                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSetting?->whatsapp_number ?? '201130947464') }}"
+                    <a href="https://wa.me/{{ $siteSetting?->whatsappLinkNumber() ?? '201130947464' }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        aria-label="Contact EduMentra on WhatsApp">

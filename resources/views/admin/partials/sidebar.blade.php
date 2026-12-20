@@ -17,6 +17,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8m-8 4h8"></path></svg>
                 <span>البرامج</span>
             </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.program-features.*') ? 'is-active' : '' }}" href="{{ route('admin.program-features.index') }}" @if (request()->routeIs('admin.program-features.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"></path></svg>
+                <span>مميزات البرامج</span>
+            </a>
             <a class="sidebar-link {{ request()->routeIs('admin.courses.*') ? 'is-active' : '' }}" href="{{ route('admin.courses.index') }}" @if (request()->routeIs('admin.courses.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"></path><path d="M5 5h12m-9 4h8m-8 4h6"></path><circle cx="5" cy="21" r="1"></circle></svg>
                 <span>الكورسات</span>

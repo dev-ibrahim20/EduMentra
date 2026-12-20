@@ -50,16 +50,7 @@ class ProgramController extends Controller
     public function store(StoreProgramRequest $request): RedirectResponse
     {
         $attributes = $request->safe()->only([...Program::translationColumns(), 'name', 'description', 'tag']);
-        $picture = $request->file('picture');
-        $picturePath = $picture instanceof UploadedFile
-            ? $picture->storePublicly('programs', 'public')
-            : false;
-
-        if ($picturePath === false) {
-            throw new RuntimeException('تعذر حفظ صورة البرنامج.');
-        }
-
-        $attributes['picture'] = $picturePath;
+        $attributes['picture'] = $this->storePictures($request->file('picture'));
         Program::create($attributes);
 
         return redirect()
@@ -75,24 +66,16 @@ class ProgramController extends Controller
     public function update(UpdateProgramRequest $request, Program $program): RedirectResponse
     {
         $attributes = $request->safe()->only([...Program::translationColumns(), 'name', 'description', 'tag']);
-        $previousPicturePath = $program->picture;
-        $picture = $request->file('picture');
+        $previousPictures = $program->picture;
+        $newPictures = $this->storePictures($request->file('picture') ?? []);
 
-        if ($picture instanceof UploadedFile) {
-            $picturePath = $picture->storePublicly('programs', 'public');
-
-            if ($picturePath === false) {
-                throw new RuntimeException('تعذر حفظ صورة البرنامج.');
-            }
-
-            $attributes['picture'] = $picturePath;
+        if ($newPictures !== []) {
+            $attributes['picture'] = array_replace($previousPictures, $newPictures);
         }
 
         $program->update($attributes);
 
-        if (isset($attributes['picture'])) {
-            $this->deletePicture($previousPicturePath);
-        }
+        $this->deletePictures(array_intersect_key($previousPictures, $newPictures));
 
         return redirect()
             ->route('admin.programs.index')
@@ -107,21 +90,49 @@ class ProgramController extends Controller
                 ->with('error', 'لا يمكن حذف البرنامج لوجود طلبات تقديم مرتبطة بأحد كورساته.');
         }
 
-        $picturePath = $program->picture;
+        $pictures = [...$program->picture, ...$program->features()->pluck('picture')];
         $program->delete();
-        $this->deletePicture($picturePath);
+        $this->deletePictures($pictures);
 
         return redirect()
             ->route('admin.programs.index')
             ->with('status', 'تم حذف البرنامج وجميع كورساته بنجاح.');
     }
 
-    private function deletePicture(string $path): void
+    /**
+     * @param  array<int, UploadedFile>  $pictures  Keyed by position: 0 for the main picture, 1 for the second.
+     * @return array<int, string>
+     */
+    private function storePictures(array $pictures): array
+    {
+        $paths = [];
+        ksort($pictures);
+
+        foreach ($pictures as $index => $picture) {
+            $path = $picture->storePublicly('programs', 'public');
+
+            if ($path === false) {
+                $this->deletePictures($paths);
+                throw new RuntimeException('تعذر حفظ صور البرنامج.');
+            }
+
+            $paths[$index] = $path;
+        }
+
+        return $paths;
+    }
+
+    /**
+     * @param  array<int, string>  $paths
+     */
+    private function deletePictures(array $paths): void
     {
         $disk = Storage::disk('public');
 
-        if ($disk->exists($path) && ! $disk->delete($path)) {
-            Log::warning('تعذر حذف صورة البرنامج من التخزين.', ['path' => $path]);
+        foreach ($paths as $path) {
+            if ($disk->exists($path) && ! $disk->delete($path)) {
+                Log::warning('تعذر حذف صورة البرنامج من التخزين.', ['path' => $path]);
+            }
         }
     }
 }

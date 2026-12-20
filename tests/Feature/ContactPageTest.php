@@ -6,6 +6,7 @@ use App\Models\Program;
 use App\Models\ProgramDetail;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ContactPageTest extends TestCase
@@ -41,7 +42,7 @@ class ContactPageTest extends TestCase
             'name' => 'اللغة العربية',
             'description' => 'تعلم اللغة العربية',
             'tag' => 'arabic',
-            'picture' => 'programs/arabic.jpg',
+            'picture' => ['programs/arabic.jpg'],
         ]);
         $course = ProgramDetail::create([
             'program_id' => $program->id,
@@ -71,6 +72,57 @@ class ContactPageTest extends TestCase
             'course_id' => $course->id,
             'learning_mode' => 'hybrid',
             'nationality' => 'مصري',
+        ]);
+    }
+
+    public function test_contact_form_is_connected_to_saving_and_whatsapp(): void
+    {
+        $this->withoutVite();
+        $this->createSiteSetting('01055501234');
+
+        $this->get(route('frontend.contact'))
+            ->assertOk()
+            ->assertSee('id="contactEnquiryForm"', false)
+            ->assertSee('action="'.route('frontend.contact.store').'"', false)
+            ->assertSee('const whatsappNumber = "201055501234";', false);
+    }
+
+    #[DataProvider('whatsappNumbers')]
+    public function test_whatsapp_link_number_always_has_a_country_code(string $savedNumber, string $expected): void
+    {
+        $this->assertSame($expected, $this->createSiteSetting($savedNumber)->whatsappLinkNumber());
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function whatsappNumbers(): array
+    {
+        return [
+            'local Egyptian number' => ['01055501234', '201055501234'],
+            'international with plus' => ['+201055501234', '201055501234'],
+            'international with zeros' => ['00201055501234', '201055501234'],
+            'another country' => ['+8613800138000', '8613800138000'],
+        ];
+    }
+
+    public function test_contact_form_rejects_incomplete_enquiries(): void
+    {
+        $this->postJson(route('frontend.contact.store'), ['email' => 'not-an-email', 'message' => 'short'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['name', 'email', 'phone', 'course_id', 'learning_mode', 'nationality', 'message']);
+
+        $this->assertDatabaseCount('contacts', 0);
+    }
+
+    private function createSiteSetting(string $whatsappNumber): SiteSetting
+    {
+        return SiteSetting::create([
+            'video' => 'site-settings/intro.mp4',
+            'address' => 'Alexandria, Egypt',
+            'phone' => '+201066601234',
+            'gmail' => 'info@example.com',
+            'whatsapp_number' => $whatsappNumber,
         ]);
     }
 }

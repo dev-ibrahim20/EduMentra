@@ -28,7 +28,7 @@ class ProgramControllerTest extends TestCase
                 'name' => 'برمجة الويب',
                 'description' => 'برنامج لتعلم بناء المواقع.',
                 'tag' => 'برمجة',
-                'picture' => UploadedFile::fake()->image('program.webp', 180, 120),
+                'picture' => [UploadedFile::fake()->image('program.webp', 180, 120)],
             ]);
 
         $response->assertRedirect(route('admin.programs.index'));
@@ -39,7 +39,66 @@ class ProgramControllerTest extends TestCase
         ]);
 
         $program = Program::query()->firstOrFail();
-        Storage::disk('public')->assertExists($program->picture);
+        Storage::disk('public')->assertExists($program->picture[0]);
+    }
+
+    public function test_admin_can_create_a_program_with_two_pictures(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.programs.store'), [
+                'name' => 'برمجة الويب',
+                'description' => 'وصف.',
+                'tag' => 'برمجة',
+                'picture' => [
+                    UploadedFile::fake()->image('main.webp', 180, 120),
+                    UploadedFile::fake()->image('second.webp', 180, 120),
+                ],
+            ])
+            ->assertRedirect(route('admin.programs.index'));
+
+        $pictures = Program::query()->firstOrFail()->picture;
+        $this->assertCount(2, $pictures);
+        Storage::disk('public')->assertExists($pictures);
+    }
+
+    public function test_admin_cannot_add_more_than_two_pictures_or_only_the_second_one(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->create());
+        $attributes = ['name' => 'برنامج', 'description' => 'وصف.', 'tag' => 'اختبار'];
+        $picture = UploadedFile::fake()->image('program.webp', 180, 120);
+
+        $this->post(route('admin.programs.store'), [...$attributes, 'picture' => [$picture, $picture, $picture]])
+            ->assertSessionHasErrors('picture');
+        $this->post(route('admin.programs.store'), [...$attributes, 'picture' => [1 => $picture]])
+            ->assertSessionHasErrors('picture.0');
+
+        $this->assertDatabaseCount('programs', 0);
+    }
+
+    public function test_replacing_one_picture_keeps_the_other_one(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('programs/main.webp', 'main');
+        Storage::disk('public')->put('programs/second.webp', 'second');
+        $program = $this->createProgram(['picture' => ['programs/main.webp', 'programs/second.webp']]);
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.programs.update', $program), [
+                'name' => 'برنامج محدث',
+                'description' => 'وصف.',
+                'tag' => 'اختبار',
+                'picture' => [1 => UploadedFile::fake()->image('new.webp', 180, 120)],
+            ])
+            ->assertRedirect(route('admin.programs.index'));
+
+        $pictures = $program->refresh()->picture;
+        $this->assertSame('programs/main.webp', $pictures[0]);
+        $this->assertNotSame('programs/second.webp', $pictures[1]);
+        Storage::disk('public')->assertExists($pictures);
+        Storage::disk('public')->assertMissing('programs/second.webp');
     }
 
     public function test_admin_cannot_create_a_program_with_an_invalid_picture(): void
@@ -52,10 +111,10 @@ class ProgramControllerTest extends TestCase
                 'name' => 'برنامج غير صالح',
                 'description' => 'وصف.',
                 'tag' => 'اختبار',
-                'picture' => UploadedFile::fake()->create('program.exe', 100, 'application/x-msdownload'),
+                'picture' => [UploadedFile::fake()->create('program.exe', 100, 'application/x-msdownload')],
             ])
             ->assertRedirect(route('admin.programs.create'))
-            ->assertSessionHasErrors('picture');
+            ->assertSessionHasErrors('picture.0');
 
         $this->assertDatabaseCount('programs', 0);
     }
@@ -104,7 +163,7 @@ class ProgramControllerTest extends TestCase
         Storage::fake('public');
         $picturePath = 'programs/program-picture.webp';
         Storage::disk('public')->put($picturePath, 'image contents');
-        $program = $this->createProgram(['picture' => $picturePath]);
+        $program = $this->createProgram(['picture' => [$picturePath]]);
         $detail = $program->programDetails()->create($this->detailAttributes());
 
         $this->actingAs(User::factory()->create())
@@ -131,7 +190,7 @@ class ProgramControllerTest extends TestCase
                 'tag' => 'Programming',
                 'tag_ar' => 'برمجة',
                 'tag_zh' => '',
-                'picture' => UploadedFile::fake()->image('program.webp', 180, 120),
+                'picture' => [UploadedFile::fake()->image('program.webp', 180, 120)],
             ])
             ->assertRedirect(route('admin.programs.index'));
 
@@ -156,7 +215,7 @@ class ProgramControllerTest extends TestCase
                 'name_zh' => str_repeat('网', 151),
                 'description' => 'Build websites.',
                 'tag' => 'Programming',
-                'picture' => UploadedFile::fake()->image('program.webp', 180, 120),
+                'picture' => [UploadedFile::fake()->image('program.webp', 180, 120)],
             ])
             ->assertSessionHasErrors('name_zh');
 
@@ -171,7 +230,7 @@ class ProgramControllerTest extends TestCase
             'name_zh' => '网页开发',
             'description' => 'Build websites.',
             'tag' => 'Programming',
-            'picture' => 'programs/test.webp',
+            'picture' => ['programs/test.webp'],
         ]);
 
         $this->actingAs(User::factory()->create())
@@ -191,7 +250,7 @@ class ProgramControllerTest extends TestCase
             'name' => 'برنامج تجريبي',
             'description' => 'وصف البرنامج.',
             'tag' => 'اختبار',
-            'picture' => 'programs/test.webp',
+            'picture' => ['programs/test.webp'],
         ], $overrides));
     }
 

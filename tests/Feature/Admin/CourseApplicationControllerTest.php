@@ -215,7 +215,7 @@ class CourseApplicationControllerTest extends TestCase
             'name' => $overrides['program_name'] ?? 'برنامج تجريبي',
             'description' => 'وصف البرنامج.',
             'tag' => 'تجريبي',
-            'picture' => 'programs/test.webp',
+            'picture' => ['programs/test.webp'],
         ]);
 
         return $program->programDetails()->create([

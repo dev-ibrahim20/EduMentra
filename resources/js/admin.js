@@ -178,36 +178,6 @@ if (
     }, { once: true });
 }
 
-const programPictureInput = document.querySelector('[data-program-picture-input]');
-const programPicturePreview = document.querySelector('[data-program-picture-preview]');
-
-if (programPictureInput instanceof HTMLInputElement && programPicturePreview instanceof HTMLImageElement) {
-    let previewUrl = null;
-
-    programPictureInput.addEventListener('change', () => {
-        const [file] = programPictureInput.files ?? [];
-
-        if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-            return;
-        }
-
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-        }
-
-        previewUrl = URL.createObjectURL(file);
-        programPicturePreview.src = previewUrl;
-        programPicturePreview.alt = `معاينة صورة البرنامج: ${file.name}`;
-        programPicturePreview.hidden = false;
-    });
-
-    window.addEventListener('pagehide', () => {
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-        }
-    }, { once: true });
-}
-
 const programFeatureList = document.querySelector('[data-program-feature-list]');
 const addProgramFeatureButton = document.querySelector('[data-program-feature-add]');
 

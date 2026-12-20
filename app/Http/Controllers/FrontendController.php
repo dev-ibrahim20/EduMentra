@@ -81,7 +81,7 @@ class FrontendController extends Controller
 
     public function programDetails(Program $program): View
     {
-        $program->load('programDetails');
+        $program->load(['programDetails', 'features']);
 
         return view('frontend.programs.program-details', compact('program'));
     }
