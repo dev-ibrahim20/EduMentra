@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\CourseApplication;
+use App\Models\Offer;
 use App\Models\Program;
 use App\Models\ProgramDetail;
 use App\Models\SiteSetting;
@@ -281,6 +282,61 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee(route('frontend.course.apply', ['course' => $course->id]), false);
     }
 
+    public function test_course_details_shows_all_and_only_its_linked_offers(): void
+    {
+        $course = $this->createCourse($this->createProgram(), ['programming_duration' => 5]);
+        $otherCourse = $this->createCourse($this->createProgram(['name' => 'Other program']), [
+            'programming_duration' => 10,
+        ]);
+        $sharedOffer = Offer::create([
+            'name' => 'Summer offer',
+            'count_student' => 4,
+            'price' => 1000,
+            'price_after_discount' => 800,
+        ]);
+        $escapedOffer = Offer::create([
+            'name' => '<script>alert(1)</script>',
+            'count_student' => 2,
+            'price' => 300,
+            'price_after_discount' => 250,
+        ]);
+        $unrelatedOffer = Offer::create([
+            'name' => 'Other course offer',
+            'count_student' => 3,
+            'price' => 400,
+            'price_after_discount' => 300,
+        ]);
+        $course->offers()->attach([$sharedOffer->id, $escapedOffer->id]);
+        $otherCourse->offers()->attach([$sharedOffer->id, $unrelatedOffer->id]);
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSee('Summer offer')
+            ->assertSee('$1,000.00')
+            ->assertSee('$800.00')
+            ->assertSee('20.00% OFF')
+            ->assertSee('data-en="Students" data-ar="عدد الطلاب" data-zh="学生人数">Students</span>:', false)
+            ->assertSee('<strong>4</strong>', false)
+            ->assertSee('5 hours')
+            ->assertSee('data-zh="5 小时"', false)
+            ->assertSee('$160.00')
+            ->assertSee('name="offer_id"', false)
+            ->assertSee('Summer offer — 4 students — $800.00')
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
+            ->assertDontSee('<script>alert(1)</script>', false)
+            ->assertDontSee('Other course offer');
+    }
+
+    public function test_course_details_shows_an_empty_message_when_no_offers_are_linked(): void
+    {
+        $course = $this->createCourse($this->createProgram());
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSee('No offers are currently available for this course.')
+            ->assertSee('لا توجد عروض متاحة لهذا الكورس حاليًا.');
+    }
+
     public function test_unknown_course_returns_not_found(): void
     {
         $this->get('/courses/999')->assertNotFound();
@@ -308,6 +364,87 @@ class ProgramCourseFlowTest extends TestCase
             'current_level' => 'beginner',
             'language_communication' => 'ar',
         ]);
+    }
+
+    public function test_course_application_saves_a_snapshot_of_the_selected_offer(): void
+    {
+        $course = $this->createCourse($this->createProgram(), ['programming_duration' => 5]);
+        $offer = Offer::create([
+            'name' => 'Summer offer',
+            'count_student' => 4,
+            'price' => 1000,
+            'price_after_discount' => 800,
+        ]);
+        $course->offers()->attach($offer);
+
+        $this->postJson(
+            route('frontend.course.apply', ['course' => $course->id]),
+            [...$this->validApplication(), 'offer_id' => $offer->id],
+        )
+            ->assertOk()
+            ->assertJson(['success' => true]);
+
+        $application = CourseApplication::query()->sole();
+
+        $this->assertSame([
+            'offer_id' => $offer->id,
+            'name' => 'Summer offer',
+            'count_student' => 4,
+            'price' => '1000.00',
+            'price_after_discount' => '800.00',
+            'discount_percentage' => '20.00',
+            'savings' => '200.00',
+            'course_hours' => '5.00',
+            'duration_unit' => 'hours',
+            'hourly_price' => '160.00',
+        ], $application->offer_snapshot);
+    }
+
+    public function test_course_application_requires_an_offer_when_the_course_has_offers(): void
+    {
+        $course = $this->createCourse($this->createProgram());
+        $offer = Offer::create([
+            'name' => 'Course offer',
+            'count_student' => 4,
+            'price' => 1000,
+            'price_after_discount' => 800,
+        ]);
+        $course->offers()->attach($offer);
+
+        $this->postJson(
+            route('frontend.course.apply', ['course' => $course->id]),
+            $this->validApplication(),
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'offer_id' => 'حقل العرض مطلوب.',
+            ]);
+
+        $this->assertSame(0, CourseApplication::query()->count());
+    }
+
+    public function test_course_application_rejects_an_offer_linked_to_another_course(): void
+    {
+        $course = $this->createCourse($this->createProgram());
+        $otherCourse = $this->createCourse($this->createProgram(['name' => 'Other program']));
+        $offer = Offer::create([
+            'name' => 'Other course offer',
+            'count_student' => 4,
+            'price' => 1000,
+            'price_after_discount' => 800,
+        ]);
+        $otherCourse->offers()->attach($offer);
+
+        $this->postJson(
+            route('frontend.course.apply', ['course' => $course->id]),
+            [...$this->validApplication(), 'offer_id' => $offer->id],
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'offer_id' => 'العرض المحدد غير مرتبط بهذا الكورس.',
+            ]);
+
+        $this->assertSame(0, CourseApplication::query()->count());
     }
 
     public function test_application_without_required_fields_is_rejected(): void

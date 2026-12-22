@@ -74,6 +74,7 @@
                         <tr>
                             <th scope="col">المتقدم</th>
                             <th scope="col">الكورس</th>
+                            <th scope="col">العرض والسعر</th>
                             <th scope="col">واتساب</th>
                             <th scope="col">المدينة والجنسية</th>
                             <th scope="col">المستوى</th>
@@ -100,6 +101,19 @@
                                         <small>{{ $application->requiredCourse->course_instructor }}</small>
                                     </div>
                                 </td>
+                                <td data-label="العرض والسعر">
+                                    @if ($application->offer_snapshot !== null)
+                                        <div class="application-course">
+                                            <strong>{{ $application->offer_snapshot['name'] ?? 'عرض مختار' }}</strong>
+                                            <small>عدد الطلاب: {{ isset($application->offer_snapshot['count_student']) ? number_format((int) $application->offer_snapshot['count_student']) : '—' }}</small>
+                                            <small>نسبة الخصم: {{ isset($application->offer_snapshot['discount_percentage']) ? number_format((float) $application->offer_snapshot['discount_percentage'], 2).'%' : '—' }}</small>
+                                            <small>بعد الخصم: {{ isset($application->offer_snapshot['price_after_discount']) ? '$'.number_format((float) $application->offer_snapshot['price_after_discount'], 2) : '—' }}</small>
+                                            <small>قبل الخصم: {{ isset($application->offer_snapshot['price']) ? '$'.number_format((float) $application->offer_snapshot['price'], 2) : '—' }}</small>
+                                        </div>
+                                    @else
+                                        <span>بدون عرض</span>
+                                    @endif
+                                </td>
                                 <td data-label="واتساب" dir="ltr">{{ $application->whatsapp_number }}</td>
                                 <td data-label="المدينة والجنسية">{{ $application->city }}، {{ $application->nationality }}</td>
                                 <td data-label="المستوى">{{ match ($application->current_level) { 'beginner' => 'مبتدئ', 'intermediate' => 'متوسط', 'advanced' => 'متقدم' } }}</td>
@@ -107,6 +121,7 @@
                                 <td data-label="لغة التواصل">{{ match ($application->language_communication) { 'ar' => 'العربية', 'en' => 'الإنجليزية', 'both' => 'العربية والإنجليزية', 'other' => 'أخرى' } }}</td>
                                 <td data-label="إجراءات">
                                     <div class="program-row-actions">
+                                        <a class="program-action" href="{{ route('admin.course-applications.show', $application) }}">عرض الطلب</a>
                                         <a class="program-action" href="{{ route('admin.course-applications.edit', $application) }}">تعديل</a>
                                         <form method="POST" action="{{ route('admin.course-applications.destroy', $application) }}" data-admin-confirm-form data-confirm-item="{{ 'طلب '.$application->name }}">
                                             @csrf

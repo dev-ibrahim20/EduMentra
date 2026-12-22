@@ -19,6 +19,14 @@ class CourseApplicationControllerTest extends TestCase
             ->assertRedirect(route('admin.login'));
     }
 
+    public function test_guest_is_redirected_from_course_application_details(): void
+    {
+        $application = $this->createApplicantRecord($this->createCourse());
+
+        $this->get(route('admin.course-applications.show', $application))
+            ->assertRedirect(route('admin.login'));
+    }
+
     public function test_admin_can_create_a_course_application(): void
     {
         $course = $this->createCourse();
@@ -84,6 +92,96 @@ class CourseApplicationControllerTest extends TestCase
             ->assertSee($matchingApplication->name)
             ->assertSee($matchingCourse->program->name)
             ->assertDontSee('سارة علي');
+    }
+
+    public function test_admin_can_view_offer_snapshot_in_course_application_list(): void
+    {
+        $this->withoutVite();
+        $application = $this->createApplicantRecord($this->createCourse(), [
+            'offer_snapshot' => [
+                'offer_id' => 12,
+                'name' => 'عرض المجموعة',
+                'count_student' => 5,
+                'price' => '1000.00',
+                'price_after_discount' => '800.00',
+                'discount_percentage' => '20.00',
+                'savings' => '200.00',
+                'course_hours' => '5.00',
+                'duration_unit' => 'hours',
+                'hourly_price' => '160.00',
+            ],
+        ]);
+
+        $this->actingAs($this->createAdmin())
+            ->get(route('admin.course-applications.index'))
+            ->assertOk()
+            ->assertSee('عرض المجموعة')
+            ->assertSee('عدد الطلاب: 5')
+            ->assertSee('نسبة الخصم: 20.00%')
+            ->assertSee('$800.00')
+            ->assertSee('$1,000.00')
+            ->assertSee('عرض الطلب')
+            ->assertSee(route('admin.course-applications.show', $application), false);
+    }
+
+    public function test_admin_can_view_full_course_application_and_offer_details(): void
+    {
+        $this->withoutVite();
+        $course = $this->createCourse();
+        $application = $this->createApplicantRecord($course, [
+            'message_note' => '<script>alert(1)</script>',
+            'offer_snapshot' => [
+                'offer_id' => 12,
+                'name' => '<img src=x onerror=alert(2)>',
+                'count_student' => 5,
+                'price' => '1000.00',
+                'price_after_discount' => '800.00',
+                'discount_percentage' => '20.00',
+                'savings' => '200.00',
+                'course_hours' => '5.00',
+                'duration_unit' => 'hours',
+                'hourly_price' => '160.00',
+            ],
+        ]);
+
+        $this->actingAs($this->createAdmin())
+            ->get(route('admin.course-applications.show', $application))
+            ->assertOk()
+            ->assertSee('محمد أحمد')
+            ->assertSee('مدرب تجريبي')
+            ->assertSee('برنامج تجريبي')
+            ->assertSee('ذكر')
+            ->assertSee('+201234567890')
+            ->assertSee('القاهرة')
+            ->assertSee('مصري')
+            ->assertSee('مبتدئ')
+            ->assertSee('أونلاين')
+            ->assertSee('العربية')
+            ->assertSee('5')
+            ->assertSee('$1,000.00')
+            ->assertSee('$800.00')
+            ->assertSee('20.00%')
+            ->assertSee('$200.00')
+            ->assertSee('5 ساعات')
+            ->assertSee('$160.00')
+            ->assertSee('&lt;img src=x onerror=alert(2)&gt;', false)
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
+            ->assertDontSee('<img src=x onerror=alert(2)>', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
+    }
+
+    public function test_admin_sees_no_offer_message_for_applications_without_offer_snapshot(): void
+    {
+        $this->withoutVite();
+        $application = $this->createApplicantRecord($this->createCourse(), [
+            'message_note' => null,
+        ]);
+
+        $this->actingAs($this->createAdmin())
+            ->get(route('admin.course-applications.show', $application))
+            ->assertOk()
+            ->assertSee('لا توجد ملاحظات.')
+            ->assertSee('لم يتم اختيار عرض لهذا الطلب.');
     }
 
     public function test_admin_cannot_create_an_application_with_invalid_course_or_choices(): void
@@ -226,6 +324,15 @@ class CourseApplicationControllerTest extends TestCase
             'course_price' => 500,
             'second_description' => 'وصف الكورس.',
             'features' => ['تدريب عملي'],
+        ]);
+    }
+
+    private function createAdmin(): User
+    {
+        return User::create([
+            'name' => 'Course Applications Admin',
+            'email' => 'course-applications-admin@example.com',
+            'password' => 'password',
         ]);
     }
 

@@ -58,6 +58,13 @@ class CourseApplicationController extends Controller
         ]);
     }
 
+    public function show(CourseApplication $courseApplication): View
+    {
+        return view('admin.course-applications.show', [
+            'courseApplication' => $courseApplication->load('requiredCourse.program'),
+        ]);
+    }
+
     public function create(): View
     {
         return view('admin.course-applications.form', [

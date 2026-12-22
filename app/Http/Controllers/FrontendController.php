@@ -112,7 +112,7 @@ class FrontendController extends Controller
 
     public function courseDetails(ProgramDetail $course): View
     {
-        $course->load('program');
+        $course->load(['program', 'offers']);
 
         return view('frontend.courses.course-details', [
             'course' => $course,
@@ -123,9 +123,31 @@ class FrontendController extends Controller
     public function storeCourseApplication(StoreFrontendCourseApplicationRequest $request, ProgramDetail $course): JsonResponse|RedirectResponse
     {
         $attributes = $request->validated();
+        $offerSnapshot = null;
+
+        if (isset($attributes['offer_id'])) {
+            $offer = $course->offers()->findOrFail($attributes['offer_id']);
+            $hourlyPrice = $offer->hourlyPriceFor($course);
+
+            $offerSnapshot = [
+                'offer_id' => $offer->id,
+                'name' => $offer->name,
+                'count_student' => $offer->count_student,
+                'price' => (string) $offer->price,
+                'price_after_discount' => (string) $offer->price_after_discount,
+                'discount_percentage' => number_format($offer->discountPercentage(), 2, '.', ''),
+                'savings' => number_format((float) $offer->price - (float) $offer->price_after_discount, 2, '.', ''),
+                'course_hours' => (string) $course->programming_duration,
+                'duration_unit' => $course->duration_unit,
+                'hourly_price' => $hourlyPrice === null
+                    ? null
+                    : number_format($hourlyPrice, 2, '.', ''),
+            ];
+        }
 
         CourseApplication::create([
             'required_course_id' => $course->id,
+            'offer_snapshot' => $offerSnapshot,
             'name' => $attributes['fullName'],
             'gender' => $attributes['gender'],
             'whatsapp_number' => $attributes['phone'],

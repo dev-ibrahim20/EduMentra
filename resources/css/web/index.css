@@ -17411,6 +17411,14 @@ html[lang="ar"] .about-btn {
     gap: 15px;
 }
 
+.course-offers-section {
+    margin-top: 35px;
+}
+
+.course-offers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .course-pricing-card {
     position: relative;
     display: flex;
@@ -17424,9 +17432,57 @@ html[lang="ar"] .about-btn {
     transition: var(--transition);
 }
 
+.course-offer-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    padding: 22px 17px;
+    background: #FAFAF7;
+    border: 1px solid rgba(6, 55, 47, .12);
+    border-radius: 8px;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.course-offer-card:hover,
+.course-offer-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.course-offer-card:focus-visible {
+    outline: 3px solid rgba(201, 162, 83, .35);
+    outline-offset: 3px;
+}
+
+.course-offer-card.selected {
+    background: rgba(201, 162, 83, .055);
+    border: 2px solid var(--gold);
+    box-shadow: 0 8px 25px rgba(201, 162, 83, .10);
+}
+
 .course-pricing-card:hover {
     transform: translateY(-4px);
     border-color: var(--gold);
+}
+
+.course-offer-card h3 {
+    margin: 0 0 9px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.course-offer-card > p {
+    min-height: 42px;
+    margin: 0 0 18px;
+    color: #89928D;
+    font-size: 11px;
+    line-height: 1.7;
 }
 
 .course-pricing-card.selected {
@@ -17695,11 +17751,26 @@ html[lang="ar"] .about-btn {
     color: var(--primary);
 }
 
+.pricing-summary .course-book-btn:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none;
+}
+
 .pricing-disclaimer {
     margin: 17px 0 0;
     color: #89928D;
     font-size: 10px;
     line-height: 1.7;
+    text-align: center;
+}
+
+.course-offers-empty {
+    margin: 0;
+    padding: 18px;
+    background: rgba(6, 55, 47, .045);
+    border-radius: 6px;
+    color: #68756F;
     text-align: center;
 }
 
@@ -17726,6 +17797,14 @@ html[lang="ar"] .about-btn {
     color: var(--primary);
     font-size: 22px;
     font-weight: 800;
+}
+
+@media (max-width: 991px) {
+
+    .course-pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
 @media (max-width: 767px) {

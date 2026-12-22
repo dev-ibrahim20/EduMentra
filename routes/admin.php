@@ -44,8 +44,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->parameters(['courses' => 'programDetail'])
             ->except('show');
         Route::resource('course-applications', CourseApplicationController::class)
-            ->parameters(['course-applications' => 'courseApplication'])
-            ->except('show');
+            ->parameters(['course-applications' => 'courseApplication']);
         Route::resource('learning-actions', LearningActionController::class)->except('show');
         Route::resource('instructors', InstructorController::class)->except('show');
         Route::resource('contacts', ContactController::class)->except('show');

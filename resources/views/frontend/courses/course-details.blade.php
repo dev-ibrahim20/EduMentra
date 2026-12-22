@@ -104,8 +104,8 @@
 
 
 @php
-    $coursePicture = $course->program->pictureUrl()
-        ?? Vite::asset('resources/images/program-1.jpg');
+$coursePicture = $course->program->pictureUrl()
+    ?? Vite::asset('resources/images/program-1.jpg');
 @endphp
 <section class="course-details-section" id="courseDetails">
 
@@ -176,7 +176,7 @@
                 </div>
 
 
-                @if(! empty($course->features))
+                @if(!empty($course->features))
                 <div class="course-details-divider"></div>
 
                 <div class="course-description-block">
@@ -201,8 +201,8 @@
                 </div>
                 @endif
 
-                <section class="course-pricing-section" id="coursePricing">
-
+                {{-- <section class="course-pricing-section" id="coursePricing"> --}}
+{{--
     <div class="pricing-section-header">
         <span class="pricing-eyebrow"
               data-en="COURSE PRICING"
@@ -448,14 +448,14 @@
 
         </label>
 
-    </div>
+    </div> --}}
 
 
-  
+
 
 
     <!-- SELECTED PRICE SUMMARY -->
-    <div class="pricing-summary">
+    {{-- <div class="pricing-summary">
 
         <div>
             <span data-en="YOUR SELECTED PLAN"
@@ -500,7 +500,167 @@
        data-ar="جميع الأسعار بالدولار الأمريكي، والأسعار المعروضة بعد تطبيق الخصم."
        data-zh="所有价格均以美元计价，显示价格已扣除相应折扣。">
         All prices are in USD. Prices shown are after the applicable discount.
-    </p>
+    </p> --}}
+
+{{-- </section> --}}
+
+<section class="course-pricing-section course-offers-section" id="courseOffers" aria-labelledby="courseOffersTitle">
+    <div class="pricing-section-header">
+        <span class="pricing-eyebrow"
+              data-en="AVAILABLE OFFERS"
+              data-ar="العروض المتاحة"
+              data-zh="可用优惠">
+            AVAILABLE OFFERS
+        </span>
+
+        <h2 id="courseOffersTitle"
+            data-en="Offers for This Course"
+            data-ar="عروض هذا الكورس"
+            data-zh="本课程优惠">
+            Offers for This Course
+        </h2>
+
+        <p data-en="Explore the offers currently linked to this course."
+           data-ar="تعرّف على العروض المرتبطة بهذا الكورس حاليًا."
+           data-zh="查看当前关联到本课程的优惠。">
+            Explore the offers currently linked to this course.
+        </p>
+    </div>
+
+    @if ($course->offers->isEmpty())
+        <p class="course-offers-empty" role="status"
+           data-en="No offers are currently available for this course."
+           data-ar="لا توجد عروض متاحة لهذا الكورس حاليًا."
+           data-zh="此课程目前暂无优惠。">
+            No offers are currently available for this course.
+        </p>
+    @else
+        <div class="course-pricing-grid course-offers-grid">
+            @foreach ($course->offers as $offer)
+                @php
+        $discountPercentage = number_format($offer->discountPercentage(), 2);
+        $hourlyPrice = $offer->hourlyPriceFor($course);
+        $courseHours = rtrim(rtrim(number_format((float) $course->programming_duration, 2, '.', ''), '0'), '.');
+        $durationLabel = $courseHours === '1' ? 'hour' : 'hours';
+        $savings = number_format((float) $offer->price - (float) $offer->price_after_discount, 2);
+                @endphp
+
+                <button type="button"
+                        class="course-offer-card"
+                        data-offer-id="{{ $offer->id }}"
+                        data-offer-price="{{ number_format((float) $offer->price_after_discount, 2, '.', ',') }}"
+                        data-duration-en="{{ $courseHours }} {{ $durationLabel }}"
+                        data-duration-ar="{{ $course->durationLabel() }}"
+                        data-duration-zh="{{ $courseHours }} 小时"
+                        aria-pressed="false">
+                    <div class="pricing-card-top">
+                        <span class="pricing-plan-icon" aria-hidden="true">
+                            <i class="fas fa-tag"></i>
+                        </span>
+
+                        <span class="pricing-discount"
+                              data-en="{{ $discountPercentage }}% OFF"
+                              data-ar="خصم {{ $discountPercentage }}%"
+                              data-zh="优惠 {{ $discountPercentage }}%">
+                            {{ $discountPercentage }}% OFF
+                        </span>
+                    </div>
+
+                    <h3>{{ $offer->name }}</h3>
+
+                    <p class="course-offer-students">
+                        <span data-en="Students" data-ar="عدد الطلاب" data-zh="学生人数">Students</span>:
+                        <strong>{{ number_format($offer->count_student) }}</strong>
+                    </p>
+
+                    <div class="pricing-price">
+                        <strong>${{ number_format((float) $offer->price_after_discount, 2) }}</strong>
+                        <del>${{ number_format((float) $offer->price, 2) }}</del>
+                    </div>
+
+                    <div class="pricing-details">
+                        <span>
+                            <span data-en="Course duration" data-ar="مدة الكورس" data-zh="课程时长">Course duration</span>:
+                            <span data-en="{{ $courseHours }} {{ $durationLabel }}"
+                                  data-ar="{{ $course->durationLabel() }}"
+                                  data-zh="{{ $courseHours }} 小时">
+                                {{ $courseHours }} {{ $durationLabel }}
+                            </span>
+                        </span>
+
+                        @if ($hourlyPrice !== null)
+                            <span>
+                                <span data-en="Hourly price" data-ar="سعر الساعة" data-zh="每小时价格">Hourly price</span>:
+                                ${{ number_format($hourlyPrice, 2) }}
+                            </span>
+                        @endif
+                    </div>
+
+                    <span class="pricing-saving"
+                          data-en="You save ${{ $savings }}"
+                          data-ar="توفر ${{ $savings }}"
+                          data-zh="节省 ${{ $savings }}">
+                        You save ${{ $savings }}
+                    </span>
+
+                    <span class="pricing-select-label">
+                        <i class="far fa-circle" aria-hidden="true"></i>
+                        <span>Select this offer</span>
+                    </span>
+                </button>
+            @endforeach
+        </div>
+    @endif
+
+    <!-- SELECTED PRICE SUMMARY -->
+    @if ($course->offers->isNotEmpty())
+        <div class="pricing-summary">
+
+            <div>
+                <span data-en="YOUR SELECTED OFFER" data-ar="العرض المختار" data-zh="已选优惠">
+                    YOUR SELECTED OFFER
+                </span>
+
+                <h3 id="selectedPlanName"
+                    data-en="Choose an offer"
+                    data-ar="اختر عرضًا"
+                    data-zh="请选择优惠">
+                    Choose an offer
+                </h3>
+
+                <p id="selectedPlanHours"
+                   data-en="Select an offer to see its course duration."
+                   data-ar="اختر عرضًا لعرض مدة الكورس."
+                   data-zh="选择优惠以查看课程时长。">
+                    Select an offer to see its course duration.
+                </p>
+            </div>
+
+            <div class="pricing-summary-price">
+                <span data-en="Course Fee" data-ar="رسوم البرنامج" data-zh="课程费用">
+                    Course Fee
+                </span>
+
+                <strong id="selectedPlanPrice" aria-live="polite">—</strong>
+            </div>
+
+            <button type="button" class="course-book-btn" id="bookSelectedPlan" disabled>
+
+                <span data-en="Book This Plan" data-ar="احجز هذا النظام" data-zh="预订此方案">
+                    Book This Plan
+                </span>
+
+                <i class="fas fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+        <p class="pricing-disclaimer" data-en="All prices are in USD. Prices shown are after the applicable discount."
+            data-ar="جميع الأسعار بالدولار الأمريكي، والأسعار المعروضة بعد تطبيق الخصم." data-zh="所有价格均以美元计价，显示价格已扣除相应折扣。">
+            All prices are in USD. Prices shown are after the applicable discount.
+        </p>
+    @endif
 
 </section>
             </main>
@@ -544,7 +704,7 @@
                             <strong {{ $course->translationAttributes('course_instructor') }}>{{ $course->course_instructor }}</strong>
                         </div>
                     </div>
-
+{{--
                      <div class="course-info-item course-price-item">
                         <span class="course-info-icon">
                             <i class="fas fa-tag" aria-hidden="true"></i>
@@ -553,7 +713,7 @@
                             <small data-en="Course Price" data-ar="سعر الدورة" data-zh="课程价格">Course Price</small>
                             <strong class="course-price">${{ $course->priceLabel() }}</strong>
                         </div>
-                    </div>
+                    </div> --}}
 
                     <div class="course-info-separator"></div>
 
@@ -644,6 +804,57 @@
                 <div class="booking-field full-width">
                     <label for="bookingCourseName" data-en="Selected Course" data-ar="الدورة المختارة" data-zh="所选课程">Selected Course</label>
                     <input type="text" id="bookingCourseName" value="{{ $course->program->name }} — {{ $course->course_instructor }}" readonly>
+                </div>
+
+                <div class="booking-field full-width">
+                    <label for="bookingOffer">
+                        <span data-en="Available Offer" data-ar="العرض المتاح" data-zh="可选优惠">Available Offer</span>
+                        @if ($course->offers->isNotEmpty())
+                            <span aria-hidden="true">*</span>
+                        @endif
+                    </label>
+                    <select id="bookingOffer"
+                            name="offer_id"
+                            @if ($course->offers->isNotEmpty()) required @endif>
+                        @if ($course->offers->isEmpty())
+                            <option value=""
+                                    selected
+                                    data-en="No offers are available for this course."
+                                    data-ar="لا توجد عروض متاحة لهذا الكورس."
+                                    data-zh="此课程暂无可用优惠。">
+                                No offers are available for this course.
+                            </option>
+                        @else
+                            <option value=""
+                                    selected
+                                    data-en="Select an offer"
+                                    data-ar="اختر عرضًا"
+                                    data-zh="请选择优惠">
+                                Select an offer
+                            </option>
+                            @foreach ($course->offers as $offer)
+                                @php
+                                    $offerOriginalPrice = number_format((float) $offer->price, 2);
+                                    $offerDiscountedPrice = number_format((float) $offer->price_after_discount, 2);
+                                    $offerDiscountPercentage = number_format($offer->discountPercentage(), 2);
+                                @endphp
+                                <option value="{{ $offer->id }}"
+                                        data-en="{{ $offer->name }} — {{ number_format($offer->count_student) }} students — ${{ $offerDiscountedPrice }} (was ${{ $offerOriginalPrice }}, {{ $offerDiscountPercentage }}% off)"
+                                        data-ar="{{ $offer->name }} — {{ number_format($offer->count_student) }} طلاب — بعد الخصم ${{ $offerDiscountedPrice }} بدلًا من ${{ $offerOriginalPrice }}، خصم {{ $offerDiscountPercentage }}%"
+                                        data-zh="{{ $offer->name }} — {{ number_format($offer->count_student) }} 名学生 — 折后 ${{ $offerDiscountedPrice }}，原价 ${{ $offerOriginalPrice }}，优惠 {{ $offerDiscountPercentage }}%">
+                                    {{ $offer->name }} — {{ number_format($offer->count_student) }} students — ${{ $offerDiscountedPrice }} ({{ $offerDiscountPercentage }}% OFF)
+                                </option>
+                            @endforeach
+                        @endif
+                    </select>
+                    @if ($course->offers->isNotEmpty())
+                        <small class="booking-field-hint"
+                               data-en="The selected offer and its course-specific prices will be saved with your application."
+                               data-ar="سيتم حفظ العرض المحدد وأسعاره الخاصة بهذا الكورس مع طلب التسجيل."
+                               data-zh="所选优惠及其课程专属价格将与报名申请一同保存。">
+                            The selected offer and its course-specific prices will be saved with your application.
+                        </small>
+                    @endif
                 </div>
 
                 <div class="booking-field full-width">
@@ -834,7 +1045,7 @@
             const phoneInput = document.getElementById('bookingPhone');
             const submitButton = form.querySelector('.booking-submit-btn');
             const whatsappNumber = @json($siteSetting?->whatsappLinkNumber() ?? '201130947464');
-            const courseName = @json($course->program->name.' — '.$course->course_instructor);
+            const courseName = @json($course->program->name . ' — ' . $course->course_instructor);
 
             const openModal = () => {
                 modal.classList.add('active');
@@ -867,6 +1078,106 @@
                 return lang.startsWith('ar') ? 'ar' : (lang.startsWith('zh') ? 'zh' : 'en');
             };
 
+            const offerCards = [...document.querySelectorAll('.course-offer-card')];
+            const bookingOffer = form.querySelector('[name="offer_id"]');
+            const selectedPlanName = document.getElementById('selectedPlanName');
+            const selectedPlanHours = document.getElementById('selectedPlanHours');
+            const selectedPlanPrice = document.getElementById('selectedPlanPrice');
+            const bookSelectedPlan = document.getElementById('bookSelectedPlan');
+            let selectedOfferCard = null;
+
+            const offerLabels = {
+                en: {
+                    choose: 'Choose an offer',
+                    duration: 'Select an offer to see its course duration.',
+                    select: 'Select this offer',
+                    selected: 'Selected',
+                },
+                ar: {
+                    choose: 'اختر عرضًا',
+                    duration: 'اختر عرضًا لعرض مدة الكورس.',
+                    select: 'اختر هذا العرض',
+                    selected: 'تم الاختيار',
+                },
+                zh: {
+                    choose: '请选择优惠',
+                    duration: '选择优惠以查看课程时长。',
+                    select: '选择此优惠',
+                    selected: '已选择',
+                },
+            };
+
+            const updateOfferSelection = () => {
+                const lang = currentLanguage();
+                const labels = offerLabels[lang];
+
+                offerCards.forEach(card => {
+                    const isSelected = card === selectedOfferCard;
+                    const icon = card.querySelector('.pricing-select-label i');
+                    const label = card.querySelector('.pricing-select-label span');
+
+                    card.classList.toggle('selected', isSelected);
+                    card.setAttribute('aria-pressed', String(isSelected));
+                    icon?.classList.toggle('fa-check-circle', isSelected);
+                    icon?.classList.toggle('fa-circle', !isSelected);
+                    icon?.classList.toggle('fas', isSelected);
+                    icon?.classList.toggle('far', !isSelected);
+
+                    if (label) {
+                        label.textContent = isSelected ? labels.selected : labels.select;
+                    }
+                });
+
+                if (selectedPlanName) {
+                    selectedPlanName.textContent = selectedOfferCard
+                        ? selectedOfferCard.querySelector('h3')?.textContent.trim() || labels.choose
+                        : labels.choose;
+                }
+
+                if (selectedPlanHours) {
+                    if (selectedOfferCard) {
+                        const durationKey = `duration${lang.charAt(0).toUpperCase()}${lang.slice(1)}`;
+                        selectedPlanHours.textContent = selectedOfferCard.dataset[durationKey] || '';
+                    } else {
+                        selectedPlanHours.textContent = labels.duration;
+                    }
+                }
+
+                if (selectedPlanPrice) {
+                    selectedPlanPrice.textContent = selectedOfferCard
+                        ? `$${selectedOfferCard.dataset.offerPrice}`
+                        : '—';
+                }
+
+                if (bookingOffer) {
+                    bookingOffer.value = selectedOfferCard?.dataset.offerId || '';
+                }
+
+                if (bookSelectedPlan) {
+                    bookSelectedPlan.disabled = !selectedOfferCard;
+                }
+            };
+
+            offerCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    selectedOfferCard = card;
+                    updateOfferSelection();
+                });
+            });
+
+            bookingOffer?.addEventListener('change', () => {
+                selectedOfferCard = offerCards.find(card => card.dataset.offerId === bookingOffer.value) || null;
+                updateOfferSelection();
+            });
+
+            bookSelectedPlan?.addEventListener('click', () => {
+                if (!selectedOfferCard) {
+                    return;
+                }
+
+                openModal();
+            });
+
             const updatePlaceholders = () => {
                 const lang = currentLanguage();
 
@@ -879,8 +1190,13 @@
                 });
             };
 
-            updatePlaceholders();
-            new MutationObserver(updatePlaceholders).observe(document.documentElement, {
+            const updateLocalizedForm = () => {
+                updatePlaceholders();
+                updateOfferSelection();
+            };
+
+            updateLocalizedForm();
+            new MutationObserver(updateLocalizedForm).observe(document.documentElement, {
                 attributes: true,
                 attributeFilter: ['lang'],
             });
@@ -899,7 +1215,7 @@
                 }
 
                 if (field.tagName === 'SELECT') {
-                    return field.options[field.selectedIndex]?.text.trim() || '';
+                    return field.value ? field.options[field.selectedIndex]?.text.trim() || '' : '';
                 }
 
                 return field.value.trim();
@@ -922,6 +1238,7 @@
                     '*طلب تقديم جديد على دورة - EduMentra*',
                     '',
                     `📌 *الدورة:* ${courseName}`,
+                    `💰 *العرض المختار:* ${fieldLabel('offer_id') || 'لا يوجد عرض'}`,
                     `👤 *الاسم:* ${fieldLabel('fullName')}`,
                     `⚧ *النوع:* ${fieldLabel('gender')}`,
                     `📱 *رقم الواتساب:* ${fieldLabel('phone')}`,

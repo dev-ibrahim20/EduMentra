@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'required_course_id',
+    'offer_snapshot',
     'name',
     'gender',
     'whatsapp_number',
@@ -30,6 +31,7 @@ class CourseApplication extends Model
     {
         return [
             'age' => 'integer',
+            'offer_snapshot' => 'array',
         ];
     }
 }
