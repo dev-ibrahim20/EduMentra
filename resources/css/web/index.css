@@ -4962,6 +4962,28 @@ html[dir="rtl"] .blog-hero-bottom {
     gap: 30px;
 }
 
+.blog-empty-state {
+    grid-column: 1 / -1;
+    padding: 48px 24px;
+    color: var(--primary);
+    background: var(--white);
+    border: 1px dashed rgba(6, 55, 47, .2);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.blog-empty-state i {
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.blog-empty-state p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
 .blog-card {
     background: var(--white);
     border: 1px solid rgba(6, 55, 47, .08);
@@ -5057,6 +5079,10 @@ html[dir="rtl"] .blog-hero-bottom {
     line-height: 1.9;
     margin-bottom: 22px;
     min-height: 68px;
+}
+
+.blog-card-description [data-localized-copy] {
+    white-space: pre-line;
 }
 
 .blog-read-more {

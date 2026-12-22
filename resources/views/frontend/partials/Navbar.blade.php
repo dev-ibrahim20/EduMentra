@@ -34,6 +34,16 @@
                         </a>
                     </li>
 
+                    <li class="nav-item">
+                        <a href="{{ route('frontend.blogs') }}"
+                            class="nav-link{{ request()->routeIs('frontend.blogs', 'frontend.blog-details', 'frontend.blogs.show') ? ' active' : '' }}"
+                            data-en="Blogs"
+                            data-ar="المدونة"
+                            data-zh="博客">
+                            Blogs
+                        </a>
+                    </li>
+
                     <li class="nav-item dropdown">
                         <a href="{{ route('home') }}#programs"
                             class="nav-link dropdown-toggle"

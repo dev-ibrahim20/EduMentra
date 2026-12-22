@@ -214,8 +214,31 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? element.dataset.zh
                     : element.dataset.en;
 
-            element.innerHTML =
-                translation || element.dataset.en || element.innerHTML;
+            if (element.hasAttribute("data-text-only")) {
+                element.textContent =
+                    translation || element.dataset.en || element.textContent;
+            } else {
+                element.innerHTML =
+                    translation || element.dataset.en || element.innerHTML;
+            }
+        });
+
+        document.querySelectorAll("[data-localized-group]").forEach(group => {
+            const copies = [...group.querySelectorAll("[data-localized-copy]")];
+            const visibleCopy =
+                group.querySelector(`[data-localized-copy="${contentLanguage}"]`) ||
+                group.querySelector('[data-localized-copy="en"]');
+
+            copies.forEach(copy => {
+                copy.hidden = copy !== visibleCopy;
+            });
+        });
+
+        document.querySelectorAll("[data-localized-alt]").forEach(image => {
+            image.alt =
+                image.getAttribute(`data-alt-${contentLanguage}`) ||
+                image.getAttribute("data-alt-en") ||
+                image.alt;
         });
 
         document.querySelectorAll("[data-placeholder-en]").forEach(input => {

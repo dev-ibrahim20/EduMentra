@@ -138,8 +138,33 @@
             align-items: start;
         }
 
+        .article-layout-single {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
         .article-content {
             min-width: 0;
+        }
+
+        .blog-localized-copy [data-localized-copy] {
+            white-space: pre-line;
+        }
+
+        .blog-question-list {
+            margin-top: 28px;
+        }
+
+        .blog-question-item {
+            padding: 8px 0 20px;
+            border-bottom: 1px solid #e8eee9;
+        }
+
+        .blog-question-item h3 {
+            margin-top: 20px;
+        }
+
+        .blog-question-answer p {
+            white-space: pre-line;
         }
 
         .article-featured-image {

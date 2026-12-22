@@ -1,0 +1,139 @@
+.blogs-page {
+    gap: 22px;
+}
+
+.blogs-page .blog-list-copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.blogs-page .blog-list-copy small {
+    display: -webkit-box;
+    max-width: 380px;
+    overflow: hidden;
+    color: #78877e;
+    font-size: 12px;
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.blog-no-picture {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border: 1px solid #e7ece8;
+    border-radius: 8px;
+    background: #f4f7f5;
+    color: #718078;
+    font-size: 20px;
+}
+
+.blog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.blog-optional {
+    color: #7b8981;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.blog-question-section {
+    display: grid;
+    gap: 15px;
+}
+
+.blog-question-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.blog-question-heading > div {
+    display: grid;
+    gap: 5px;
+}
+
+.blog-question-heading h2 {
+    margin: 0;
+    color: #31483b;
+    font-size: 16px;
+}
+
+.blog-question-heading h2 > span {
+    color: #bd554c;
+}
+
+.blog-question-heading p {
+    margin: 0;
+    color: #7b8981;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.blog-question-list {
+    display: grid;
+    gap: 12px;
+}
+
+.blog-question-card {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e3eae5;
+    border-radius: 9px;
+    background: #fbfcfb;
+}
+
+.blog-question-card legend {
+    padding: 0 7px;
+    color: #28714b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.blog-question-card .program-form-grid {
+    gap: 14px;
+}
+
+.blog-question-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.blogs-page [data-add-blog-question]:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+@media (max-width: 680px) {
+    .blogs-page {
+        gap: 17px;
+    }
+
+    .blogs-page .page-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .blogs-page .page-heading > .program-button {
+        width: 100%;
+    }
+
+    .blog-question-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .blog-question-heading .program-button {
+        width: 100%;
+    }
+}

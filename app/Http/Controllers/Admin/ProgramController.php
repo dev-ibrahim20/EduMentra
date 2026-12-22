@@ -90,6 +90,12 @@ class ProgramController extends Controller
                 ->with('error', 'لا يمكن حذف البرنامج لوجود طلبات تقديم مرتبطة بأحد كورساته.');
         }
 
+        if ($program->programDetails()->whereHas('offers')->exists()) {
+            return redirect()
+                ->route('admin.programs.index')
+                ->with('error', 'لا يمكن حذف البرنامج لوجود عروض مرتبطة بأحد كورساته. أزل الكورسات من العروض أولًا.');
+        }
+
         $pictures = [...$program->picture, ...$program->features()->pluck('picture')];
         $program->delete();
         $this->deletePictures($pictures);

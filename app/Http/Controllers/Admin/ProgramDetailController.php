@@ -92,7 +92,7 @@ class ProgramDetailController extends Controller
 
     public function update(UpdateProgramDetailRequest $request, ProgramDetail $programDetail): RedirectResponse
     {
-        $programDetail->update($request->safe()->only([...ProgramDetail::translationColumns(),
+        $attributes = $request->safe()->only([...ProgramDetail::translationColumns(),
             'program_id',
             'programming_duration',
             'duration_unit',
@@ -101,7 +101,15 @@ class ProgramDetailController extends Controller
             'course_price',
             'second_description',
             'features',
-        ]));
+        ]);
+
+        if ($attributes['duration_unit'] !== 'hours' && $programDetail->offers()->exists()) {
+            return back()
+                ->withErrors(['duration_unit' => 'لا يمكن تغيير وحدة المدة إلى أيام أو شهور ما دام الكورس مرتبطًا بعرض.'])
+                ->withInput();
+        }
+
+        $programDetail->update($attributes);
 
         return redirect()
             ->route('admin.courses.index', ['program_id' => $programDetail->program_id])
@@ -116,6 +124,12 @@ class ProgramDetailController extends Controller
             return redirect()
                 ->route('admin.courses.index', ['program_id' => $programId])
                 ->with('error', 'لا يمكن حذف الكورس لوجود طلبات تقديم مرتبطة به.');
+        }
+
+        if ($programDetail->offers()->exists()) {
+            return redirect()
+                ->route('admin.courses.index', ['program_id' => $programId])
+                ->with('error', 'لا يمكن حذف الكورس لوجود عروض مرتبطة به. أزله من العروض أولًا.');
         }
 
         $programDetail->delete();

@@ -10,6 +10,11 @@ Route::get('/home', [FrontendController::class, 'index'])->name('frontend.index'
 Route::view('/about-us', 'frontend.about-us')->name('frontend.about');
 Route::get('/contact', [FrontendController::class, 'contact'])->name('frontend.contact');
 Route::post('/contact', [FrontendController::class, 'storeContact'])->name('frontend.contact.store');
+Route::get('/blogs', [FrontendController::class, 'blogs'])->name('frontend.blogs');
+Route::get('/blogs/details', [FrontendController::class, 'blogDetails'])->name('frontend.blog-details');
+Route::get('/blogs/{blog}', [FrontendController::class, 'blogPost'])
+    ->whereNumber('blog')
+    ->name('frontend.blogs.show');
 Route::get('/courses', [FrontendController::class, 'courses'])->name('frontend.courses');
 Route::get('/courses/{course}', [FrontendController::class, 'courseDetails'])->name('frontend.course.show');
 Route::post('/courses/{course}/apply', [FrontendController::class, 'storeCourseApplication'])->name('frontend.course.apply');

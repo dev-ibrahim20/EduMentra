@@ -17,6 +17,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8m-8 4h8"></path></svg>
                 <span>البرامج</span>
             </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.blogs.*') ? 'is-active' : '' }}" href="{{ route('admin.blogs.index') }}" @if (request()->routeIs('admin.blogs.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"></path><path d="M8 8h8m-8 4h8m-8 4h5"></path></svg>
+                <span>المدونات</span>
+            </a>
             <a class="sidebar-link {{ request()->routeIs('admin.program-features.*') ? 'is-active' : '' }}" href="{{ route('admin.program-features.index') }}" @if (request()->routeIs('admin.program-features.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"></path></svg>
                 <span>مميزات البرامج</span>
@@ -24,6 +28,10 @@
             <a class="sidebar-link {{ request()->routeIs('admin.courses.*') ? 'is-active' : '' }}" href="{{ route('admin.courses.index') }}" @if (request()->routeIs('admin.courses.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"></path><path d="M5 5h12m-9 4h8m-8 4h6"></path><circle cx="5" cy="21" r="1"></circle></svg>
                 <span>الكورسات</span>
+            </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.offers.*') ? 'is-active' : '' }}" href="{{ route('admin.offers.index') }}" @if (request()->routeIs('admin.offers.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg>
+                <span>العروض</span>
             </a>
             <a class="sidebar-link {{ request()->routeIs('admin.events.*') ? 'is-active' : '' }}" href="{{ route('admin.events.index') }}" @if (request()->routeIs('admin.events.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18m3 5h.01"></path></svg>

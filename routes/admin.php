@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\CourseApplicationController;
 use App\Http\Controllers\Admin\CustomerReviewController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\EventRegistrationController;
 use App\Http\Controllers\Admin\InstructorController;
 use App\Http\Controllers\Admin\LearningActionController;
+use App\Http\Controllers\Admin\OfferController;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\ProgramDetailController;
 use App\Http\Controllers\Admin\ProgramFeatureController;
@@ -27,6 +29,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('auth')->group(function (): void {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
         Route::resource('customer-reviews', CustomerReviewController::class)->except('show');
+        Route::resource('blogs', BlogController::class)->except('show');
+        Route::resource('offers', OfferController::class)->except('show');
         Route::resource('social-media-links', SocialMediaLinkController::class)->except('show');
         Route::resource('programs', ProgramController::class)->except('show');
         Route::resource('program-features', ProgramFeatureController::class)

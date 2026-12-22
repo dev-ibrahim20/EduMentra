@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreFrontendContactRequest;
 use App\Http\Requests\StoreFrontendCourseApplicationRequest;
 use App\Http\Requests\StoreFrontendEventRegistrationRequest;
+use App\Models\Blog;
 use App\Models\Contact;
 use App\Models\CourseApplication;
 use App\Models\CustomerReview;
@@ -36,6 +37,29 @@ class FrontendController extends Controller
         return view('frontend.courses.courses', [
             'courses' => ProgramDetail::query()->with('program')->latest()->get(),
             'program' => null,
+        ]);
+    }
+
+    public function blogs(): View
+    {
+        return view('frontend.blogs.blogs', [
+            'blogs' => Blog::query()->latest()->get(),
+            'programs' => Program::query()->latest()->limit(3)->get(),
+        ]);
+    }
+
+    public function blogDetails(): View
+    {
+        return view('frontend.blogs.blog-details', [
+            'programs' => Program::query()->latest()->limit(3)->get(),
+        ]);
+    }
+
+    public function blogPost(Blog $blog): View
+    {
+        return view('frontend.blogs.blog-details', [
+            'blog' => $blog,
+            'programs' => Program::query()->latest()->limit(3)->get(),
         ]);
     }
 
