@@ -201,6 +201,308 @@
                 </div>
                 @endif
 
+                <section class="course-pricing-section" id="coursePricing">
+
+    <div class="pricing-section-header">
+        <span class="pricing-eyebrow"
+              data-en="COURSE PRICING"
+              data-ar="أسعار البرنامج"
+              data-zh="课程价格">
+            COURSE PRICING
+        </span>
+
+        <h2 data-en="Choose Your Learning Experience"
+            data-ar="اختر تجربة التعلم المناسبة لك"
+            data-zh="选择适合您的学习方式">
+            Choose Your Learning Experience
+        </h2>
+
+        <p data-en="Select your preferred study format and explore the available course fees."
+           data-ar="اختر نظام الدراسة المناسب لك وتعرّف على أسعار البرنامج المتاحة."
+           data-zh="选择您喜欢的学习方式，查看课程费用。">
+            Select your preferred study format and explore the available course fees.
+        </p>
+    </div>
+
+    <div class="pricing-hours-note">
+        <i class="far fa-clock"></i>
+        <span data-en="25 Hours per Level"
+              data-ar="25 ساعة لكل مستوى"
+              data-zh="每个级别25小时">
+            25 Hours per Level
+        </span>
+    </div>
+
+    <div class="course-pricing-grid">
+
+        <!-- GROUP CLASS -->
+        <label class="course-pricing-card selected"
+               data-plan="group">
+
+            <input type="radio"
+                   name="coursePricing"
+                   value="group"
+                   checked>
+
+            <span class="pricing-card-top">
+                <span class="pricing-plan-icon">
+                    <i class="fas fa-users"></i>
+                </span>
+
+                <span class="pricing-discount">10% OFF</span>
+            </span>
+
+            <h3 data-en="Group Class"
+                data-ar="مجموعة دراسية"
+                data-zh="小组课程">
+                Group Class
+            </h3>
+
+            <p data-en="Learn with up to 6 students."
+               data-ar="تعلّم مع مجموعة تصل إلى 6 طلاب."
+               data-zh="最多6名学生一起学习。">
+                Learn with up to 6 students.
+            </p>
+
+            <div class="pricing-price">
+                <strong>$162</strong>
+                <del>$180</del>
+            </div>
+
+            <div class="pricing-details">
+                <span>25 Hours</span>
+                <span>$6.48 / Hour</span>
+            </div>
+
+            <span class="pricing-saving">
+                You save $18
+            </span>
+
+            <span class="pricing-select-label">
+                <i class="fas fa-check-circle"></i>
+                <span data-en="Selected"
+                      data-ar="تم الاختيار"
+                      data-zh="已选择">
+                    Selected
+                </span>
+            </span>
+
+        </label>
+
+
+        <!-- SEMI PRIVATE -->
+        <label class="course-pricing-card"
+               data-plan="semi">
+
+            <input type="radio"
+                   name="coursePricing"
+                   value="semi">
+
+            <span class="pricing-card-top">
+                <span class="pricing-plan-icon">
+                    <i class="fas fa-user-friends"></i>
+                </span>
+
+                <span class="pricing-discount">10% OFF</span>
+            </span>
+
+            <h3 data-en="Semi-Private"
+                data-ar="مجموعة صغيرة"
+                data-zh="双人课程">
+                Semi-Private
+            </h3>
+
+            <p data-en="Personal attention with 2 students."
+               data-ar="اهتمام أكبر مع طالبين فقط."
+               data-zh="两名学生的小班学习。">
+                Personal attention with 2 students.
+            </p>
+
+            <div class="pricing-price">
+                <strong>$216</strong>
+                <del>$240</del>
+            </div>
+
+            <div class="pricing-details">
+                <span>25 Hours</span>
+                <span>$8.64 / Hour</span>
+            </div>
+
+            <span class="pricing-saving">
+                You save $24
+            </span>
+
+            <span class="pricing-select-label">
+                <i class="fas fa-check-circle"></i>
+                <span data-en="Select Plan"
+                      data-ar="اختر هذا النظام"
+                      data-zh="选择此方案">
+                    Select Plan
+                </span>
+            </span>
+
+        </label>
+
+
+        <!-- PRIVATE -->
+        <label class="course-pricing-card"
+               data-plan="private">
+
+            <input type="radio"
+                   name="coursePricing"
+                   value="private">
+
+            <span class="pricing-card-top">
+                <span class="pricing-plan-icon">
+                    <i class="fas fa-user"></i>
+                </span>
+
+                <span class="pricing-discount">10% OFF</span>
+            </span>
+
+            <h3 data-en="Private Class"
+                data-ar="دراسة فردية"
+                data-zh="一对一课程">
+                Private Class
+            </h3>
+
+            <p data-en="One-to-one personalized learning."
+               data-ar="تعلم فردي مصمم وفق احتياجاتك."
+               data-zh="个性化一对一学习。">
+                One-to-one personalized learning.
+            </p>
+
+            <div class="pricing-price">
+                <strong>$270</strong>
+                <del>$300</del>
+            </div>
+
+            <div class="pricing-details">
+                <span>25 Hours</span>
+                <span>$10.80 / Hour</span>
+            </div>
+
+            <span class="pricing-saving">
+                You save $30
+            </span>
+
+            <span class="pricing-select-label">
+                <i class="fas fa-check-circle"></i>
+                <span data-en="Select Plan"
+                      data-ar="اختر هذا النظام"
+                      data-zh="选择此方案">
+                    Select Plan
+                </span>
+            </span>
+
+        </label>
+        <label class="course-pricing-card"
+               data-plan="perHour">
+
+            <input type="radio"
+                   name="coursePricing"
+                   value="perHour">
+
+            <span class="pricing-card-top">
+                <span class="pricing-plan-icon">
+                   <i class="far fa-clock"></i>
+                </span>
+
+                <span class="pricing-discount">10% OFF</span>
+            </span>
+
+            <h3 data-en="Pay-Per-Hour"
+                data-ar="الدراسة بالساعة"
+                data-zh="按小时灵活学习">
+                Pay-Per-Hour
+            </h3>
+
+             <p data-en=" Pay only for the hours you book."
+               data-ar="ادفع فقط مقابل الساعات التي تحجزها."
+               data-zh="喜欢灵活的学习时间？只需支付预订的课时费用。">
+                Pay only for the hours you book.
+            </p>
+
+            <div class="pricing-price">
+                <strong>$11</strong>
+                <del>$13</del>
+            </div>
+
+            <div class="pricing-details">
+                <span> / Hour</span>
+                 <span>$11 / Hour</span>
+            </div>
+
+            <span class="pricing-saving">
+                You save $2
+            </span>
+
+            <span class="pricing-select-label">
+                <i class="fas fa-check-circle"></i>
+                <span data-en="Select Plan"
+                      data-ar="اختر هذا النظام"
+                      data-zh="选择此方案">
+                    Select Plan
+                </span>
+            </span>
+
+        </label>
+
+    </div>
+
+
+  
+
+
+    <!-- SELECTED PRICE SUMMARY -->
+    <div class="pricing-summary">
+
+        <div>
+            <span data-en="YOUR SELECTED PLAN"
+                  data-ar="نظام الدراسة المختار"
+                  data-zh="您选择的方案">
+                YOUR SELECTED PLAN
+            </span>
+
+            <h3 id="selectedPlanName">Group Class</h3>
+
+            <p id="selectedPlanHours">25 Hours per Level</p>
+        </div>
+
+        <div class="pricing-summary-price">
+            <span data-en="Course Fee"
+                  data-ar="رسوم البرنامج"
+                  data-zh="课程费用">
+                Course Fee
+            </span>
+
+            <strong id="selectedPlanPrice">$162</strong>
+        </div>
+
+        <button type="button"
+                class="course-book-btn"
+                id="bookSelectedPlan">
+
+            <span data-en="Book This Plan"
+                  data-ar="احجز هذا النظام"
+                  data-zh="预订此方案">
+                Book This Plan
+            </span>
+
+            <i class="fas fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+    <p class="pricing-disclaimer"
+       data-en="All prices are in USD. Prices shown are after the applicable discount."
+       data-ar="جميع الأسعار بالدولار الأمريكي، والأسعار المعروضة بعد تطبيق الخصم."
+       data-zh="所有价格均以美元计价，显示价格已扣除相应折扣。">
+        All prices are in USD. Prices shown are after the applicable discount.
+    </p>
+
+</section>
             </main>
 
 

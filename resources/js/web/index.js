@@ -490,8 +490,202 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* COURSE BOOKING MODAL */
-    const courseModal = document.getElementById("courseBookingModal");
+    /* CONTACT FORM */
+const contactForm = document.getElementById("eduContactForm");
+
+if (contactForm) {
+    const contactName = document.getElementById("contactName");
+    const contactEmail = document.getElementById("contactEmail");
+    const contactPhone = document.getElementById("contactPhone");
+    const contactNationality = document.getElementById("contactNationality");
+    const contactInterest = document.getElementById("contactInterest");
+    const contactMode = document.getElementById("contactMode");
+    const contactMessage = document.getElementById("contactMessage");
+
+    function showError(input, message) {
+        if (!input) return;
+
+        clearError(input);
+
+        input.classList.add("input-error");
+
+        const error = document.createElement("small");
+        error.className = "form-error-message";
+        error.textContent = message;
+
+        const wrapper = input.closest(".form-input-wrap") || input;
+
+        wrapper.insertAdjacentElement("afterend", error);
+    }
+
+    function clearError(input) {
+        if (!input) return;
+
+        input.classList.remove("input-error");
+
+        const group = input.closest(".form-group") || input.parentElement;
+
+        group?.querySelector(".form-error-message")?.remove();
+    }
+
+    function validateName() {
+        if (!contactName) return false;
+
+        if (contactName.value.trim().length < 3) {
+            showError(contactName, "Please enter your full name.");
+            return false;
+        }
+
+        clearError(contactName);
+        return true;
+    }
+
+    function validateEmail() {
+        if (!contactEmail) return false;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!emailRegex.test(contactEmail.value.trim())) {
+            showError(contactEmail, "Please enter a valid email address.");
+            return false;
+        }
+
+        clearError(contactEmail);
+        return true;
+    }
+
+    function validatePhone() {
+        if (!contactPhone) return false;
+
+        const phone = contactPhone.value.trim().replace(/[\s\-().+]/g, "");
+
+        if (!/^\d{7,15}$/.test(phone)) {
+            showError(contactPhone, "Please enter a valid phone number.");
+            return false;
+        }
+
+        clearError(contactPhone);
+        return true;
+    }
+
+    function validateNationality() {
+        if (!contactNationality) return false;
+
+        if (contactNationality.value.trim().length < 2) {
+            showError(contactNationality, "Please enter your nationality.");
+            return false;
+        }
+
+        clearError(contactNationality);
+        return true;
+    }
+
+    function validateMessage() {
+        if (!contactMessage) return false;
+
+        if (contactMessage.value.trim().length < 10) {
+            showError(
+                contactMessage,
+                "Message must be at least 10 characters."
+            );
+            return false;
+        }
+
+        clearError(contactMessage);
+        return true;
+    }
+
+    contactName?.addEventListener("input", validateName);
+    contactEmail?.addEventListener("input", validateEmail);
+    contactPhone?.addEventListener("input", validatePhone);
+    contactNationality?.addEventListener("input", validateNationality);
+    contactMessage?.addEventListener("input", validateMessage);
+
+    contactInterest?.addEventListener("change", () => clearError(contactInterest));
+    contactMode?.addEventListener("change", () => clearError(contactMode));
+
+    contactForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isPhoneValid = validatePhone();
+        const isNationalityValid = validateNationality();
+        const isMessageValid = validateMessage();
+
+        const isInterestValid = contactInterest?.value.trim() !== "";
+        const isModeValid = contactMode?.value.trim() !== "";
+
+        if (!isInterestValid && contactInterest) {
+            showError(contactInterest, "Please select a learning path.");
+        }
+
+        if (!isModeValid && contactMode) {
+            showError(contactMode, "Please select your preferred learning mode.");
+        }
+
+        if (
+            !isNameValid ||
+            !isEmailValid ||
+            !isPhoneValid ||
+            !isNationalityValid ||
+            !isMessageValid ||
+            !isInterestValid ||
+            !isModeValid
+        ) {
+            contactForm.querySelector(".input-error")?.focus();
+            return;
+        }
+
+        const name = contactName.value.trim();
+        const email = contactEmail.value.trim();
+        const phone = contactPhone.value.trim();
+        const nationality = contactNationality.value.trim();
+        const interest = contactInterest.value;
+        const mode = contactMode.value;
+        const message = contactMessage.value.trim();
+
+        const whatsappMessage = `
+*New Contact Enquiry - EduMentra*
+
+*Full Name:* ${name}
+
+*Email Address:* ${email}
+
+*Phone Number:* ${phone}
+
+*Nationality:* ${nationality}
+
+*Learning Interest:* ${interest}
+
+*Preferred Learning Mode:* ${mode}
+
+*Message:*
+${message}
+        `.trim();
+
+        const whatsappURL =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+        const whatsappWindow = window.open(whatsappURL, "_blank");
+
+        if (whatsappWindow) {
+            contactForm.reset();
+
+            contactForm.querySelectorAll(".form-error-message").forEach(error => {
+                error.remove();
+            });
+
+            contactForm.querySelectorAll(".input-error").forEach(input => {
+                input.classList.remove("input-error");
+            });
+        } else {
+            alert("Please allow pop-ups to continue to WhatsApp.");
+        }
+    });
+}
+
+     const courseModal = document.getElementById("courseBookingModal");
 
     const openCourseButton = document.getElementById("openCourseBooking");
     const closeCourseButton = document.getElementById("closeCourseBooking");
@@ -500,6 +694,238 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (courseModal && courseForm) {
         const courseSelect = document.getElementById("bookingCourse");
+
+ 
+const pricingPlans = {
+    group: {
+        name: "Group Class (6 students)",
+        price: 162,
+        originalPrice: 180,
+        hours: 25,
+        rate: 6.48,
+        saving: 18
+    },
+
+    semi: {
+        name: "Semi-Private (2 students)",
+        price: 216,
+        originalPrice: 240,
+        hours: 25,
+        rate: 8.64,
+        saving: 24
+    },
+
+    private: {
+        name: "Private Class (1 student)",
+        price: 270,
+        originalPrice: 300,
+        hours: 25,
+        rate: 10.80,
+        saving: 30
+    },
+
+    perHour: {
+        name: "Pay-Per-Hour Flexible Study",
+        price: 11.70,
+        originalPrice: 13,
+        hours: 1,
+        rate: 11.70,
+        saving: 1.30
+    }
+};
+
+const pricingCards = document.querySelectorAll(
+    ".course-pricing-card"
+);
+
+const pricingRadios = document.querySelectorAll(
+    'input[name="coursePricing"]'
+);
+
+const selectedPlanName = document.getElementById(
+    "selectedPlanName"
+);
+
+const selectedPlanHours = document.getElementById(
+    "selectedPlanHours"
+);
+
+const selectedPlanPrice = document.getElementById(
+    "selectedPlanPrice"
+);
+
+const bookingStudyFormat = document.getElementById(
+    "bookingStudyFormat"
+);
+
+const bookingSelectedPrice = document.getElementById(
+    "bookingSelectedPrice"
+);
+
+const bookSelectedPlan = document.getElementById(
+    "bookSelectedPlan"
+);
+
+const hourlySelectButton = document.querySelector(
+    ".hourly-select-btn"
+);
+
+let selectedPricingPlan = "group";
+
+
+function updatePricingSelection(planId) {
+
+    const plan = pricingPlans[planId];
+
+    if (!plan) return;
+
+    selectedPricingPlan = planId;
+
+ 
+    pricingCards.forEach(card => {
+
+        const isSelected = card.dataset.plan === planId;
+
+        card.classList.toggle("selected", isSelected);
+
+        const radio = card.querySelector(
+            'input[name="coursePricing"]'
+        );
+
+        if (radio) {
+            radio.checked = isSelected;
+        }
+
+        const label = card.querySelector(
+            ".pricing-select-label span"
+        );
+
+        if (label) {
+
+            const lang = getLanguage();
+
+            const translations = {
+                en: isSelected ? "Selected" : "Select Plan",
+                ar: isSelected ? "تم الاختيار" : "اختر هذا النظام",
+                zh: isSelected ? "已选择" : "选择此方案"
+            };
+
+            label.textContent = translations[lang];
+        }
+
+    });
+
+
+ 
+    const lang = getLanguage();
+
+    const translatedNames = {
+        group: {
+            en: "Group Class",
+            ar: "مجموعة دراسية",
+            zh: "小组课程"
+        },
+
+        semi: {
+            en: "Semi-Private",
+            ar: "مجموعة صغيرة",
+            zh: "双人课程"
+        },
+
+        private: {
+            en: "Private Class",
+            ar: "دراسة فردية",
+            zh: "一对一课程"
+        },
+
+        perHour: {
+            en: "Pay-Per-Hour",
+            ar: "الدراسة بالساعة",
+            zh: "按小时学习"
+        }
+    };
+
+    if (selectedPlanName) {
+        selectedPlanName.textContent =
+            translatedNames[planId][lang];
+    }
+
+    if (selectedPlanHours) {
+
+        selectedPlanHours.textContent =
+            plan.hours === 1
+                ? "1 Hour"
+                : `${plan.hours} Hours per Level`;
+
+    }
+
+    if (selectedPlanPrice) {
+        selectedPlanPrice.textContent =
+            `$${plan.price.toFixed(2)}`;
+    }
+
+
+    // Synchronize with booking form
+
+    if (bookingStudyFormat) {
+        bookingStudyFormat.value = planId;
+    }
+
+    if (bookingSelectedPrice) {
+        bookingSelectedPrice.textContent =
+            `$${plan.price.toFixed(2)}`;
+    }
+
+}
+
+
+ 
+pricingRadios.forEach(radio => {
+
+    radio.addEventListener("change", function () {
+
+        if (this.checked) {
+            updatePricingSelection(this.value);
+        }
+
+    });
+
+});
+
+
+ 
+hourlySelectButton?.addEventListener("click", function () {
+
+    updatePricingSelection("hour");
+
+    document.getElementById("coursePricing")?.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+
+ 
+bookingStudyFormat?.addEventListener("change", function () {
+
+    updatePricingSelection(this.value);
+
+});
+
+
+ 
+bookSelectedPlan?.addEventListener("click", function () {
+
+    updatePricingSelection(selectedPricingPlan);
+
+    openCourseModal();
+
+});
+
+
+ 
+updatePricingSelection("group");
 
         const otherCourseField = document.getElementById("otherCourseField");
         const otherCourseInput = document.getElementById("bookingOtherCourse");
@@ -623,39 +1049,7 @@ document.addEventListener("DOMContentLoaded", () => {
             this.setCustomValidity("");
         });
 
-        function getSelectedLabel(name) {
-            const selected = courseForm.querySelector(
-                `input[name="${name}"]:checked`
-            );
-
-            return selected
-                ? selected.closest("label")?.querySelector("span")?.textContent.trim() || selected.value
-                : "";
-        }
-
-        function getFieldValue(...names) {
-            for (const name of names) {
-                const field = courseForm.querySelector(`[name="${name}"]`);
-
-                if (!field) {
-                    continue;
-                }
-
-                if (field.type === "radio") {
-                    return getSelectedLabel(name);
-                }
-
-                if (field.tagName === "SELECT") {
-                    return field.options[field.selectedIndex]?.text.trim() || "";
-                }
-
-                return field.value.trim();
-            }
-
-            return "";
-        }
-
-        courseForm.addEventListener("submit", async event => {
+        courseForm.addEventListener("submit", event => {
             event.preventDefault();
 
             if (!courseForm.reportValidity()) {
@@ -680,62 +1074,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const selectedCourse = courseSelect?.value || "";
 
-            const course = courseForm.dataset.courseName
-                || (selectedCourse === "Other"
-                    ? otherCourseInput?.value.trim() || ""
-                    : selectedCourse);
+            const course = selectedCourse === "Other"
+                ? otherCourseInput?.value.trim() || ""
+                : selectedCourse;
 
             const formData = {
                 fullName: fullNameInput?.value.trim() || "",
-                gender: getFieldValue("gender"),
+
+                gender: getSelectedValue("gender"),
+
                 phone,
+
                 course,
-                level: getFieldValue("current_level", "level"),
-                nationality: getFieldValue("nationality"),
-                city: getFieldValue("city"),
-                age: getFieldValue("age"),
-                communication: getFieldValue("language_communication", "communication"),
-                learningMode: getFieldValue("learning_mode", "learningMode"),
-                objectives: getFieldValue("message_note", "objectives")
+
+                level: document.getElementById("bookingLevel")?.value || "",
+
+                nationality:
+                    document.getElementById("bookingNationality")?.value.trim() || "",
+
+                city:
+                    document.getElementById("bookingCity")?.value.trim() || "",
+
+                age:
+                    document.getElementById("bookingAge")?.value || "",
+
+                communication: getSelectedValue("communication"),
+
+                learningMode: getSelectedValue("learningMode"),
+
+                objectives:
+                    document.getElementById("bookingObjectives")?.value.trim() || ""
             };
 
-            const storeUrl = courseForm.dataset.storeUrl;
-            const submitButton = courseForm.querySelector('[type="submit"]');
-
-            if (storeUrl) {
-                submitButton?.setAttribute("disabled", "disabled");
-
-                try {
-                    const response = await fetch(storeUrl, {
-                        method: "POST",
-                        body: new FormData(courseForm),
-                        headers: {
-                            "Accept": "application/json",
-                            "X-Requested-With": "XMLHttpRequest"
-                        }
-                    });
-
-                    if (!response.ok) {
-                        const data = await response.json().catch(() => ({}));
-                        const errors = Object.values(data.errors || {}).map(messages => `- ${messages[0]}`);
-
-                        alert(errors.length
-                            ? ["يرجى تصحيح الأخطاء التالية:", ...errors].join("\n")
-                            : "Please check the form fields and try again.");
-
-                        return;
-                    }
-                } catch (error) {
-                    alert("Unable to send your application. Please try again.");
-
-                    return;
-                } finally {
-                    submitButton?.removeAttribute("disabled");
-                }
-            }
-
             const message = `
-*New Course Application - EduMentra*
+*New Course Registration - EduMentra*
 
 *Full Name:* ${formData.fullName}
 *Gender:* ${formData.gender}
@@ -752,29 +1124,24 @@ document.addEventListener("DOMContentLoaded", () => {
 ${formData.objectives}
             `.trim();
 
-            const targetNumber = courseForm.dataset.whatsappNumber || whatsappNumber;
-
             const whatsappURL =
-                `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
+                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
             const whatsappWindow = window.open(
                 whatsappURL,
                 "_blank"
             );
 
+            if (!whatsappWindow) {
+                alert("Please allow pop-ups to continue to WhatsApp.");
+                return;
+            }
+
             courseForm.reset();
 
             updateOtherCourseField();
 
             closeCourseModal();
-
-            if (storeUrl) {
-                alert("تم إرسال طلب التقديم بنجاح. سيتواصل معك فريقنا قريبًا.");
-            }
-
-            if (!whatsappWindow) {
-                alert("Please allow pop-ups to continue to WhatsApp.");
-            }
         });
     }
 
