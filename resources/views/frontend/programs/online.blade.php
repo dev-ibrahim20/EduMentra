@@ -93,7 +93,7 @@
     "@type": "EducationalOrganization",
     "name": "EduMentra Learning Centre",
     "url": "{{ url('/') }}",
-    "email": "info@edumentra.com",
+    "email": "info@edumentra.org",
     "telephone": "+201130947464",
     "address": {
       "@type": "PostalAddress",

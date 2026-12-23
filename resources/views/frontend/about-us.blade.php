@@ -106,7 +106,7 @@
         "logo": "{{ Vite::asset('resources/images/logo.png') }}",
         "image": "{{ Vite::asset('resources/images/logo.png') }}",
         "description": "EduMentra Learning Centre provides Arabic language education for non-native speakers through on-site and online learning programmes in Cairo, Egypt.",
-        "email": "info@edumentra.com",
+        "email": "info@edumentra.org",
         "telephone": "+201130947464",
         "address": {
           "@type": "PostalAddress",

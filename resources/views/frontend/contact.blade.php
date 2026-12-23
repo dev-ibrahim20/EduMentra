@@ -69,7 +69,7 @@
   "url": {!! json_encode(url('/'), JSON_UNESCAPED_SLASHES) !!},
   "logo": {!! json_encode(Vite::asset('resources/images/logo.png'), JSON_UNESCAPED_SLASHES) !!},
   "telephone": {!! json_encode($siteSetting?->phone ?? '+201130947464', JSON_UNESCAPED_UNICODE) !!},
-  "email": {!! json_encode($siteSetting?->gmail ?? 'info@edumentra.com', JSON_UNESCAPED_UNICODE) !!},
+  "email": {!! json_encode($siteSetting?->gmail ?? 'info@edumentra.org', JSON_UNESCAPED_UNICODE) !!},
   "address": {
     "@type": "PostalAddress",
     "streetAddress": {!! json_encode($siteSetting?->address ?? '16 Obour Buildings, Salah Salem Street, Floor 6', JSON_UNESCAPED_UNICODE) !!},

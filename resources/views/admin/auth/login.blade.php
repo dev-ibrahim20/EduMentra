@@ -74,7 +74,7 @@
 
                 <div class="auth-help">
                     <span class="auth-help-icon" aria-hidden="true">?</span>
-                    <span>تحتاج إلى مساعدة؟ <a href="mailto:support@edumentra.com">تواصل مع مسؤول النظام</a></span>
+                    <span>تحتاج إلى مساعدة؟ <a href="mailto:support@edumentra.org">تواصل مع مسؤول النظام</a></span>
                 </div>
             </div>
 

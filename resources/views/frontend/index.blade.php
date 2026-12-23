@@ -46,14 +46,14 @@
 {
     "@@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "@id": "https://edumentra.com/#organization",
+  "@id": {!! json_encode(url('/').'/#organization', JSON_UNESCAPED_SLASHES) !!},
   "name": "EduMentra Learning Centre",
   "url": {!! json_encode(url('/'), JSON_UNESCAPED_SLASHES) !!},
   "logo": {!! json_encode(Vite::asset('resources/images/logo.png'), JSON_UNESCAPED_SLASHES) !!},
   "image": {!! json_encode(Vite::asset('resources/images/logo.png'), JSON_UNESCAPED_SLASHES) !!},
   "description": "EduMentra is an education and Training centre based in Cairo, Egypt, specialising in Arabic language education for non-native speakers.",
   "telephone": {!! json_encode($siteSetting?->phone ?? '+201130947464', JSON_UNESCAPED_UNICODE) !!},
-  "email": {!! json_encode($siteSetting?->gmail ?? 'info@edumentra.com', JSON_UNESCAPED_UNICODE) !!},
+  "email": {!! json_encode($siteSetting?->gmail ?? 'info@edumentra.org', JSON_UNESCAPED_UNICODE) !!},
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "16 Obour Buildings, Floor 6, Salah Salem Street",

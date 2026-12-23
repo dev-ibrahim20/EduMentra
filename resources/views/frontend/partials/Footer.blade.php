@@ -133,8 +133,8 @@
 
                 <div class="footer-contact-item">
                     <i class="fas fa-envelope"></i>
-                    <a href="mailto:{{ $siteSetting?->gmail ?? 'info@edumentra.com' }}">
-                        {{ $siteSetting?->gmail ?? 'info@edumentra.com' }}
+                    <a href="mailto:{{ $siteSetting?->gmail ?? 'info@edumentra.org' }}">
+                        {{ $siteSetting?->gmail ?? 'info@edumentra.org' }}
                     </a>
                 </div>
             </div>

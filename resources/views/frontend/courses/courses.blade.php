@@ -110,7 +110,7 @@
   "about": {
     "@type": "EducationalOrganization",
     "name": "EduMentra Learning Centre",
-    "email": "info@edumentra.com",
+    "email": "info@edumentra.org",
     "telephone": "+201130947464",
     "address": {
       "@type": "PostalAddress",
