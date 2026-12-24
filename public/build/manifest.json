@@ -28,7 +28,7 @@
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-CZigV5su.css",
+    "file": "assets/admin-gFn9AE8q.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -340,6 +340,12 @@
     "file": "assets/index-BKX9aUXz.js",
     "name": "index",
     "src": "resources/js/web/index.js",
+    "isEntry": true
+  },
+  "resources/js/web/visit-tracker.js": {
+    "file": "assets/visit-tracker-kR-HL2kT.js",
+    "name": "visit-tracker",
+    "src": "resources/js/web/visit-tracker.js",
     "isEntry": true
   }
 }

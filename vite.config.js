@@ -22,6 +22,7 @@ export default defineConfig({
                 'resources/css/web/blog-details.css',
                 'resources/js/web/bootstrap.bundle.min.js',
                 'resources/js/web/index.js',
+                'resources/js/web/visit-tracker.js',
                 ...webImages,
             ],
             refresh: true,

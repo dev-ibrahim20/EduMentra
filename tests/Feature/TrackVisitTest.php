@@ -2,8 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\PageView;
+use App\Models\Program;
+use App\Models\ProgramDetail;
 use App\Models\Visit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Date;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -97,5 +101,122 @@ class TrackVisitTest extends TestCase
             ->assertOk();
 
         $this->assertDatabaseCount('visits', 0);
+    }
+
+    public function test_every_page_the_visitor_opens_is_recorded_in_order(): void
+    {
+        $this->withHeaders(['User-Agent' => self::BrowserUserAgent]);
+
+        $this->get('/about-us')->assertOk();
+        $this->get('/contact')->assertOk();
+
+        $visit = Visit::sole();
+        $this->assertSame(
+            [['/about-us', 'frontend.about'], ['/contact', 'frontend.contact']],
+            $visit->pageViews()->orderBy('id')->get()->map(fn (PageView $pageView): array => [$pageView->path, $pageView->route_name])->all(),
+        );
+    }
+
+    public function test_reloading_the_same_page_quickly_is_recorded_once(): void
+    {
+        $this->withHeaders(['User-Agent' => self::BrowserUserAgent]);
+
+        $this->get('/about-us')->assertOk();
+        $this->get('/about-us')->assertOk();
+        $this->assertDatabaseCount('page_views', 1);
+
+        Date::setTestNow(now()->addMinute());
+        $this->get('/about-us')->assertOk();
+        $this->assertDatabaseCount('page_views', 2);
+    }
+
+    public function test_successful_form_submission_is_added_to_the_journey(): void
+    {
+        $this->withHeaders(['User-Agent' => self::BrowserUserAgent]);
+        $this->get('/contact')->assertOk();
+
+        $this->post(route('frontend.contact.store'), [
+            'name' => 'Sara Ali',
+            'email' => 'sara@example.com',
+            'phone' => '+201234567890',
+            'course_id' => $this->createCourse()->id,
+            'learning_mode' => 'online',
+            'nationality' => 'Egyptian',
+            'message' => 'I would like to join this course.',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('page_views', [
+            'visit_id' => Visit::sole()->id,
+            'type' => PageView::TypeSubmission,
+            'route_name' => 'frontend.contact.store',
+        ]);
+    }
+
+    public function test_failed_form_submission_is_not_recorded(): void
+    {
+        $this->withHeaders(['User-Agent' => self::BrowserUserAgent]);
+        $this->get('/contact')->assertOk();
+
+        $this->post(route('frontend.contact.store'), ['email' => 'not-an-email'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertDatabaseMissing('page_views', ['type' => PageView::TypeSubmission]);
+    }
+
+    public function test_button_click_is_added_to_the_visitors_journey(): void
+    {
+        $this->withHeaders(['User-Agent' => self::BrowserUserAgent]);
+        $this->get('/about-us')->assertOk();
+
+        $this->post(route('frontend.track.click'), [
+            'label' => "  Chat with us \n on WhatsApp ",
+            'path' => '/about-us',
+            'target' => 'https://wa.me/201130947464',
+        ])->assertNoContent();
+
+        $this->assertDatabaseHas('page_views', [
+            'visit_id' => Visit::sole()->id,
+            'type' => PageView::TypeClick,
+            'path' => '/about-us',
+            'label' => 'Chat with us on WhatsApp',
+            'target' => 'https://wa.me/201130947464',
+        ]);
+
+        $this->post(route('frontend.track.click'), [
+            'label' => 'Explore Our Courses',
+            'path' => '/about-us',
+            'target' => 'http://localhost/courses?level=1',
+        ])->assertNoContent();
+
+        $this->assertDatabaseHas('page_views', ['label' => 'Explore Our Courses', 'target' => '/courses?level=1']);
+    }
+
+    public function test_click_without_a_tracked_visit_is_ignored(): void
+    {
+        $this->post(route('frontend.track.click'), ['label' => 'Apply now', 'path' => '/courses'])
+            ->assertNoContent();
+
+        $this->assertDatabaseCount('page_views', 0);
+    }
+
+    private function createCourse(): ProgramDetail
+    {
+        $program = Program::create([
+            'name' => 'Arabic Language',
+            'description' => 'Learn Arabic',
+            'tag' => 'arabic',
+            'picture' => ['programs/arabic.jpg'],
+        ]);
+
+        return ProgramDetail::create([
+            'program_id' => $program->id,
+            'programming_duration' => 12,
+            'duration_unit' => 'months',
+            'number_of_levels' => 6,
+            'course_instructor' => 'Ahmed',
+            'course_price' => 1500,
+            'second_description' => 'Course details',
+            'features' => ['Full content'],
+        ]);
     }
 }

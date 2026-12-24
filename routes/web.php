@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\TrackClickController;
 use App\Http\Middleware\TrackVisit;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +43,10 @@ Route::middleware(TrackVisit::class)->group(function (): void {
     Route::redirect('/programs/online', '/#programs')->name('frontend.online');
     Route::redirect('/programs/teachers', '/#programs')->name('frontend.teachers');
 });
+
+Route::post('/visit-events/click', TrackClickController::class)
+    ->middleware('throttle:120,1')
+    ->name('frontend.track.click');
 
 Route::prefix('edu')->group(function (): void {
     Route::redirect('/', '/edu/admin/login');

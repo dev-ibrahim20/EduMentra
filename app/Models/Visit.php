@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 #[Fillable([
@@ -37,6 +38,51 @@ class Visit extends Model
     public const SourceDirect = 'direct';
 
     public const SourceOther = 'other';
+
+    public function pageViews(): HasMany
+    {
+        return $this->hasMany(PageView::class);
+    }
+
+    public function sourceLabel(): string
+    {
+        return match ($this->source) {
+            self::SourceFacebook => 'Facebook',
+            self::SourceInstagram => 'Instagram',
+            self::SourceGoogle => 'Google',
+            self::SourceDirect => 'مباشر',
+            default => $this->referrer_host ?? $this->utm_source ?? 'مصدر آخر',
+        };
+    }
+
+    public function deviceLabel(): string
+    {
+        return preg_match('/Mobile|Android|iPhone|iPad/i', (string) $this->user_agent) === 1 ? 'موبايل' : 'كمبيوتر';
+    }
+
+    /**
+     * Seconds between the first and last recorded step, using the loaded page views.
+     */
+    public function journeyDurationSeconds(): int
+    {
+        $first = $this->pageViews->first()?->created_at;
+        $last = $this->pageViews->last()?->created_at;
+
+        return $first !== null && $last !== null ? (int) $first->diffInSeconds($last, true) : 0;
+    }
+
+    public static function formatDuration(int $seconds): string
+    {
+        if ($seconds < 60) {
+            return $seconds.' ث';
+        }
+
+        $minutes = intdiv($seconds, 60);
+
+        return $minutes < 60
+            ? $minutes.' د '.($seconds % 60).' ث'
+            : intdiv($minutes, 60).' س '.($minutes % 60).' د';
+    }
 
     /**
      * Website performance for the last given days, compared with the same-length period before it.

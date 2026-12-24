@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\PageView;
 use App\Models\Visit;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -28,6 +29,9 @@ class TrafficController extends Controller
             'days' => $days,
             'periods' => self::Periods,
             ...Visit::performanceSummary($days),
+            'topPages' => PageView::topPages(now()->subDays($days)),
+            'exitPages' => PageView::exitPages(now()->subDays($days)),
+            'funnel' => PageView::applicationFunnel(now()->subDays($days)),
         ]);
     }
 }

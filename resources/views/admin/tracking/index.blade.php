@@ -90,5 +90,59 @@
             <span>يتم حساب نسب مصادر الزيارات من إجمالي زوار الموقع.</span>
         </div>
     </section>
+
+    <section class="traffic-card" aria-labelledby="traffic-funnel-title">
+        <div class="traffic-card-header">
+            <div>
+                <span class="traffic-eyebrow">رحلة الزائر</span>
+                <h2 id="traffic-funnel-title">وصلوا لحد فين؟</h2>
+                <p>عدد الزوار اللي وصلوا لكل خطوة في طريق التقديم على كورس.</p>
+            </div>
+            <a class="traffic-link-button" href="{{ route('admin.visits.index') }}">عرض رحلات الزوار <span aria-hidden="true">←</span></a>
+        </div>
+        <ol class="traffic-funnel">
+            @foreach ($funnel as $step)
+                <li>
+                    <span class="traffic-funnel-step">{{ $loop->iteration }}</span>
+                    <div class="traffic-funnel-body">
+                        <div class="traffic-funnel-label"><strong>{{ $step['label'] }}</strong><span>{{ number_format($step['count']) }} زائر · <bdi>{{ $step['percentage'] }}%</bdi></span></div>
+                        <div class="traffic-progress-track"><div class="traffic-progress-fill traffic-funnel-fill" style="width: {{ $step['percentage'] }}%;"></div></div>
+                    </div>
+                </li>
+            @endforeach
+        </ol>
+    </section>
+
+    <div class="traffic-pages-grid">
+        @foreach ([
+            ['id' => 'top-pages', 'eyebrow' => 'الصفحات', 'title' => 'أكثر الصفحات زيارة', 'description' => 'عدد مرات فتح كل صفحة.', 'rows' => $topPages, 'showPercentage' => false, 'empty' => 'لسه مفيش صفحات متسجلة.'],
+            ['id' => 'exit-pages', 'eyebrow' => 'الخروج', 'title' => 'صفحات الخروج', 'description' => 'آخر صفحة فتحها الزائر قبل ما يمشي.', 'rows' => $exitPages, 'showPercentage' => true, 'empty' => 'لسه مفيش رحلات متسجلة.'],
+        ] as $panel)
+            <section class="traffic-card traffic-pages-card" aria-labelledby="{{ $panel['id'] }}-title">
+                <div class="traffic-card-header">
+                    <div>
+                        <span class="traffic-eyebrow">{{ $panel['eyebrow'] }}</span>
+                        <h2 id="{{ $panel['id'] }}-title">{{ $panel['title'] }}</h2>
+                        <p>{{ $panel['description'] }}</p>
+                    </div>
+                </div>
+                @if ($panel['rows'] === [])
+                    <p class="traffic-empty">{{ $panel['empty'] }}</p>
+                @else
+                    <ul class="traffic-page-list">
+                        @foreach ($panel['rows'] as $row)
+                            <li>
+                                <div class="traffic-page-row">
+                                    <span><strong>{{ $row['label'] }}</strong><small dir="ltr">{{ $row['path'] }}</small></span>
+                                    <span class="traffic-page-count">{{ number_format($row['count']) }}@if ($panel['showPercentage']) <small><bdi>{{ $row['percentage'] }}%</bdi></small>@endif</span>
+                                </div>
+                                <div class="traffic-progress-track"><div class="traffic-progress-fill {{ $panel['showPercentage'] ? 'instagram-progress' : 'facebook-progress' }}" style="width: {{ $row['percentage'] }}%;"></div></div>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
+        @endforeach
+    </div>
 </div>
 @endsection

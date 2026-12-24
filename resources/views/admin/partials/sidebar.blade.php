@@ -17,6 +17,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-5 5"></path><path d="M15 9h4v4"></path></svg>
                 <span>أداء الموقع</span>
             </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.visits.*') ? 'is-active' : '' }}" href="{{ route('admin.visits.index') }}" @if (request()->routeIs('admin.visits.*')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="5" r="2"></circle><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"></path></svg>
+                <span>رحلات الزوار</span>
+            </a>
             <a class="sidebar-link {{ request()->routeIs('admin.programs.*') ? 'is-active' : '' }}" href="{{ route('admin.programs.index') }}" @if (request()->routeIs('admin.programs.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8m-8 4h8"></path></svg>
                 <span>البرامج</span>
