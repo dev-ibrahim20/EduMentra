@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\CourseApplication;
+use App\Models\LearningAction;
 use App\Models\Offer;
 use App\Models\Program;
 use App\Models\ProgramDetail;
@@ -67,6 +68,40 @@ class ProgramCourseFlowTest extends TestCase
             ->getContent();
 
         $this->assertSame(4, substr_count($content, '<article class="onsite-lesson-step"'));
+    }
+
+    public function test_program_page_shows_each_learning_action_title_with_its_description_instead_of_course_features(): void
+    {
+        $program = $this->createProgram();
+        $this->createCourse($program, ['features' => ['HTML fundamentals']]);
+        LearningAction::create([
+            'program_id' => $program->id,
+            'items' => [
+                ['title' => 'Learn with Guidance', 'description' => 'Structured lessons with your educator.'],
+                ['title' => 'Practise with Confidence', 'description' => 'Conversations and <b>exercises</b>.'],
+            ],
+        ]);
+        LearningAction::create([
+            'program_id' => $program->id,
+            'items' => [['title' => 'Develop Your Skills', 'description' => 'Continued practice and feedback.']],
+        ]);
+        LearningAction::create([
+            'program_id' => $this->createProgram(['name' => 'Other Program'])->id,
+            'items' => [['title' => 'Other program action', 'description' => 'Not shown.']],
+        ]);
+
+        $content = $this->get(route('frontend.program.show', ['program' => $program->id]))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Learn with Guidance', 'Structured lessons with your educator.',
+                'Practise with Confidence', 'Conversations and &lt;b&gt;exercises&lt;/b&gt;.',
+                'Develop Your Skills', 'Continued practice and feedback.',
+            ], false)
+            ->assertDontSee('Other program action')
+            ->assertDontSee('HTML fundamentals')
+            ->getContent();
+
+        $this->assertSame(3, substr_count($content, '<article class="onsite-lesson-step"'));
     }
 
     public function test_program_page_shows_both_program_pictures(): void

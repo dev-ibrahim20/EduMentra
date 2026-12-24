@@ -7,6 +7,11 @@
         ->filter(fn (array $feature): bool => filled($feature['en']))
         ->unique('en')
         ->values();
+
+    $learningActionItems = $program->learningActions
+        ->flatMap(fn ($learningAction): array => $learningAction->items ?? [])
+        ->filter(fn (array $item): bool => filled($item['title'] ?? null))
+        ->values();
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -220,7 +225,30 @@
 
                 <p class="onsite-lesson-description" style="white-space: pre-line; overflow-wrap: anywhere;" {{ $program->translationAttributes('description') }}>{{ $program->description }}</p>
 
-                 @if($programFeatures->isNotEmpty())
+                 @if($learningActionItems->isNotEmpty())
+                 <div class="onsite-lesson-steps">
+
+                     {{-- Every title and description of the program's learning actions (learning_action table) --}}
+                     @foreach($learningActionItems as $item)
+                     <article class="onsite-lesson-step">
+
+                        <div class="onsite-step-number"
+                             aria-hidden="true">
+                            {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                        </div>
+
+                        <div class="onsite-step-content" style="overflow-wrap: anywhere;">
+                            <h3>{{ $item['title'] }}</h3>
+                            @if(filled($item['description'] ?? null))
+                            <p style="white-space: pre-line;">{{ $item['description'] }}</p>
+                            @endif
+                        </div>
+
+                    </article>
+                     @endforeach
+
+                </div>
+                 @elseif($programFeatures->isNotEmpty())
                  <div class="onsite-lesson-steps">
 
                      {{-- The features of the program's courses (programs_details table) --}}

@@ -46,6 +46,14 @@ class Program extends Model
     }
 
     /**
+     * The program's learning actions, oldest first.
+     */
+    public function learningActions(): HasMany
+    {
+        return $this->hasMany(LearningAction::class)->orderBy('id');
+    }
+
+    /**
      * The program's features in their display order.
      */
     public function features(): HasMany
