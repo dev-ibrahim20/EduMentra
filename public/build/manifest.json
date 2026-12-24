@@ -28,7 +28,7 @@
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-yXiIu6F_.css",
+    "file": "assets/admin-ketNEbdb.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -325,7 +325,7 @@
     "src": "resources/images/why-us-bg.jpg"
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-D_8ejWkR.js",
+    "file": "assets/admin-D7IjYSSK.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true

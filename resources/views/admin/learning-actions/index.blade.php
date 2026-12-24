@@ -56,22 +56,20 @@
                 <table class="program-table">
                     <thead>
                         <tr>
-                            <th scope="col">العنوان</th>
                             <th scope="col">الموضوع</th>
-                            <th scope="col">الوصف</th>
+                            <th scope="col">العناوين والأوصاف</th>
                             <th scope="col"><span class="visually-hidden">إجراءات</span></th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($learningActions as $learningAction)
                             <tr>
-                                <td data-label="العنوان"><strong>{{ $learningAction->title }}</strong></td>
                                 <td data-label="الموضوع">@if ($learningAction->program)<span class="program-tag">{{ $learningAction->program->name }}</span>@else<span class="learning-action-missing-program">لم يُحدد برنامج</span>@endif</td>
-                                <td data-label="الوصف"><p class="program-description-cell">{{ $learningAction->description }}</p></td>
+                                <td data-label="العناوين والأوصاف"><ul class="learning-action-items">@foreach ($learningAction->items as $item)<li><strong>{{ $item['title'] }}</strong><p class="program-description-cell">{{ $item['description'] }}</p></li>@endforeach</ul></td>
                                 <td data-label="إجراءات">
                                     <div class="program-row-actions">
                                         <a class="program-action" href="{{ route('admin.learning-actions.edit', $learningAction) }}">تعديل</a>
-                                        <form method="POST" action="{{ route('admin.learning-actions.destroy', $learningAction) }}" data-admin-confirm-form data-confirm-item="{{ $learningAction->title }}">
+                                        <form method="POST" action="{{ route('admin.learning-actions.destroy', $learningAction) }}" data-admin-confirm-form data-confirm-item="{{ $learningAction->items[0]['title'] ?? '' }}">
                                             @csrf
                                             @method('DELETE')
                                             <button class="program-action program-action-danger" type="submit">حذف</button>

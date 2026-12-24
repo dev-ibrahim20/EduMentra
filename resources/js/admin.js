@@ -267,6 +267,59 @@ document.querySelectorAll('[data-instructor-repeat-list]').forEach((list) => {
     });
 });
 
+const learningActionItemList = document.querySelector('[data-learning-action-item-list]');
+const addLearningActionItemButton = document.querySelector('[data-learning-action-item-add]');
+const learningActionItemTemplate = document.querySelector('[data-learning-action-item-template]');
+
+if (
+    learningActionItemList instanceof HTMLElement
+    && addLearningActionItemButton instanceof HTMLButtonElement
+    && learningActionItemTemplate instanceof HTMLTemplateElement
+) {
+    const existingIndexes = [...learningActionItemList.querySelectorAll('input[name^="items["]')]
+        .map((input) => input.name.match(/^items\[(\d+)\]/))
+        .filter((match) => match !== null)
+        .map((match) => Number(match[1]));
+    let nextItemIndex = existingIndexes.length > 0 ? Math.max(...existingIndexes) + 1 : 0;
+
+    addLearningActionItemButton.addEventListener('click', () => {
+        if (learningActionItemList.children.length >= 20) {
+            return;
+        }
+
+        const row = learningActionItemTemplate.content.firstElementChild?.cloneNode(true);
+
+        if (!(row instanceof HTMLElement)) {
+            return;
+        }
+
+        row.querySelectorAll('input, textarea, label').forEach((element) => {
+            ['name', 'id', 'for'].forEach((attribute) => {
+                const value = element.getAttribute(attribute);
+
+                if (value !== null) {
+                    element.setAttribute(attribute, value.replaceAll('__INDEX__', String(nextItemIndex)));
+                }
+            });
+        });
+        nextItemIndex += 1;
+        learningActionItemList.append(row);
+        row.querySelector('input')?.focus();
+    });
+
+    learningActionItemList.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element) || !event.target.closest('.program-feature-remove')) {
+            return;
+        }
+
+        const row = event.target.closest('.learning-action-item-row');
+
+        if (row && learningActionItemList.children.length > 1) {
+            row.remove();
+        }
+    });
+}
+
 const instructorCertificateList = document.querySelector('[data-instructor-certificate-list]');
 const addInstructorCertificateButton = document.querySelector('[data-instructor-certificate-add]');
 const instructorCertificateTemplate = document.querySelector('[data-instructor-certificate-template]');

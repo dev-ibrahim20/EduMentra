@@ -17,8 +17,10 @@ class StoreLearningActionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:150'],
-            'description' => ['required', 'string', 'max:10000'],
+            'items' => ['required', 'array', 'min:1', 'max:20'],
+            'items.*' => ['required', 'array:title,description'],
+            'items.*.title' => ['required', 'string', 'max:150'],
+            'items.*.description' => ['required', 'string', 'max:10000'],
             'program_id' => ['required', 'integer', 'exists:programs,id'],
         ];
     }
@@ -29,8 +31,9 @@ class StoreLearningActionRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'title' => 'العنوان',
-            'description' => 'الوصف',
+            'items' => 'العناوين والأوصاف',
+            'items.*.title' => 'العنوان',
+            'items.*.description' => 'الوصف',
             'program_id' => 'الموضوع',
         ];
     }
@@ -44,6 +47,10 @@ class StoreLearningActionRequest extends FormRequest
             'required' => 'حقل :attribute مطلوب.',
             'string' => 'يجب أن يكون :attribute نصًا.',
             'max' => 'تجاوز :attribute الحد المسموح به.',
+            'items.min' => 'أضف عنوانًا واحدًا على الأقل مع وصفه.',
+            'items.max' => 'الحد الأقصى 20 عنوانًا.',
+            'items.array' => 'العناوين والأوصاف غير صالحة.',
+            'items.*.array' => 'كل عنوان يجب أن يكون معه وصف.',
             'program_id.required' => 'اختر البرنامج الخاص بالموضوع.',
             'program_id.integer' => 'البرنامج المحدد غير صالح.',
             'program_id.exists' => 'البرنامج المحدد غير موجود.',

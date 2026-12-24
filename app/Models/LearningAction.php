@@ -7,13 +7,22 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
-    'title',
-    'description',
+    'items',
     'program_id',
 ])]
 class LearningAction extends Model
 {
     protected $table = 'learning_action';
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'items' => 'json:unicode',
+        ];
+    }
 
     public function program(): BelongsTo
     {

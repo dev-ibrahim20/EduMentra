@@ -2,6 +2,49 @@
     gap: 22px;
 }
 
+.learning-action-items {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.learning-action-items li + li {
+    padding-top: 6px;
+    border-top: 1px dashed #e3eae5;
+}
+
+.learning-action-items strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.learning-action-item-list {
+    display: grid;
+    gap: 12px;
+}
+
+.learning-action-item-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 14px;
+    border: 1px solid #e3eae5;
+    border-radius: 8px;
+    background: #fafcfb;
+}
+
+.learning-action-item-row .program-field {
+    grid-column: 1;
+}
+
+.learning-action-item-row .program-feature-remove {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+}
+
 .learning-action-missing-program {
     color: var(--admin-muted);
     font-size: 0.9rem;

@@ -29,22 +29,57 @@ class LearningActionControllerTest extends TestCase
             ->assertSee('name="program_id"', false)
             ->assertSee('value="'.$program->id.'"', false)
             ->assertSee('Arabic Program')
+            ->assertSee('name="items[0][title]"', false)
+            ->assertSee('name="items[0][description]"', false)
             ->assertDontSee('type="file"', false);
     }
 
-    public function test_admin_can_create_learning_action_for_a_program(): void
+    public function test_admin_can_create_learning_action_with_several_titles_each_with_its_description(): void
     {
         $program = $this->createProgram('Arabic Program');
 
         $this->actingAs($this->createAdmin())
-            ->post(route('admin.learning-actions.store'), $this->learningActionAttributes($program))
+            ->post(route('admin.learning-actions.store'), [
+                'items' => [
+                    0 => ['title' => 'تنظيم وقت التعلم', 'description' => 'خطة عملية لتنظيم وقت الدراسة.'],
+                    3 => ['title' => 'خطة المذاكرة', 'description' => 'وصف خطة المذاكرة.'],
+                ],
+                'program_id' => $program->id,
+            ])
             ->assertRedirect(route('admin.learning-actions.index'));
 
-        $this->assertDatabaseHas('learning_action', [
-            'title' => 'تنظيم وقت التعلم',
-            'description' => 'خطة عملية لتنظيم وقت الدراسة.',
-            'program_id' => $program->id,
-        ]);
+        $learningAction = LearningAction::query()->sole();
+        $this->assertSame([
+            ['title' => 'تنظيم وقت التعلم', 'description' => 'خطة عملية لتنظيم وقت الدراسة.'],
+            ['title' => 'خطة المذاكرة', 'description' => 'وصف خطة المذاكرة.'],
+        ], $learningAction->items);
+        $this->assertSame($program->id, $learningAction->program_id);
+    }
+
+    public function test_admin_cannot_create_learning_action_with_a_title_missing_its_description_or_too_many_items(): void
+    {
+        $program = $this->createProgram('Arabic Program');
+        $user = $this->createAdmin();
+
+        foreach ([
+            [],
+            [['title' => 'عنوان', 'description' => '']],
+            [['title' => 'عنوان']],
+            [['title' => '', 'description' => 'وصف']],
+            [['title' => 'عنوان', 'description' => 'وصف', 'extra' => 'x']],
+            array_fill(0, 21, ['title' => 'عنوان', 'description' => 'وصف']),
+        ] as $items) {
+            $this->actingAs($user)
+                ->from(route('admin.learning-actions.create'))
+                ->post(route('admin.learning-actions.store'), [
+                    'items' => $items,
+                    'program_id' => $program->id,
+                ])
+                ->assertRedirect(route('admin.learning-actions.create'))
+                ->assertSessionHasErrors();
+        }
+
+        $this->assertDatabaseCount('learning_action', 0);
     }
 
     public function test_admin_cannot_create_learning_action_without_an_existing_program(): void
@@ -55,8 +90,7 @@ class LearningActionControllerTest extends TestCase
             $this->actingAs($user)
                 ->from(route('admin.learning-actions.create'))
                 ->post(route('admin.learning-actions.store'), [
-                    'title' => 'تنظيم وقت التعلم',
-                    'description' => 'خطة عملية لتنظيم وقت الدراسة.',
+                    'items' => [['title' => 'تنظيم وقت التعلم', 'description' => 'خطة عملية لتنظيم وقت الدراسة.']],
                     'program_id' => $programId,
                 ])
                 ->assertRedirect(route('admin.learning-actions.create'))
@@ -66,24 +100,27 @@ class LearningActionControllerTest extends TestCase
         $this->assertDatabaseCount('learning_action', 0);
     }
 
-    public function test_admin_can_update_learning_action_program(): void
+    public function test_admin_can_update_learning_action_program_and_items(): void
     {
         $learningAction = $this->createLearningAction($this->createProgram('Arabic Program'));
         $newProgram = $this->createProgram('Chinese Program');
 
         $this->actingAs($this->createAdmin())
             ->put(route('admin.learning-actions.update', $learningAction), [
-                'title' => 'تنظيم وقت الدراسة',
-                'description' => 'وصف محدث.',
+                'items' => [
+                    ['title' => 'تنظيم وقت الدراسة', 'description' => 'وصف محدث.'],
+                    ['title' => 'عنوان جديد', 'description' => 'وصف العنوان الجديد.'],
+                ],
                 'program_id' => $newProgram->id,
             ])
             ->assertRedirect(route('admin.learning-actions.index'));
 
-        $this->assertDatabaseHas('learning_action', [
-            'id' => $learningAction->id,
-            'title' => 'تنظيم وقت الدراسة',
-            'program_id' => $newProgram->id,
-        ]);
+        $learningAction->refresh();
+        $this->assertSame([
+            ['title' => 'تنظيم وقت الدراسة', 'description' => 'وصف محدث.'],
+            ['title' => 'عنوان جديد', 'description' => 'وصف العنوان الجديد.'],
+        ], $learningAction->items);
+        $this->assertSame($newProgram->id, $learningAction->program_id);
     }
 
     public function test_admin_can_delete_learning_action(): void
@@ -109,27 +146,30 @@ class LearningActionControllerTest extends TestCase
         $this->actingAs($this->createAdmin())
             ->get(route('admin.learning-actions.index'))
             ->assertOk()
-            ->assertSee($learningAction->title)
+            ->assertSee('تنظيم وقت التعلم')
             ->assertSee('لم يُحدد برنامج');
     }
 
-    public function test_admin_can_search_learning_actions_by_title_description_and_program_name(): void
+    public function test_admin_can_search_learning_actions_by_any_title_description_or_program_name(): void
     {
         $this->withoutVite();
-        $learningAction = $this->createLearningAction($this->createProgram('Arabic Program', 'برنامج العربية'), [
-            'description' => 'خطة عملية لمراجعة الدروس.',
+        $this->createLearningAction($this->createProgram('Arabic Program', 'برنامج العربية'), [
+            'items' => [
+                ['title' => 'تنظيم وقت التعلم', 'description' => 'وصف أول.'],
+                ['title' => 'عنوان فرعي للمذاكرة', 'description' => 'خطة عملية لمراجعة الدروس.'],
+            ],
         ]);
         $this->createLearningAction($this->createProgram('Chinese Program'), [
-            'title' => 'مشروع آخر',
-            'description' => 'محتوى مختلف.',
+            'items' => [['title' => 'مشروع آخر', 'description' => 'محتوى مختلف.']],
         ]);
 
         $this->actingAs($this->createAdmin());
 
-        foreach (['تنظيم وقت التعلم', 'مراجعة الدروس', 'Arabic Program', 'برنامج العربية'] as $searchTerm) {
+        foreach (['تنظيم وقت التعلم', 'عنوان فرعي', 'مراجعة الدروس', 'Arabic Program', 'برنامج العربية'] as $searchTerm) {
             $this->get(route('admin.learning-actions.index', ['search' => $searchTerm]))
                 ->assertOk()
-                ->assertSee($learningAction->title)
+                ->assertSee('تنظيم وقت التعلم')
+                ->assertSee('عنوان فرعي للمذاكرة')
                 ->assertSee('Arabic Program')
                 ->assertDontSee('مشروع آخر');
         }
@@ -139,8 +179,7 @@ class LearningActionControllerTest extends TestCase
     {
         $this->withoutVite();
         $this->createLearningAction($this->createProgram('<b>Program</b>'), [
-            'title' => '<script>alert(1)</script>',
-            'description' => '<img src=x onerror=alert(2)>',
+            'items' => [['title' => '<script>alert(1)</script>', 'description' => '<img src=x onerror=alert(2)>']],
         ]);
 
         $this->actingAs($this->createAdmin())
@@ -181,13 +220,12 @@ class LearningActionControllerTest extends TestCase
     }
 
     /**
-     * @return array{title: string, description: string, program_id: int}
+     * @return array{items: list<array{title: string, description: string}>, program_id: int}
      */
     private function learningActionAttributes(Program $program): array
     {
         return [
-            'title' => 'تنظيم وقت التعلم',
-            'description' => 'خطة عملية لتنظيم وقت الدراسة.',
+            'items' => [['title' => 'تنظيم وقت التعلم', 'description' => 'خطة عملية لتنظيم وقت الدراسة.']],
             'program_id' => $program->id,
         ];
     }

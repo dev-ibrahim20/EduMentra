@@ -27,8 +27,7 @@ class LearningActionController extends Controller
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $term = '%'.$search.'%';
                 $query->where(function (Builder $query) use ($term): void {
-                    $query->where('title', 'like', $term)
-                        ->orWhere('description', 'like', $term)
+                    $query->where('items', 'like', $term)
                         ->orWhereHas('program', function (Builder $query) use ($term): void {
                             $query->where('name', 'like', $term)
                                 ->orWhere('name_ar', 'like', $term)
@@ -57,7 +56,7 @@ class LearningActionController extends Controller
 
     public function store(StoreLearningActionRequest $request): RedirectResponse
     {
-        LearningAction::create($request->safe()->only(['title', 'description', 'program_id']));
+        LearningAction::create($this->learningActionAttributes($request));
 
         return redirect()
             ->route('admin.learning-actions.index')
@@ -76,7 +75,7 @@ class LearningActionController extends Controller
         UpdateLearningActionRequest $request,
         LearningAction $learningAction,
     ): RedirectResponse {
-        $learningAction->update($request->safe()->only(['title', 'description', 'program_id']));
+        $learningAction->update($this->learningActionAttributes($request));
 
         return redirect()
             ->route('admin.learning-actions.index')
@@ -90,6 +89,24 @@ class LearningActionController extends Controller
         return redirect()
             ->route('admin.learning-actions.index')
             ->with('status', 'تم حذف الإجراء التعليمي بنجاح.');
+    }
+
+    /**
+     * The validated attributes, with the items renumbered after rows were removed in the form.
+     *
+     * @return array{items: list<array{title: string, description: string}>, program_id: int}
+     */
+    private function learningActionAttributes(StoreLearningActionRequest $request): array
+    {
+        $validated = $request->validated();
+
+        return [
+            'items' => array_values(array_map(fn (array $item): array => [
+                'title' => $item['title'],
+                'description' => $item['description'],
+            ], $validated['items'])),
+            'program_id' => (int) $validated['program_id'],
+        ];
     }
 
     /**
