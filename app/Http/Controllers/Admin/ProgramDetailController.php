@@ -28,7 +28,8 @@ class ProgramDetailController extends Controller
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $term = '%'.$search.'%';
                 $query->where(function (Builder $query) use ($term): void {
-                    $query->where('course_instructor', 'like', $term)
+                    $query->where('course_name', 'like', $term)
+                        ->orWhere('course_instructor', 'like', $term)
                         ->orWhere('second_description', 'like', $term)
                         ->orWhereHas('program', function (Builder $query) use ($term): void {
                             $query->where('name', 'like', $term)
@@ -67,6 +68,7 @@ class ProgramDetailController extends Controller
     {
         $course = ProgramDetail::create($request->safe()->only([...ProgramDetail::translationColumns(),
             'program_id',
+            'course_name',
             'programming_duration',
             'duration_unit',
             'number_of_levels',
@@ -94,6 +96,7 @@ class ProgramDetailController extends Controller
     {
         $attributes = $request->safe()->only([...ProgramDetail::translationColumns(),
             'program_id',
+            'course_name',
             'programming_duration',
             'duration_unit',
             'number_of_levels',

@@ -40,7 +40,7 @@
                     <option value="">اختر الكورس</option>
                     @foreach ($courses as $course)
                         <option value="{{ $course->id }}" @selected((string) old('required_course_id', $courseApplication->required_course_id) === (string) $course->id)>
-                            {{ $course->program->name }} — {{ $course->course_instructor }}
+                            {{ $course->displayName() }} — {{ $course->course_instructor }}
                         </option>
                     @endforeach
                 </select>

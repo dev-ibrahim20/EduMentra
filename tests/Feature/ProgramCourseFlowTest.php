@@ -134,6 +134,34 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee('data-en="CSS layouts" data-ar="CSS layouts" data-zh="CSS 布局"', false);
     }
 
+    public function test_course_pages_show_the_translated_course_name(): void
+    {
+        $program = $this->createProgram();
+        $course = $this->createCourse($program, [
+            'course_name' => 'React Essentials',
+            'course_name_ar' => 'أساسيات React',
+        ]);
+        $translatedName = 'data-en="React Essentials" data-ar="أساسيات React" data-zh="React Essentials"';
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSee('<title>React Essentials |', false)
+            ->assertSee('<h1 '.$translatedName.'>React Essentials</h1>', false);
+
+        $this->get(route('frontend.program.courses', ['program' => $program->id]))
+            ->assertOk()
+            ->assertSee('<h3 '.$translatedName.'>React Essentials</h3>', false);
+    }
+
+    public function test_course_pages_fall_back_to_the_program_name_without_a_course_name(): void
+    {
+        $course = $this->createCourse($this->createProgram(['name_ar' => 'أساسيات تطوير الويب']));
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSee('<h1 data-en="Web Development Basics" data-ar="أساسيات تطوير الويب" data-zh="Web Development Basics">Web Development Basics</h1>', false);
+    }
+
     public function test_program_courses_page_lists_only_that_programs_courses(): void
     {
         $program = $this->createProgram();

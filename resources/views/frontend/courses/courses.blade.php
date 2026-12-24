@@ -318,7 +318,7 @@
                 </div>
                 <div class="course-card-content">
                   <div class="course-card-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
-                  <h3 {{ $course->program->translationAttributes('name') }}>{{ $course->program->name }}</h3>
+                  <h3 {{ $course->displayNameAttributes() }}>{{ $course->displayName() }}</h3>
                   <p {{ $course->translationAttributes('second_description', 140) }}>{{ \Illuminate\Support\Str::limit($course->second_description, 140) }}</p>
                   <span class="course-learning-mode" style="flex-wrap: wrap; gap: 6px 14px; white-space: normal; margin-left: 0;">
                     <span><i class="fas fa-user-tie" aria-hidden="true"></i> <span {{ $course->translationAttributes('course_instructor') }}>{{ $course->course_instructor }}</span></span>

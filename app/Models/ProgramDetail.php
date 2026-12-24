@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\HtmlString;
 
 #[Fillable([
     'program_id',
+    'course_name',
     'programming_duration',
     'duration_unit',
     'number_of_levels',
@@ -28,7 +30,7 @@ class ProgramDetail extends Model
      */
     public static function translatableAttributes(): array
     {
-        return ['course_instructor', 'second_description', 'features'];
+        return ['course_name', 'course_instructor', 'second_description', 'features'];
     }
 
     /**
@@ -64,6 +66,34 @@ class ProgramDetail extends Model
     public function offers(): BelongsToMany
     {
         return $this->belongsToMany(Offer::class, 'offer_program_detail');
+    }
+
+    /**
+     * The course's own name, or its program's name for courses saved before course names existed.
+     */
+    public function displayName(): string
+    {
+        return filled($this->course_name) ? (string) $this->course_name : (string) $this->program?->name;
+    }
+
+    /**
+     * The display name in English, Arabic and Chinese, falling back to the program's name.
+     *
+     * @return array{en: string, ar: string, zh: string}
+     */
+    public function displayNameTranslations(): array
+    {
+        return filled($this->course_name)
+            ? $this->translations('course_name')
+            : $this->program->translations('name');
+    }
+
+    /**
+     * The website language switcher attributes for the display name.
+     */
+    public function displayNameAttributes(): HtmlString
+    {
+        return static::translationDataAttributes($this->displayNameTranslations());
     }
 
     public function priceLabel(): string

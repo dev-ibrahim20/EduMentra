@@ -26,8 +26,9 @@ class StoreProgramDetailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            ...$this->translationRules(['course_instructor' => 150, 'second_description' => 20000], ['features' => 255]),
+            ...$this->translationRules(['course_name' => 150, 'course_instructor' => 150, 'second_description' => 20000], ['features' => 255]),
             'program_id' => ['required', 'integer', 'exists:programs,id'],
+            'course_name' => ['nullable', 'string', 'max:150'],
             'programming_duration' => ['required', 'numeric', 'gt:0', 'max:999999.99'],
             'duration_unit' => ['required', 'in:hours,days,months'],
             'number_of_levels' => ['required', 'integer', 'min:1', 'max:65535'],
@@ -45,8 +46,9 @@ class StoreProgramDetailRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            ...$this->translationAttributeNames(['course_instructor' => 'اسم المدرب', 'second_description' => 'الوصف التفصيلي', 'features' => 'مميزات الكورس']),
+            ...$this->translationAttributeNames(['course_name' => 'اسم الكورس', 'course_instructor' => 'اسم المدرب', 'second_description' => 'الوصف التفصيلي', 'features' => 'مميزات الكورس']),
             'program_id' => 'البرنامج',
+            'course_name' => 'اسم الكورس',
             'programming_duration' => 'مدة الكورس',
             'duration_unit' => 'وحدة المدة',
             'number_of_levels' => 'عدد المستويات',

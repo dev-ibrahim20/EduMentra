@@ -25,7 +25,7 @@ class CourseApplicationController extends Controller
         $requiredCourseId = $filters['required_course_id'] ?? null;
 
         $applications = CourseApplication::query()
-            ->with('requiredCourse:id,program_id,course_instructor', 'requiredCourse.program:id,name')
+            ->with('requiredCourse:id,program_id,course_name,course_instructor', 'requiredCourse.program:id,name')
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $term = '%'.$search.'%';
                 $query->where(function (Builder $query) use ($term): void {
@@ -142,6 +142,6 @@ class CourseApplicationController extends Controller
         return ProgramDetail::query()
             ->with('program:id,name')
             ->orderBy('id')
-            ->get(['id', 'program_id', 'course_instructor']);
+            ->get(['id', 'program_id', 'course_name', 'course_instructor']);
     }
 }

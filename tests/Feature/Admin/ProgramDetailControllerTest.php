@@ -216,6 +216,71 @@ class ProgramDetailControllerTest extends TestCase
         $this->assertSame(2, substr_count($content, 'name="features_zh[]"'));
     }
 
+    public function test_admin_can_create_a_course_with_a_course_name_and_translations(): void
+    {
+        $program = $this->createProgram();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.courses.store'), $this->courseAttributes([
+                'program_id' => $program->id,
+                'course_name' => 'UI Design Basics',
+                'course_name_ar' => 'أساسيات تصميم الواجهات',
+            ]))
+            ->assertRedirect(route('admin.courses.index', ['program_id' => $program->id]));
+
+        $this->assertDatabaseHas('programs_details', [
+            'program_id' => $program->id,
+            'course_name' => 'UI Design Basics',
+            'course_name_ar' => 'أساسيات تصميم الواجهات',
+            'course_name_zh' => null,
+        ]);
+    }
+
+    public function test_admin_can_update_the_course_name(): void
+    {
+        $course = $this->createProgram()->programDetails()->create($this->courseAttributes([
+            'course_name' => 'الاسم القديم',
+        ]));
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.courses.update', $course), $this->courseAttributes([
+                'program_id' => $course->program_id,
+                'course_name' => 'الاسم الجديد',
+            ]))
+            ->assertRedirect(route('admin.courses.index', ['program_id' => $course->program_id]));
+
+        $this->assertSame('الاسم الجديد', $course->fresh()->course_name);
+    }
+
+    public function test_course_name_cannot_exceed_its_maximum_length(): void
+    {
+        $program = $this->createProgram();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.courses.store'), $this->courseAttributes([
+                'program_id' => $program->id,
+                'course_name' => str_repeat('a', 151),
+            ]))
+            ->assertSessionHasErrors('course_name');
+
+        $this->assertDatabaseCount('programs_details', 0);
+    }
+
+    public function test_course_list_shows_the_course_name_or_falls_back_to_the_program_name(): void
+    {
+        $this->withoutVite();
+        $program = $this->createProgram(['name' => 'برنامج التصميم']);
+        $program->programDetails()->create($this->courseAttributes(['course_name' => 'كورس الفوتوشوب']));
+        $unnamedCourse = $program->programDetails()->create($this->courseAttributes());
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.courses.index', ['search' => 'الفوتوشوب']))
+            ->assertOk()
+            ->assertSee('كورس الفوتوشوب');
+
+        $this->assertSame('برنامج التصميم', $unnamedCourse->displayName());
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      */

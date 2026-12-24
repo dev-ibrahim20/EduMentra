@@ -45,7 +45,7 @@
                     <option value="">كل الكورسات</option>
                     @foreach ($courses as $course)
                         <option value="{{ $course->id }}" @selected((string) $requiredCourseId === (string) $course->id)>
-                            {{ $course->program->name }} — {{ $course->course_instructor }}
+                            {{ $course->displayName() }} — {{ $course->course_instructor }}
                         </option>
                     @endforeach
                 </select>
@@ -97,7 +97,7 @@
                                 </td>
                                 <td data-label="الكورس">
                                     <div class="application-course">
-                                        <strong>{{ $application->requiredCourse->program->name }}</strong>
+                                        <strong>{{ $application->requiredCourse->displayName() }}</strong>
                                         <small>{{ $application->requiredCourse->course_instructor }}</small>
                                     </div>
                                 </td>

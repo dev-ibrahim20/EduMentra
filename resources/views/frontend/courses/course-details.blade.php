@@ -7,7 +7,7 @@
 
 
 
-<title>{{ $course->program->name }} | {{ $course->course_instructor }} | EduMentra</title>
+<title>{{ $course->displayName() }} | {{ $course->course_instructor }} | EduMentra</title>
 
 <meta name="description"
       content="{{ \Illuminate\Support\Str::limit($course->second_description, 160) }}">
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="EduMentra">
 
 <meta property="og:title"
-      content="{{ $course->program->name }} | {{ $course->course_instructor }} | EduMentra">
+      content="{{ $course->displayName() }} | {{ $course->course_instructor }} | EduMentra">
 
 <meta property="og:description"
       content="{{ \Illuminate\Support\Str::limit($course->second_description, 160) }}">
@@ -44,7 +44,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="twitter:title"
-      content="{{ $course->program->name }} | EduMentra">
+      content="{{ $course->displayName() }} | EduMentra">
 
 <meta name="twitter:description"
       content="{{ \Illuminate\Support\Str::limit($course->second_description, 160) }}">
@@ -133,7 +133,7 @@ $coursePicture = $course->program->pictureUrl()
                  <div class="course-details-image">
 
                     <img src="{{ $coursePicture }}"
-                         alt="{{ $course->program->name }}"
+                         alt="{{ $course->displayName() }}"
                          width="900"
                          height="600"
                          fetchpriority="high"
@@ -151,7 +151,7 @@ $coursePicture = $course->program->pictureUrl()
                         <p {{ $course->program->translationAttributes('tag') }}>{{ $course->program->tag }}</p>
                     </div>
 
-                    <h1 {{ $course->program->translationAttributes('name') }}>{{ $course->program->name }}</h1>
+                    <h1 {{ $course->displayNameAttributes() }}>{{ $course->displayName() }}</h1>
 
                     <p class="course-details-short" {{ $course->program->translationAttributes('description') }}>{{ $course->program->description }}</p>
 
@@ -795,7 +795,7 @@ $coursePicture = $course->program->pictureUrl()
               method="POST"
               action="{{ route('frontend.course.apply', ['course' => $course->id]) }}"
               data-store-url="{{ route('frontend.course.apply', ['course' => $course->id]) }}"
-              data-course-name="{{ $course->program->name }} — {{ $course->course_instructor }}"
+              data-course-name="{{ $course->displayName() }} — {{ $course->course_instructor }}"
               data-whatsapp-number="{{ $siteSetting?->whatsapp_number }}">
             @csrf
 
@@ -803,7 +803,7 @@ $coursePicture = $course->program->pictureUrl()
 
                 <div class="booking-field full-width">
                     <label for="bookingCourseName" data-en="Selected Course" data-ar="الدورة المختارة" data-zh="所选课程">Selected Course</label>
-                    <input type="text" id="bookingCourseName" value="{{ $course->program->name }} — {{ $course->course_instructor }}" readonly>
+                    <input type="text" id="bookingCourseName" value="{{ $course->displayName() }} — {{ $course->course_instructor }}" readonly>
                 </div>
 
                 <div class="booking-field full-width">
@@ -1045,7 +1045,7 @@ $coursePicture = $course->program->pictureUrl()
             const phoneInput = document.getElementById('bookingPhone');
             const submitButton = form.querySelector('.booking-submit-btn');
             const whatsappNumber = @json($siteSetting?->whatsappLinkNumber() ?? '201130947464');
-            const courseName = @json($course->program->name . ' — ' . $course->course_instructor);
+            const courseName = @json($course->displayName() . ' — ' . $course->course_instructor);
 
             const openModal = () => {
                 modal.classList.add('active');

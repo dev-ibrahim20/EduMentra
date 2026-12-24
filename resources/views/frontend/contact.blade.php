@@ -547,8 +547,8 @@
                                 </option>
 
                                 @foreach ($courses as $course)
-                                    <option value="{{ $course->id }}" {{ $course->program->translationAttributes('name') }}>
-                                        {{ $course->program->name }}
+                                    <option value="{{ $course->id }}" {{ $course->displayNameAttributes() }}>
+                                        {{ $course->displayName() }}
                                     </option>
                                 @endforeach
 

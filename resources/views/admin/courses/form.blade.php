@@ -45,6 +45,12 @@
                 <small id="program-id-hint">اسم البرنامج ووصفه وتصنيفه وصورته مشتركة، وتُدار من صفحة البرامج.</small>
                 @error('program_id')<span class="program-field-error" id="program-id-error">{{ $message }}</span>@enderror
             </div>
+            <div class="program-field program-field-full">
+                <label for="course_name">اسم الكورس</label>
+                <input id="course_name" name="course_name" type="text" maxlength="150" value="{{ old('course_name', $programDetail->course_name) }}" placeholder="مثال: أساسيات تصميم واجهات المستخدم" aria-describedby="course-name-hint">
+                <small id="course-name-hint">اختياري. لو تركته فارغًا سيظهر اسم البرنامج مكانه.</small>
+                @error('course_name')<span class="program-field-error">{{ $message }}</span>@enderror
+            </div>
             <div class="program-field">
                 <label for="programming_duration">مدة الكورس <span aria-hidden="true">*</span></label>
                 <input id="programming_duration" name="programming_duration" type="number" min="0.01" max="999999.99" step="0.01" value="{{ old('programming_duration', $programDetail->programming_duration) }}" placeholder="مثال: 6" required>
@@ -102,6 +108,7 @@
         </div>
 
         @include('admin.partials.translation-fields', ['model' => $programDetail, 'fields' => [
+            ['name' => 'course_name', 'label' => 'اسم الكورس', 'max' => 150],
             ['name' => 'course_instructor', 'label' => 'اسم المدرب', 'max' => 150],
             ['name' => 'second_description', 'label' => 'الوصف التفصيلي', 'type' => 'textarea', 'max' => 20000, 'rows' => 6],
             ['name' => 'features', 'label' => 'مميزات الكورس', 'type' => 'list', 'max' => 255, 'itemLabel' => 'الميزة', 'addLabel' => 'إضافة ميزة'],

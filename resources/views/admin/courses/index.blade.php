@@ -44,7 +44,7 @@
                     @endforeach
                 </select>
                 <label class="visually-hidden" for="course-search">ابحث في الكورسات</label>
-                <input id="course-search" type="search" name="search" value="{{ $search }}" placeholder="ابحث بالكورس أو المدرب">
+                <input id="course-search" type="search" name="search" value="{{ $search }}" placeholder="ابحث باسم الكورس أو المدرب">
                 <button class="program-button program-button-secondary" type="submit">بحث</button>
                 @if ($search !== '' || $programId !== null)
                     <a class="program-clear" href="{{ route('admin.courses.index') }}">إلغاء</a>
@@ -82,11 +82,16 @@
                             <tr>
                                 <td data-label="الكورس">
                                     <div class="course-identity">
-                                        <strong>{{ $course->program->name }}</strong>
+                                        <strong>{{ $course->displayName() }}</strong>
                                         <small>{{ \Illuminate\Support\Str::limit($course->second_description, 90) }}</small>
                                     </div>
                                 </td>
-                                <td data-label="البرنامج"><span class="program-tag">{{ $course->program->tag }}</span></td>
+                                <td data-label="البرنامج">
+                                    <div class="course-identity">
+                                        <strong>{{ $course->program->name }}</strong>
+                                        <span><span class="program-tag">{{ $course->program->tag }}</span></span>
+                                    </div>
+                                </td>
                                 <td data-label="المدة">{{ $course->durationLabel() }}</td>
                                 <td data-label="المستويات">{{ number_format($course->number_of_levels) }}</td>
                                 <td data-label="المدرب">{{ $course->course_instructor }}</td>
@@ -94,7 +99,7 @@
                                 <td data-label="إجراءات">
                                     <div class="program-row-actions">
                                         <a class="program-action" href="{{ route('admin.courses.edit', $course) }}">تعديل</a>
-                                        <form method="POST" action="{{ route('admin.courses.destroy', $course) }}" data-admin-confirm-form data-confirm-item="{{ 'كورس '.$course->program->name }}">
+                                        <form method="POST" action="{{ route('admin.courses.destroy', $course) }}" data-admin-confirm-form data-confirm-item="{{ 'كورس '.$course->displayName() }}">
                                             @csrf
                                             @method('DELETE')
                                             <button class="program-action program-action-danger" type="submit">حذف</button>

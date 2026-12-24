@@ -740,7 +740,7 @@
                     <div class="learning-path-card">
                         <div class="learning-path-image">
                             <img src="{{ $course->program->pictureUrl() ?? Vite::asset('resources/images/path-1.jpg') }}"
-                                 alt="{{ $course->program->name }}">
+                                 alt="{{ $course->displayName() }}">
 
                             <span class="learning-path-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <div class="learning-path-image-overlay"></div>
@@ -753,7 +753,7 @@
                                 <i class="fas fa-book-open"></i>
                             </div>
 
-                            <h3 {{ $course->program->translationAttributes('name') }}>{{ $course->program->name }}</h3>
+                            <h3 {{ $course->displayNameAttributes() }}>{{ $course->displayName() }}</h3>
                             <p {{ $course->translationAttributes('second_description', 180) }}>{{ \Illuminate\Support\Str::limit($course->second_description, 180) }}</p>
 
                             <div class="learning-path-meta">
