@@ -41,6 +41,44 @@
         @endforeach
     </section>
 
+    <section class="panel traffic-summary-panel" aria-labelledby="traffic-summary-title">
+        <div class="panel-heading">
+            <div>
+                <h2 id="traffic-summary-title">أداء الموقع</h2>
+                <p>الزوار ومصادر الزيارات خلال آخر 30 يوم</p>
+            </div>
+            <a class="text-link" href="{{ route('admin.traffic') }}">عرض التفاصيل <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="traffic-summary-body">
+            <div class="traffic-summary-stats">
+                <div>
+                    <span>إجمالي الزوار</span>
+                    <strong>{{ number_format($traffic['visitors']) }}</strong>
+                    <small class="traffic-summary-change {{ $traffic['visitorsChange'] < 0 ? 'is-down' : '' }}"><bdi>{{ $traffic['visitorsChange'] < 0 ? '↓' : '↑' }} {{ number_format(abs($traffic['visitorsChange']), 1) }}%</bdi></small>
+                </div>
+                <div>
+                    <span>إرسال النماذج</span>
+                    <strong>{{ number_format($traffic['submissions']) }}</strong>
+                    <small>معدل تحويل <bdi>{{ number_format($traffic['conversionRate'], 2) }}%</bdi></small>
+                </div>
+            </div>
+            <div class="traffic-summary-sources">
+                <div class="traffic-summary-bar" role="img" aria-label="توزيع مصادر الزيارات">
+                    @foreach ($traffic['sources'] as $source)
+                        @if ($source['percentage'] > 0)
+                            <span class="{{ $source['key'] }}-progress" style="width: {{ $source['percentage'] }}%"></span>
+                        @endif
+                    @endforeach
+                </div>
+                <ul class="traffic-summary-legend">
+                    @foreach ($traffic['sources'] as $source)
+                        <li><i class="{{ $source['key'] }}-progress" aria-hidden="true"></i><span>{{ $source['name'] }}</span><strong>{{ number_format($source['count']) }}</strong><small><bdi>{{ $source['percentage'] }}%</bdi></small></li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <div class="dashboard-grid overview-grid">
         <section class="panel performance-panel" id="reports" aria-labelledby="performance-title">
             <div class="panel-heading">

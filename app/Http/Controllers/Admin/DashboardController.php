@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CourseApplication;
 use App\Models\EventRegistration;
 use App\Models\ProgramDetail;
+use App\Models\Visit;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Carbon;
 
@@ -132,6 +133,7 @@ class DashboardController extends Controller
             ), 1),
             'students' => $latestApplications,
             'courses' => $courses,
+            'traffic' => Visit::performanceSummary(30),
         ]);
     }
 

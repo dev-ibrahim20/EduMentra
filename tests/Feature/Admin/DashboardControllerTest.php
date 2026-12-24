@@ -6,6 +6,7 @@ use App\Models\CourseApplication;
 use App\Models\Program;
 use App\Models\ProgramDetail;
 use App\Models\User;
+use App\Models\Visit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -54,6 +55,31 @@ class DashboardControllerTest extends TestCase
             ->assertSee('topbar-account-menu', false)
             ->assertSee('تسجيل الخروج')
             ->assertSee('إعدادات الموقع');
+    }
+
+    public function test_dashboard_shows_website_traffic_summary_for_last_30_days(): void
+    {
+        $this->withoutVite();
+        Visit::factory()->count(3)->fromSource(Visit::SourceFacebook)->create();
+        Visit::factory()->fromSource(Visit::SourceGoogle)->create();
+        Visit::factory()->create(['created_at' => now()->subDays(45)]);
+
+        $admin = User::create([
+            'name' => 'Dashboard Admin',
+            'email' => 'dashboard-admin@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertViewHas('traffic', function (array $traffic): bool {
+                return $traffic['visitors'] === 4
+                    && $traffic['visitorsChange'] === 300.0
+                    && array_column($traffic['sources'], 'percentage', 'key') === ['facebook' => 75, 'instagram' => 0, 'google' => 25, 'direct' => 0];
+            })
+            ->assertSee('أداء الموقع')
+            ->assertSee(route('admin.traffic'), false);
     }
 
     private function createCourse(string $programName): ProgramDetail

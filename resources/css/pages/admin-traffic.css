@@ -326,7 +326,7 @@
 }
 
 .direct-progress {
-    background: var(--traffic-gold);
+    background: #c9a253;
 }
 
 .traffic-footer {
@@ -342,6 +342,115 @@
     width: 16px;
     height: 16px;
     color: var(--traffic-gold);
+}
+
+/* Main dashboard summary */
+
+.traffic-summary-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.traffic-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.traffic-summary-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--admin-line);
+    border-radius: 6px;
+    background: #fafcfb;
+}
+
+.traffic-summary-stats span {
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.traffic-summary-stats strong {
+    color: var(--admin-ink);
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.traffic-summary-stats small {
+    color: var(--admin-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.traffic-summary-stats .traffic-summary-change {
+    color: #29965a;
+    font-weight: 700;
+}
+
+.traffic-summary-stats .traffic-summary-change.is-down {
+    color: #c2413b;
+}
+
+.traffic-summary-bar {
+    display: flex;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f0f2ef;
+}
+
+.traffic-summary-bar span {
+    height: 100%;
+}
+
+.traffic-summary-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.traffic-summary-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.traffic-summary-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.traffic-summary-legend span {
+    flex: 1;
+    color: var(--admin-muted);
+}
+
+.traffic-summary-legend strong {
+    color: var(--admin-ink);
+    font-weight: 700;
+}
+
+.traffic-summary-legend small {
+    min-width: 34px;
+    color: var(--admin-muted);
+    text-align: end;
+}
+
+@media (max-width: 900px) {
+    .traffic-summary-body {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 767px) {
