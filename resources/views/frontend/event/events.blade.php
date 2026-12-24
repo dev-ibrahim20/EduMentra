@@ -238,7 +238,7 @@
                     <span {{ $event->translationAttributes('location') }}>{{ $event->location }}</span>
                   </div>
                   <a href="{{ route('frontend.event-details', ['event' => $event->slug]) }}" class="event-card-btn">
-                    <span>عرض التفاصيل</span>
+                    <span data-ar="عرض التفاصيل" data-en="View details" data-zh="查看详情">عرض التفاصيل</span>
                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
                   </a>
                 </div>
