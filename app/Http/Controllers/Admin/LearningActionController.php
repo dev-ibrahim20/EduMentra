@@ -6,14 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreLearningActionRequest;
 use App\Http\Requests\UpdateLearningActionRequest;
 use App\Models\LearningAction;
+use App\Models\Program;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
-use RuntimeException;
 
 class LearningActionController extends Controller
 {
@@ -25,12 +23,17 @@ class LearningActionController extends Controller
         $search = trim($filters['search'] ?? '');
 
         $learningActions = LearningAction::query()
+            ->with('program:id,name')
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $term = '%'.$search.'%';
                 $query->where(function (Builder $query) use ($term): void {
                     $query->where('title', 'like', $term)
                         ->orWhere('description', 'like', $term)
-                        ->orWhere('topic', 'like', $term);
+                        ->orWhereHas('program', function (Builder $query) use ($term): void {
+                            $query->where('name', 'like', $term)
+                                ->orWhere('name_ar', 'like', $term)
+                                ->orWhere('name_zh', 'like', $term);
+                        });
                 });
             })
             ->latest()
@@ -48,14 +51,13 @@ class LearningActionController extends Controller
     {
         return view('admin.learning-actions.form', [
             'learningAction' => new LearningAction,
+            'programs' => $this->programOptions(),
         ]);
     }
 
     public function store(StoreLearningActionRequest $request): RedirectResponse
     {
-        $attributes = $request->safe()->only(['title', 'description', 'topic']);
-        $attributes['picture'] = $this->storePictures($request->file('picture'));
-        LearningAction::create($attributes);
+        LearningAction::create($request->safe()->only(['title', 'description', 'program_id']));
 
         return redirect()
             ->route('admin.learning-actions.index')
@@ -64,26 +66,17 @@ class LearningActionController extends Controller
 
     public function edit(LearningAction $learningAction): View
     {
-        return view('admin.learning-actions.form', compact('learningAction'));
+        return view('admin.learning-actions.form', [
+            'learningAction' => $learningAction,
+            'programs' => $this->programOptions(),
+        ]);
     }
 
     public function update(
         UpdateLearningActionRequest $request,
         LearningAction $learningAction,
     ): RedirectResponse {
-        $attributes = $request->safe()->only(['title', 'description', 'topic']);
-        $previousPictures = $learningAction->picture;
-        $pictures = $request->file('picture');
-
-        if (is_array($pictures)) {
-            $attributes['picture'] = $this->storePictures($pictures);
-        }
-
-        $learningAction->update($attributes);
-
-        if (isset($attributes['picture'])) {
-            $this->deletePictures($previousPictures);
-        }
+        $learningAction->update($request->safe()->only(['title', 'description', 'program_id']));
 
         return redirect()
             ->route('admin.learning-actions.index')
@@ -92,9 +85,7 @@ class LearningActionController extends Controller
 
     public function destroy(LearningAction $learningAction): RedirectResponse
     {
-        $pictures = $learningAction->picture;
         $learningAction->delete();
-        $this->deletePictures($pictures);
 
         return redirect()
             ->route('admin.learning-actions.index')
@@ -102,38 +93,10 @@ class LearningActionController extends Controller
     }
 
     /**
-     * @param  array<int, UploadedFile>  $pictures
-     * @return array<int, string>
+     * @return Collection<int, Program>
      */
-    private function storePictures(array $pictures): array
+    private function programOptions(): Collection
     {
-        $paths = [];
-
-        foreach ($pictures as $picture) {
-            $path = $picture->storePublicly('learning-actions', 'public');
-
-            if ($path === false) {
-                $this->deletePictures($paths);
-                throw new RuntimeException('تعذر حفظ صور الإجراء التعليمي.');
-            }
-
-            $paths[] = $path;
-        }
-
-        return $paths;
-    }
-
-    /**
-     * @param  array<int, string>  $paths
-     */
-    private function deletePictures(array $paths): void
-    {
-        $disk = Storage::disk('public');
-
-        foreach ($paths as $path) {
-            if ($disk->exists($path) && ! $disk->delete($path)) {
-                Log::warning('تعذر حذف صورة الإجراء التعليمي من التخزين.', ['path' => $path]);
-            }
-        }
+        return Program::query()->orderBy('name')->get(['id', 'name', 'tag']);
     }
 }

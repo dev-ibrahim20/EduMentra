@@ -2,30 +2,9 @@
     gap: 22px;
 }
 
-.learning-action-thumbnails,
-.learning-action-preview-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.learning-action-thumbnails img,
-.learning-action-preview-grid img {
-    width: 58px;
-    height: 48px;
-    border: 1px solid #e3eae5;
-    border-radius: 7px;
-    background: #f4f7f5;
-    object-fit: cover;
-}
-
-.learning-action-preview-grid img {
-    width: 150px;
-    height: 110px;
-}
-
-.learning-actions-page .program-field input[type='file'] {
-    min-height: 48px;
+.learning-action-missing-program {
+    color: var(--admin-muted);
+    font-size: 0.9rem;
 }
 
 .site-settings-video-preview {

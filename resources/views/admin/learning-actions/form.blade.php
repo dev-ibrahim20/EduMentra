@@ -8,7 +8,7 @@
         <div>
             <p class="eyebrow"><a href="{{ route('admin.learning-actions.index') }}">الإجراءات التعليمية</a> <span aria-hidden="true">/</span> {{ $learningAction->exists ? 'تعديل إجراء' : 'إضافة إجراء' }}</p>
             <h1>{{ $learningAction->exists ? 'تعديل الإجراء التعليمي' : 'إضافة إجراء تعليمي جديد' }}</h1>
-            <p class="page-description">أدخل بيانات الإجراء وأرفق صورتين بالضبط.</p>
+            <p class="page-description">أدخل عنوان الإجراء ووصفه، واختر البرنامج الخاص بموضوعه.</p>
         </div>
         <a class="program-button program-button-secondary" href="{{ route('admin.learning-actions.index') }}">العودة للإجراءات</a>
     </section>
@@ -20,7 +20,14 @@
         </div>
     @endif
 
-    <form class="panel program-form" method="POST" enctype="multipart/form-data" action="{{ $learningAction->exists ? route('admin.learning-actions.update', $learningAction) : route('admin.learning-actions.store') }}">
+    @if ($programs->isEmpty())
+        <div class="program-alert program-alert-error" role="alert">
+            لا يمكن حفظ إجراء تعليمي قبل إنشاء برنامج.
+            <a href="{{ route('admin.programs.create') }}">إضافة برنامج جديد</a>
+        </div>
+    @endif
+
+    <form class="panel program-form" method="POST" action="{{ $learningAction->exists ? route('admin.learning-actions.update', $learningAction) : route('admin.learning-actions.store') }}">
         @csrf
         @if ($learningAction->exists)
             @method('PUT')
@@ -33,34 +40,19 @@
                 @error('title')<span class="program-field-error">{{ $message }}</span>@enderror
             </div>
             <div class="program-field">
-                <label for="topic">الموضوع <span aria-hidden="true">*</span></label>
-                <input id="topic" name="topic" type="text" maxlength="150" value="{{ old('topic', $learningAction->topic) }}" required>
-                @error('topic')<span class="program-field-error">{{ $message }}</span>@enderror
+                <label for="program_id">الموضوع (البرنامج) <span aria-hidden="true">*</span></label>
+                <select id="program_id" name="program_id" required @disabled($programs->isEmpty())>
+                    <option value="">اختر البرنامج</option>
+                    @foreach ($programs as $program)
+                        <option value="{{ $program->id }}" @selected((string) old('program_id', $learningAction->program_id) === (string) $program->id)>{{ $program->name }} — {{ $program->tag }}</option>
+                    @endforeach
+                </select>
+                @error('program_id')<span class="program-field-error">{{ $message }}</span>@enderror
             </div>
             <div class="program-field program-field-full">
                 <label for="description">الوصف <span aria-hidden="true">*</span></label>
                 <textarea id="description" name="description" rows="6" maxlength="10000" required>{{ old('description', $learningAction->description) }}</textarea>
                 @error('description')<span class="program-field-error">{{ $message }}</span>@enderror
-            </div>
-            <div class="program-field program-field-full">
-                <label for="picture">الصورتان @if (! $learningAction->exists)<span aria-hidden="true">*</span>@endif</label>
-                <input id="picture" name="picture[]" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple @required(! $learningAction->exists)>
-                <small>
-                    @if ($learningAction->exists)
-                        اتركه فارغًا للاحتفاظ بالصورتين الحاليتين، أو اختر صورتين جديدتين لاستبدالهما.
-                    @else
-                        اختر صورتين بالضبط. الصيغ المقبولة JPG أو PNG أو WEBP، وبحجم لا يتجاوز 4 ميجابايت للصورة.
-                    @endif
-                </small>
-                @error('picture')<span class="program-field-error">{{ $message }}</span>@enderror
-                @error('picture.*')<span class="program-field-error">{{ $message }}</span>@enderror
-                @if ($learningAction->exists)
-                    <div class="learning-action-preview-grid" aria-label="الصورتان الحاليتان">
-                        @foreach ($learningAction->picture as $picture)
-                            <img src="{{ asset('storage/'.$picture) }}" alt="صورة الإجراء التعليمي الحالية">
-                        @endforeach
-                    </div>
-                @endif
             </div>
         </div>
 

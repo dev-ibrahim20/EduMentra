@@ -8,7 +8,7 @@
         <div>
             <p class="eyebrow">إدارة المحتوى <span aria-hidden="true">/</span> الإجراءات التعليمية</p>
             <h1>الإجراءات التعليمية</h1>
-            <p class="page-description">أدر العناوين والأوصاف والموضوعات مع صورتين لكل إجراء.</p>
+            <p class="page-description">أدر عناوين الإجراءات وأوصافها والبرامج المرتبطة بها.</p>
         </div>
         <a class="program-button program-button-primary" href="{{ route('admin.learning-actions.create') }}">
             <span aria-hidden="true">＋</span>
@@ -23,7 +23,7 @@
     <section class="program-summary" aria-label="ملخص الإجراءات التعليمية">
         <span class="program-summary-icon" aria-hidden="true">✓</span>
         <span><small>إجمالي الإجراءات</small><strong>{{ number_format($totalCount) }}</strong></span>
-        <span class="program-summary-note">يحتوي كل إجراء على صورتين بالضبط.</span>
+        <span class="program-summary-note">يرتبط كل إجراء ببرنامج من البرامج المسجلة.</span>
     </section>
 
     <section class="panel program-panel" aria-labelledby="learning-action-list-title">
@@ -59,7 +59,6 @@
                             <th scope="col">العنوان</th>
                             <th scope="col">الموضوع</th>
                             <th scope="col">الوصف</th>
-                            <th scope="col">الصورتان</th>
                             <th scope="col"><span class="visually-hidden">إجراءات</span></th>
                         </tr>
                     </thead>
@@ -67,15 +66,8 @@
                         @foreach ($learningActions as $learningAction)
                             <tr>
                                 <td data-label="العنوان"><strong>{{ $learningAction->title }}</strong></td>
-                                <td data-label="الموضوع"><span class="program-tag">{{ $learningAction->topic }}</span></td>
+                                <td data-label="الموضوع">@if ($learningAction->program)<span class="program-tag">{{ $learningAction->program->name }}</span>@else<span class="learning-action-missing-program">لم يُحدد برنامج</span>@endif</td>
                                 <td data-label="الوصف"><p class="program-description-cell">{{ $learningAction->description }}</p></td>
-                                <td data-label="الصورتان">
-                                    <div class="learning-action-thumbnails">
-                                        @foreach ($learningAction->picture as $picture)
-                                            <img src="{{ asset('storage/'.$picture) }}" alt="" loading="lazy">
-                                        @endforeach
-                                    </div>
-                                </td>
                                 <td data-label="إجراءات">
                                     <div class="program-row-actions">
                                         <a class="program-action" href="{{ route('admin.learning-actions.edit', $learningAction) }}">تعديل</a>

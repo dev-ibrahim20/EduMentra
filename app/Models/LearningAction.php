@@ -4,21 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'title',
     'description',
-    'topic',
-    'picture',
+    'program_id',
 ])]
 class LearningAction extends Model
 {
     protected $table = 'learning_action';
 
-    protected function casts(): array
+    public function program(): BelongsTo
     {
-        return [
-            'picture' => 'array',
-        ];
+        return $this->belongsTo(Program::class);
     }
 }
