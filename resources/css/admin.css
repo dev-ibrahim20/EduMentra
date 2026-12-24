@@ -8,6 +8,7 @@
 @import './pages/admin-social-media.css';
 @import './pages/admin-programs.css';
 @import './pages/admin-blogs.css';
+@import './pages/admin-traffic.css';
 
 .admin-confirm-dialog {
     position: fixed;

@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\ProgramDetailController;
 use App\Http\Controllers\Admin\ProgramFeatureController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\SocialMediaLinkController;
+use App\Http\Controllers\Admin\TrafficController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
@@ -28,6 +29,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
     Route::middleware('auth')->group(function (): void {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::get('/traffic', TrafficController::class)->name('traffic');
         Route::resource('customer-reviews', CustomerReviewController::class)->except('show');
         Route::resource('blogs', BlogController::class)->except('show');
         Route::resource('offers', OfferController::class)->except('show');

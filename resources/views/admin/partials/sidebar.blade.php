@@ -13,6 +13,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="5" rx="1.5"></rect><rect x="13" y="10" width="8" height="11" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect></svg>
                 <span>نظرة عامة</span>
             </a>
+            <a class="sidebar-link {{ request()->routeIs('admin.traffic') ? 'is-active' : '' }}" href="{{ route('admin.traffic') }}" @if (request()->routeIs('admin.traffic')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-5 5"></path><path d="M15 9h4v4"></path></svg>
+                <span>أداء الموقع</span>
+            </a>
             <a class="sidebar-link {{ request()->routeIs('admin.programs.*') ? 'is-active' : '' }}" href="{{ route('admin.programs.index') }}" @if (request()->routeIs('admin.programs.*')) aria-current="page" @endif>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8m-8 4h8"></path></svg>
                 <span>البرامج</span>
