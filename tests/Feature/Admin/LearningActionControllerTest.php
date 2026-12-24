@@ -31,18 +31,28 @@ class LearningActionControllerTest extends TestCase
             ->assertSee('Arabic Program')
             ->assertSee('name="items[0][title]"', false)
             ->assertSee('name="items[0][description]"', false)
+            ->assertSee('name="items[0][title_zh]"', false)
+            ->assertSee('name="items[0][description_zh]"', false)
+            ->assertSee('name="items[0][title_ar]"', false)
             ->assertDontSee('type="file"', false);
     }
 
-    public function test_admin_can_create_learning_action_with_several_titles_each_with_its_description(): void
+    public function test_admin_can_create_learning_action_with_several_titles_each_with_its_description_and_translations(): void
     {
         $program = $this->createProgram('Arabic Program');
 
         $this->actingAs($this->createAdmin())
             ->post(route('admin.learning-actions.store'), [
                 'items' => [
-                    0 => ['title' => 'تنظيم وقت التعلم', 'description' => 'خطة عملية لتنظيم وقت الدراسة.'],
-                    3 => ['title' => 'خطة المذاكرة', 'description' => 'وصف خطة المذاكرة.'],
+                    0 => [
+                        'title' => 'Organise your learning time',
+                        'title_ar' => 'تنظيم وقت التعلم',
+                        'title_zh' => '安排学习时间',
+                        'description' => 'A practical study plan.',
+                        'description_ar' => 'خطة عملية لتنظيم وقت الدراسة.',
+                        'description_zh' => '实用的学习计划。',
+                    ],
+                    3 => ['title' => 'Study plan', 'title_zh' => '', 'description' => 'Study plan description.'],
                 ],
                 'program_id' => $program->id,
             ])
@@ -50,8 +60,15 @@ class LearningActionControllerTest extends TestCase
 
         $learningAction = LearningAction::query()->sole();
         $this->assertSame([
-            ['title' => 'تنظيم وقت التعلم', 'description' => 'خطة عملية لتنظيم وقت الدراسة.'],
-            ['title' => 'خطة المذاكرة', 'description' => 'وصف خطة المذاكرة.'],
+            [
+                'title' => 'Organise your learning time',
+                'title_ar' => 'تنظيم وقت التعلم',
+                'title_zh' => '安排学习时间',
+                'description' => 'A practical study plan.',
+                'description_ar' => 'خطة عملية لتنظيم وقت الدراسة.',
+                'description_zh' => '实用的学习计划。',
+            ],
+            $this->item('Study plan', 'Study plan description.'),
         ], $learningAction->items);
         $this->assertSame($program->id, $learningAction->program_id);
     }
@@ -117,8 +134,8 @@ class LearningActionControllerTest extends TestCase
 
         $learningAction->refresh();
         $this->assertSame([
-            ['title' => 'تنظيم وقت الدراسة', 'description' => 'وصف محدث.'],
-            ['title' => 'عنوان جديد', 'description' => 'وصف العنوان الجديد.'],
+            $this->item('تنظيم وقت الدراسة', 'وصف محدث.'),
+            $this->item('عنوان جديد', 'وصف العنوان الجديد.'),
         ], $learningAction->items);
         $this->assertSame($newProgram->id, $learningAction->program_id);
     }
@@ -189,6 +206,23 @@ class LearningActionControllerTest extends TestCase
             ->assertSee('&lt;img src=x onerror=alert(2)&gt;', false)
             ->assertSee('&lt;b&gt;Program&lt;/b&gt;', false)
             ->assertDontSee('<script>alert(1)</script>', false);
+    }
+
+    /**
+     * An item as it is saved when only the English title and description are filled in.
+     *
+     * @return array<string, string|null>
+     */
+    private function item(string $title, string $description): array
+    {
+        return [
+            'title' => $title,
+            'title_ar' => null,
+            'title_zh' => null,
+            'description' => $description,
+            'description_ar' => null,
+            'description_zh' => null,
+        ];
     }
 
     private function createAdmin(): User

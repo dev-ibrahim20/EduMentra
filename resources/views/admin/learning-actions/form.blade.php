@@ -46,36 +46,16 @@
             </div>
             <div class="program-field program-field-full">
                 <div class="program-feature-heading">
-                    <div><label>العناوين والأوصاف <span aria-hidden="true">*</span></label><small>كل عنوان له وصف خاص به ويظهر تحته. بحد أقصى 20 عنوانًا.</small></div>
+                    <div><label>العناوين والأوصاف <span aria-hidden="true">*</span></label><small>كل عنوان له وصف خاص به ويظهر تحته. الإنجليزية مطلوبة، والعربية والصينية اختيارية: أي حقل فارغ يظهر مكانه النص الإنجليزي في الموقع. بحد أقصى 20 عنوانًا.</small></div>
                     <button class="program-button program-button-secondary" type="button" data-learning-action-item-add>إضافة عنوان ووصف</button>
                 </div>
                 <div class="learning-action-item-list" data-learning-action-item-list>
-                    @foreach (old('items') ?: ($learningAction->items ?: [['title' => '', 'description' => '']]) as $itemIndex => $item)
-                        <div class="learning-action-item-row">
-                            <div class="program-field">
-                                <label for="items_{{ $itemIndex }}_title">العنوان <span aria-hidden="true">*</span></label>
-                                <input id="items_{{ $itemIndex }}_title" type="text" name="items[{{ $itemIndex }}][title]" value="{{ $item['title'] ?? '' }}" maxlength="150" placeholder="اكتب العنوان" required>
-                            </div>
-                            <div class="program-field">
-                                <label for="items_{{ $itemIndex }}_description">وصف هذا العنوان <span aria-hidden="true">*</span></label>
-                                <textarea id="items_{{ $itemIndex }}_description" name="items[{{ $itemIndex }}][description]" rows="4" maxlength="10000" placeholder="اكتب الوصف الذي يظهر تحت العنوان" required>{{ $item['description'] ?? '' }}</textarea>
-                            </div>
-                            <button class="program-feature-remove" type="button" aria-label="حذف العنوان ووصفه">حذف</button>
-                        </div>
+                    @foreach (old('items') ?: ($learningAction->items ?: [[]]) as $itemIndex => $item)
+                        @include('admin.learning-actions.item-fields', ['itemIndex' => $itemIndex, 'item' => $item])
                     @endforeach
                 </div>
                 <template data-learning-action-item-template>
-                    <div class="learning-action-item-row">
-                        <div class="program-field">
-                            <label for="items___INDEX___title">العنوان <span aria-hidden="true">*</span></label>
-                            <input id="items___INDEX___title" type="text" name="items[__INDEX__][title]" maxlength="150" placeholder="اكتب العنوان" required>
-                        </div>
-                        <div class="program-field">
-                            <label for="items___INDEX___description">وصف هذا العنوان <span aria-hidden="true">*</span></label>
-                            <textarea id="items___INDEX___description" name="items[__INDEX__][description]" rows="4" maxlength="10000" placeholder="اكتب الوصف الذي يظهر تحت العنوان" required></textarea>
-                        </div>
-                        <button class="program-feature-remove" type="button" aria-label="حذف العنوان ووصفه">حذف</button>
-                    </div>
+                    @include('admin.learning-actions.item-fields', ['itemIndex' => '__INDEX__', 'item' => []])
                 </template>
                 @error('items')<span class="program-field-error">{{ $message }}</span>@enderror
                 @foreach ($errors->get('items.*') as $itemErrors)

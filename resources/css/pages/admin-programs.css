@@ -35,14 +35,28 @@
     background: #fafcfb;
 }
 
-.learning-action-item-row .program-field {
+.learning-action-item-language {
+    display: grid;
     grid-column: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 12px;
+}
+
+.learning-action-item-language + .learning-action-item-language {
+    padding-top: 10px;
+    border-top: 1px dashed #e3eae5;
+}
+
+@media (max-width: 760px) {
+    .learning-action-item-language {
+        grid-template-columns: 1fr;
+    }
 }
 
 .learning-action-item-row .program-feature-remove {
     grid-column: 2;
     grid-row: 1;
-    align-self: end;
+    align-self: start;
 }
 
 .learning-action-missing-program {

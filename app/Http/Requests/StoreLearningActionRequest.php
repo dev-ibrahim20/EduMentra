@@ -18,9 +18,13 @@ class StoreLearningActionRequest extends FormRequest
     {
         return [
             'items' => ['required', 'array', 'min:1', 'max:20'],
-            'items.*' => ['required', 'array:title,description'],
+            'items.*' => ['required', 'array:title,title_ar,title_zh,description,description_ar,description_zh'],
             'items.*.title' => ['required', 'string', 'max:150'],
+            'items.*.title_ar' => ['nullable', 'string', 'max:150'],
+            'items.*.title_zh' => ['nullable', 'string', 'max:150'],
             'items.*.description' => ['required', 'string', 'max:10000'],
+            'items.*.description_ar' => ['nullable', 'string', 'max:10000'],
+            'items.*.description_zh' => ['nullable', 'string', 'max:10000'],
             'program_id' => ['required', 'integer', 'exists:programs,id'],
         ];
     }
@@ -32,8 +36,12 @@ class StoreLearningActionRequest extends FormRequest
     {
         return [
             'items' => 'العناوين والأوصاف',
-            'items.*.title' => 'العنوان',
-            'items.*.description' => 'الوصف',
+            'items.*.title' => 'العنوان (بالإنجليزية)',
+            'items.*.title_ar' => 'العنوان (بالعربية)',
+            'items.*.title_zh' => 'العنوان (بالصينية)',
+            'items.*.description' => 'الوصف (بالإنجليزية)',
+            'items.*.description_ar' => 'الوصف (بالعربية)',
+            'items.*.description_zh' => 'الوصف (بالصينية)',
             'program_id' => 'الموضوع',
         ];
     }

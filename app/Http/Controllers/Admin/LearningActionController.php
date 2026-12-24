@@ -94,17 +94,19 @@ class LearningActionController extends Controller
     /**
      * The validated attributes, with the items renumbered after rows were removed in the form.
      *
-     * @return array{items: list<array{title: string, description: string}>, program_id: int}
+     * @return array{items: list<array<string, string|null>>, program_id: int}
      */
     private function learningActionAttributes(StoreLearningActionRequest $request): array
     {
         $validated = $request->validated();
 
         return [
-            'items' => array_values(array_map(fn (array $item): array => [
-                'title' => $item['title'],
-                'description' => $item['description'],
-            ], $validated['items'])),
+            'items' => array_values(array_map(
+                fn (array $item): array => collect(LearningAction::ITEM_FIELDS)
+                    ->mapWithKeys(fn (string $field): array => [$field => filled($item[$field] ?? null) ? $item[$field] : null])
+                    ->all(),
+                $validated['items'],
+            )),
             'program_id' => (int) $validated['program_id'],
         ];
     }

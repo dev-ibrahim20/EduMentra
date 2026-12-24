@@ -238,9 +238,9 @@
                         </div>
 
                         <div class="onsite-step-content" style="overflow-wrap: anywhere;">
-                            <h3>{{ $item['title'] }}</h3>
+                            <h3 {{ \App\Models\LearningAction::itemTranslationAttributes($item, 'title') }}>{{ $item['title'] }}</h3>
                             @if(filled($item['description'] ?? null))
-                            <p style="white-space: pre-line;">{{ $item['description'] }}</p>
+                            <p style="white-space: pre-line;" {{ \App\Models\LearningAction::itemTranslationAttributes($item, 'description') }}>{{ $item['description'] }}</p>
                             @endif
                         </div>
 

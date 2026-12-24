@@ -77,7 +77,13 @@ class ProgramCourseFlowTest extends TestCase
         LearningAction::create([
             'program_id' => $program->id,
             'items' => [
-                ['title' => 'Learn with Guidance', 'description' => 'Structured lessons with your educator.'],
+                [
+                    'title' => 'Learn with Guidance',
+                    'title_ar' => 'تعلّم بإرشاد',
+                    'title_zh' => '在指导下学习',
+                    'description' => 'Structured lessons with your educator.',
+                    'description_zh' => '与老师一起的系统课程。',
+                ],
                 ['title' => 'Practise with Confidence', 'description' => 'Conversations and <b>exercises</b>.'],
             ],
         ]);
@@ -97,6 +103,8 @@ class ProgramCourseFlowTest extends TestCase
                 'Practise with Confidence', 'Conversations and &lt;b&gt;exercises&lt;/b&gt;.',
                 'Develop Your Skills', 'Continued practice and feedback.',
             ], false)
+            ->assertSee('data-en="Learn with Guidance" data-ar="تعلّم بإرشاد" data-zh="在指导下学习"', false)
+            ->assertSee('data-en="Structured lessons with your educator." data-ar="Structured lessons with your educator." data-zh="与老师一起的系统课程。"', false)
             ->assertDontSee('Other program action')
             ->assertDontSee('HTML fundamentals')
             ->getContent();
