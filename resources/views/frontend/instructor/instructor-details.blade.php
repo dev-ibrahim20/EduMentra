@@ -228,8 +228,9 @@
                                       data-zh="教学重点">
                                     Teaching Focus
                                 </span>
-                                <strong {{ $instructor->translatedListAttributes('teaching_focus') }}>
-                                    {{ implode(', ', $instructor->teaching_focus ?? []) }}
+                                @php($mainTeachingFocus = $instructor->translatedListItems('teaching_focus')[0] ?? null)
+                                <strong @if ($mainTeachingFocus) {{ \App\Models\Instructor::translationDataAttributes($mainTeachingFocus) }} @endif>
+                                    {{ $mainTeachingFocus['en'] ?? '' }}
                                 </strong>
                             </div>
                         </div>
@@ -258,6 +259,12 @@
                                 <i class="fas fa-check-circle" aria-hidden="true"></i>
                                 <span>{{ $instructor->experience }} years of teaching experience</span>
                             </li>
+                            @foreach ($instructor->translatedListItems('teaching_focus') as $teachingFocus)
+                                <li>
+                                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                    <span {{ \App\Models\Instructor::translationDataAttributes($teachingFocus) }}>{{ $teachingFocus['en'] }}</span>
+                                </li>
+                            @endforeach
                         </ul>
 
                     </div>

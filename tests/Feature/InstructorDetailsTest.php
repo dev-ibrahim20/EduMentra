@@ -69,6 +69,23 @@ class InstructorDetailsTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false);
     }
 
+    public function test_teaching_focus_shows_the_first_item_and_background_lists_every_item(): void
+    {
+        $instructor = $this->createInstructor([
+            'teaching_focus' => ['Conversation', 'Grammar', 'Exam preparation'],
+            'teaching_focus_ar' => ['المحادثة'],
+        ]);
+
+        $content = $this->get(route('frontend.instructor.show', ['instructor' => $instructor->slug]))
+            ->assertOk()
+            ->assertDontSee('Conversation, Grammar')
+            ->getContent();
+
+        $this->assertSame(2, substr_count($content, 'data-en="Conversation" data-ar="المحادثة" data-zh="Conversation"'));
+        $this->assertSame(1, substr_count($content, '>Grammar</span>'));
+        $this->assertSame(1, substr_count($content, '>Exam preparation</span>'));
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      */
