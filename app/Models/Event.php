@@ -58,6 +58,30 @@ class Event extends Model
         return $this->hasMany(EventRegistration::class);
     }
 
+    /**
+     * The event duration with its unit in each website language.
+     *
+     * @return array{en: string, ar: string, zh: string}
+     */
+    public function durationTranslations(): array
+    {
+        $duration = (float) $this->time;
+        $formattedDuration = rtrim(rtrim(number_format($duration, 2, '.', ''), '0'), '.');
+        $isHours = $this->duration_unit === 'hours';
+        $usesArabicPlural = $duration >= 3 && $duration <= 10 && floor($duration) === $duration;
+
+        return [
+            'en' => $formattedDuration.' '.Str::plural($isHours ? 'hour' : 'day', $duration === 1.0 ? 1 : 2),
+            'ar' => match (true) {
+                $duration === 1.0 => $isHours ? 'ساعة واحدة' : 'يوم واحد',
+                $duration === 2.0 => $isHours ? 'ساعتان' : 'يومان',
+                $usesArabicPlural => $formattedDuration.' '.($isHours ? 'ساعات' : 'أيام'),
+                default => $formattedDuration.' '.($isHours ? 'ساعة' : 'يوم'),
+            },
+            'zh' => $formattedDuration.' '.($isHours ? '小时' : '天'),
+        ];
+    }
+
     protected function casts(): array
     {
         return [

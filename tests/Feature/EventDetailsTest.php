@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Event;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class EventDetailsTest extends TestCase
@@ -37,6 +38,30 @@ class EventDetailsTest extends TestCase
             ->assertSee('Meet learners and practise conversation.')
             ->assertSee('15/01/2027')
             ->assertSee('Cairo');
+    }
+
+    #[DataProvider('eventDurations')]
+    public function test_event_duration_is_shown_in_every_website_language(float $time, string $unit, string $english, string $arabic, string $chinese): void
+    {
+        $this->withoutVite();
+        $event = $this->createEvent(['time' => $time, 'duration_unit' => $unit]);
+
+        $this->get(route('frontend.event-details', ['event' => $event->slug]))
+            ->assertOk()
+            ->assertSee("<strong data-en=\"{$english}\" data-ar=\"{$arabic}\" data-zh=\"{$chinese}\">{$english}</strong>", false);
+    }
+
+    /**
+     * @return array<string, array{float, string, string, string, string}>
+     */
+    public static function eventDurations(): array
+    {
+        return [
+            'one hour' => [1, 'hours', '1 hour', 'ساعة واحدة', '1 小时'],
+            'fraction of hours' => [1.5, 'hours', '1.5 hours', '1.5 ساعة', '1.5 小时'],
+            'two days' => [2, 'days', '2 days', 'يومان', '2 天'],
+            'several days' => [5, 'days', '5 days', '5 أيام', '5 天'],
+        ];
     }
 
     public function test_unknown_event_slug_returns_not_found(): void

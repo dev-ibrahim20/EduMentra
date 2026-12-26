@@ -396,10 +396,7 @@
                             <span data-en="Duration"
                                   data-ar="المدة"
                                   data-zh="时长">Duration</span>
-                            <strong>
-                                {{ rtrim(rtrim(number_format((float) $event->time, 2, '.', ''), '0'), '.') }}
-                                {{ $event->duration_unit === 'hours' ? 'ساعة' : 'يوم' }}
-                            </strong>
+                            <strong {{ \App\Models\Event::translationDataAttributes($event->durationTranslations()) }}>{{ $event->durationTranslations()['en'] }}</strong>
                         </div>
                     </div>
 
