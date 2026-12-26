@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesTranslations;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreOfferRequest extends FormRequest
 {
+    use ValidatesTranslations;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -23,6 +26,7 @@ class StoreOfferRequest extends FormRequest
     public function rules(): array
     {
         return [
+            ...$this->translationRules(['name' => 150]),
             'name' => ['required', 'string', 'max:150'],
             'count_student' => ['required', 'integer', 'min:1', 'max:2147483647'],
             'price' => ['required', 'numeric', 'gt:0', 'max:99999999.99'],
@@ -38,6 +42,7 @@ class StoreOfferRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            ...$this->translationAttributeNames(['name' => 'اسم العرض']),
             'name' => 'اسم العرض',
             'count_student' => 'عدد الطلاب',
             'price' => 'السعر قبل الخصم',

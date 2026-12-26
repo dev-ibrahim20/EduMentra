@@ -566,7 +566,7 @@ $coursePicture = $course->pictureUrl()
                         </span>
                     </div>
 
-                    <h3>{{ $offer->name }}</h3>
+                    <h3 {{ $offer->translationAttributes('name') }}>{{ $offer->name }}</h3>
 
                     <p class="course-offer-students">
                         <span data-en="Students" data-ar="عدد الطلاب" data-zh="学生人数">Students</span>:
@@ -833,17 +833,7 @@ $coursePicture = $course->pictureUrl()
                                 Select an offer
                             </option>
                             @foreach ($course->offers as $offer)
-                                @php
-                                    $offerOriginalPrice = number_format((float) $offer->price, 2);
-                                    $offerDiscountedPrice = number_format((float) $offer->price_after_discount, 2);
-                                    $offerDiscountPercentage = number_format($offer->discountPercentage(), 2);
-                                @endphp
-                                <option value="{{ $offer->id }}"
-                                        data-en="{{ $offer->name }} — {{ number_format($offer->count_student) }} students — ${{ $offerDiscountedPrice }} (was ${{ $offerOriginalPrice }}, {{ $offerDiscountPercentage }}% off)"
-                                        data-ar="{{ $offer->name }} — {{ number_format($offer->count_student) }} طلاب — بعد الخصم ${{ $offerDiscountedPrice }} بدلًا من ${{ $offerOriginalPrice }}، خصم {{ $offerDiscountPercentage }}%"
-                                        data-zh="{{ $offer->name }} — {{ number_format($offer->count_student) }} 名学生 — 折后 ${{ $offerDiscountedPrice }}，原价 ${{ $offerOriginalPrice }}，优惠 {{ $offerDiscountPercentage }}%">
-                                    {{ $offer->name }} — {{ number_format($offer->count_student) }} students — ${{ $offerDiscountedPrice }} ({{ $offerDiscountPercentage }}% OFF)
-                                </option>
+                                <option value="{{ $offer->id }}" {{ \App\Models\Offer::translationDataAttributes($offer->optionLabelTranslations()) }}>{{ $offer->optionLabelTranslations()['en'] }}</option>
                             @endforeach
                         @endif
                     </select>

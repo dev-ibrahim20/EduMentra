@@ -84,6 +84,48 @@ class OfferManagementTest extends TestCase
             ->assertSee('30.00');
     }
 
+    public function test_admin_can_save_and_edit_the_offer_name_in_every_language(): void
+    {
+        $admin = $this->createAdmin();
+        $course = $this->createCourse('Arabic Basics', 10);
+
+        $this->actingAs($admin)
+            ->post(route('admin.offers.store'), $this->formData([$course->id], [
+                'name_ar' => 'عرض الصيف',
+                'name_zh' => '夏季优惠',
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $offer = Offer::query()->firstOrFail();
+        $this->assertSame(['en' => 'Summer course offer', 'ar' => 'عرض الصيف', 'zh' => '夏季优惠'], $offer->translations('name'));
+
+        $this->actingAs($admin)
+            ->get(route('admin.offers.edit', $offer))
+            ->assertOk()
+            ->assertSee('name="name_ar" type="text" value="عرض الصيف"', false)
+            ->assertSee('name="name_zh" type="text" value="夏季优惠"', false);
+
+        $this->actingAs($admin)
+            ->put(route('admin.offers.update', $offer), $this->formData([$course->id], ['name_ar' => 'عرض الشتاء', 'name_zh' => '']))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(
+            ['en' => 'Summer course offer', 'ar' => 'عرض الشتاء', 'zh' => 'Summer course offer'],
+            $offer->fresh()->translations('name'),
+        );
+    }
+
+    public function test_offer_name_translation_cannot_exceed_its_maximum_length(): void
+    {
+        $course = $this->createCourse('Arabic Basics', 10);
+
+        $this->actingAs($this->createAdmin())
+            ->post(route('admin.offers.store'), $this->formData([$course->id], ['name_ar' => str_repeat('ع', 151)]))
+            ->assertSessionHasErrors('name_ar');
+
+        $this->assertDatabaseCount('offers', 0);
+    }
+
     public function test_offer_rejects_courses_that_are_not_measured_in_hours(): void
     {
         $daysCourse = $this->createCourse('Days course', 2, 'days');

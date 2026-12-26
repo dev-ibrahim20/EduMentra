@@ -37,7 +37,7 @@ class OfferController extends Controller
     public function store(StoreOfferRequest $request): RedirectResponse
     {
         DB::transaction(function () use ($request): void {
-            $offer = Offer::create($request->safe()->only([
+            $offer = Offer::create($request->safe()->only([...Offer::translationColumns(),
                 'name',
                 'count_student',
                 'price',
@@ -66,7 +66,7 @@ class OfferController extends Controller
     public function update(UpdateOfferRequest $request, Offer $offer): RedirectResponse
     {
         DB::transaction(function () use ($request, $offer): void {
-            $offer->update($request->safe()->only([
+            $offer->update($request->safe()->only([...Offer::translationColumns(),
                 'name',
                 'count_student',
                 'price',

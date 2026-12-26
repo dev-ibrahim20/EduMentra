@@ -42,7 +42,8 @@
         <div class="program-form-grid">
             <div class="program-field program-field-full">
                 <label for="name">اسم العرض <span aria-hidden="true">*</span></label>
-                <input id="name" name="name" type="text" maxlength="150" value="{{ old('name', $offer->name) }}" required>
+                <input id="name" name="name" type="text" maxlength="150" value="{{ old('name', $offer->name) }}" required aria-describedby="name-hint">
+                <small id="name-hint">اكتبه بالإنجليزية، وأضف الاسم بالعربية والصينية في آخر النموذج.</small>
                 @error('name')<span class="program-field-error">{{ $message }}</span>@enderror
             </div>
 
@@ -84,6 +85,10 @@
                 <small>قيمة الخصم = ((السعر قبل الخصم − السعر بعد الخصم) ÷ السعر قبل الخصم) × 100. سعر الساعة لكل كورس = السعر بعد الخصم ÷ عدد ساعات الكورس.</small>
             </div>
         </div>
+
+        @include('admin.partials.translation-fields', ['model' => $offer, 'fields' => [
+            ['name' => 'name', 'label' => 'اسم العرض', 'max' => 150],
+        ]])
 
         <div class="program-form-actions">
             <a class="program-button program-button-secondary" href="{{ route('admin.offers.index') }}">إلغاء</a>

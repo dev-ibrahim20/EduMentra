@@ -480,6 +480,25 @@ class ProgramCourseFlowTest extends TestCase
             ->assertDontSee('Other course offer');
     }
 
+    public function test_course_details_shows_the_offer_name_in_every_website_language(): void
+    {
+        $course = $this->createCourse($this->createProgram());
+        $course->offers()->attach(Offer::create([
+            'name' => 'Summer offer',
+            'name_ar' => 'عرض الصيف',
+            'name_zh' => '夏季优惠',
+            'count_student' => 4,
+            'price' => 1000,
+            'price_after_discount' => 800,
+        ]));
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSee('<h3 data-en="Summer offer" data-ar="عرض الصيف" data-zh="夏季优惠">Summer offer</h3>', false)
+            ->assertSee('data-ar="عرض الصيف — 4 طلاب — بعد الخصم $800.00 بدلًا من $1,000.00، خصم 20.00%"', false)
+            ->assertSee('data-zh="夏季优惠 — 4 名学生 — 折后 $800.00，原价 $1,000.00，优惠 20.00%"', false);
+    }
+
     public function test_course_details_shows_an_empty_message_when_no_offers_are_linked(): void
     {
         $course = $this->createCourse($this->createProgram());

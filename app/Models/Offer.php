@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Database\Factories\OfferFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,16 @@ class Offer extends Model
 {
     /** @use HasFactory<OfferFactory> */
     use HasFactory;
+
+    use HasTranslations;
+
+    /**
+     * @return list<string>
+     */
+    public static function translatableAttributes(): array
+    {
+        return ['name'];
+    }
 
     /**
      * @return array<string, string>
@@ -29,6 +40,26 @@ class Offer extends Model
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(ProgramDetail::class, 'offer_program_detail');
+    }
+
+    /**
+     * The choice shown for the offer in the application form, in each website language.
+     *
+     * @return array{en: string, ar: string, zh: string}
+     */
+    public function optionLabelTranslations(): array
+    {
+        $names = $this->translations('name');
+        $students = number_format($this->count_student);
+        $originalPrice = number_format((float) $this->price, 2);
+        $discountedPrice = number_format((float) $this->price_after_discount, 2);
+        $discount = number_format($this->discountPercentage(), 2);
+
+        return [
+            'en' => "{$names['en']} — {$students} students — \${$discountedPrice} (was \${$originalPrice}, {$discount}% off)",
+            'ar' => "{$names['ar']} — {$students} طلاب — بعد الخصم \${$discountedPrice} بدلًا من \${$originalPrice}، خصم {$discount}%",
+            'zh' => "{$names['zh']} — {$students} 名学生 — 折后 \${$discountedPrice}，原价 \${$originalPrice}，优惠 {$discount}%",
+        ];
     }
 
     public function discountPercentage(): float
