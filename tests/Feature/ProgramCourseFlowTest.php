@@ -9,6 +9,7 @@ use App\Models\Program;
 use App\Models\ProgramDetail;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ProgramCourseFlowTest extends TestCase
@@ -351,6 +352,37 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee('CSS layouts')
             ->assertSee('5 ساعات')
             ->assertSee(route('frontend.course.apply', ['course' => $course->id]), false);
+    }
+
+    #[DataProvider('courseDurations')]
+    public function test_course_duration_is_shown_in_every_website_language(float $duration, string $unit, string $english, string $arabic, string $chinese): void
+    {
+        $course = $this->createCourse($this->createProgram(), [
+            'programming_duration' => $duration,
+            'duration_unit' => $unit,
+        ]);
+        $attributes = "data-en=\"{$english}\" data-ar=\"{$arabic}\" data-zh=\"{$chinese}\">{$english}</";
+
+        foreach ([
+            route('home'),
+            route('frontend.courses'),
+            route('frontend.course.show', ['course' => $course->id]),
+        ] as $url) {
+            $this->get($url)->assertOk()->assertSee($attributes, false);
+        }
+    }
+
+    /**
+     * @return array<string, array{float, string, string, string, string}>
+     */
+    public static function courseDurations(): array
+    {
+        return [
+            'one hour' => [1, 'hours', '1 hour', 'ساعة واحدة', '1 小时'],
+            'many hours' => [40, 'hours', '40 hours', '40 ساعة', '40 小时'],
+            'several days' => [5, 'days', '5 days', '5 أيام', '5 天'],
+            'two months' => [2, 'months', '2 months', 'شهران', '2 个月'],
+        ];
     }
 
     public function test_course_details_shows_all_and_only_its_linked_offers(): void

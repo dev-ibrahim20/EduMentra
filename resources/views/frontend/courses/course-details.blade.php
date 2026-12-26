@@ -681,7 +681,7 @@ $coursePicture = $course->program->pictureUrl()
                         </span>
                         <div>
                             <small data-en="Course Duration" data-ar="مدة الدورة" data-zh="课程时长">Course Duration</small>
-                            <strong>{{ $course->durationLabel() }}</strong>
+                            <strong {{ \App\Models\ProgramDetail::translationDataAttributes($course->durationTranslations()) }}>{{ $course->durationTranslations()['en'] }}</strong>
                         </div>
                     </div>
 

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'program_id',
@@ -99,6 +100,28 @@ class ProgramDetail extends Model
     public function priceLabel(): string
     {
         return rtrim(rtrim(number_format((float) $this->course_price, 2, '.', ''), '0'), '.');
+    }
+
+    /**
+     * The course duration with its unit in each website language.
+     *
+     * @return array{en: string, ar: string, zh: string}
+     */
+    public function durationTranslations(): array
+    {
+        $duration = (float) $this->programming_duration;
+        $formattedDuration = rtrim(rtrim(number_format($duration, 2, '.', ''), '0'), '.');
+        [$englishUnit, $chineseUnit] = match ($this->duration_unit) {
+            'hours' => ['hour', '小时'],
+            'days' => ['day', '天'],
+            'months' => ['month', '个月'],
+        };
+
+        return [
+            'en' => $formattedDuration.' '.Str::plural($englishUnit, $duration === 1.0 ? 1 : 2),
+            'ar' => $this->durationLabel(),
+            'zh' => $formattedDuration.' '.$chineseUnit,
+        ];
     }
 
     public function durationLabel(): string

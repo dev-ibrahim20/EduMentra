@@ -322,7 +322,7 @@
                   <p {{ $course->translationAttributes('second_description', 140) }}>{{ \Illuminate\Support\Str::limit($course->second_description, 140) }}</p>
                   <span class="course-learning-mode" style="flex-wrap: wrap; gap: 6px 14px; white-space: normal; margin-left: 0;">
                     <span><i class="fas fa-user-tie" aria-hidden="true"></i> <span {{ $course->translationAttributes('course_instructor') }}>{{ $course->course_instructor }}</span></span>
-                    <span><i class="far fa-clock" aria-hidden="true"></i> {{ $course->durationLabel() }}</span>
+                    <span><i class="far fa-clock" aria-hidden="true"></i> <span {{ \App\Models\ProgramDetail::translationDataAttributes($course->durationTranslations()) }}>{{ $course->durationTranslations()['en'] }}</span></span>
                     <span><i class="fas fa-tag" aria-hidden="true"></i> ${{ $course->priceLabel() }}</span>
                   </span>
                   <a href="{{ route('frontend.course.show', ['course' => $course->id]) }}" class="course-card-link">

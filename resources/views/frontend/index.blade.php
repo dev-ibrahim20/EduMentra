@@ -765,7 +765,7 @@
 
                                 <span>
                                     <i class="fas fa-clock"></i>
-                                    {{ $course->durationLabel() }}
+                                    <span {{ \App\Models\ProgramDetail::translationDataAttributes($course->durationTranslations()) }}>{{ $course->durationTranslations()['en'] }}</span>
                                 </span>
 
                                 <span>
