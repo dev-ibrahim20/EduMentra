@@ -11,6 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProgramDetailController extends Controller
 {
@@ -66,7 +67,7 @@ class ProgramDetailController extends Controller
 
     public function store(StoreProgramDetailRequest $request): RedirectResponse
     {
-        $course = ProgramDetail::create($request->safe()->only([...ProgramDetail::translationColumns(),
+        $attributes = $request->safe()->only([...ProgramDetail::translationColumns(),
             'program_id',
             'course_name',
             'programming_duration',
@@ -76,7 +77,13 @@ class ProgramDetailController extends Controller
             'course_price',
             'second_description',
             'features',
-        ]));
+        ]);
+
+        if ($request->hasFile('picture')) {
+            $attributes['picture'] = $request->file('picture')->store('courses', 'public');
+        }
+
+        $course = ProgramDetail::create($attributes);
 
         return redirect()
             ->route('admin.courses.index', ['program_id' => $course->program_id])
@@ -112,7 +119,17 @@ class ProgramDetailController extends Controller
                 ->withInput();
         }
 
+        $previousPicture = $programDetail->picture;
+
+        if ($request->hasFile('picture')) {
+            $attributes['picture'] = $request->file('picture')->store('courses', 'public');
+        }
+
         $programDetail->update($attributes);
+
+        if ($previousPicture !== null && $programDetail->picture !== $previousPicture) {
+            Storage::disk('public')->delete($previousPicture);
+        }
 
         return redirect()
             ->route('admin.courses.index', ['program_id' => $programDetail->program_id])
@@ -136,6 +153,10 @@ class ProgramDetailController extends Controller
         }
 
         $programDetail->delete();
+
+        if ($programDetail->picture !== null) {
+            Storage::disk('public')->delete($programDetail->picture);
+        }
 
         return redirect()
             ->route('admin.courses.index', ['program_id' => $programId])

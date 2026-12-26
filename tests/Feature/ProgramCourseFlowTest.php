@@ -414,6 +414,27 @@ class ProgramCourseFlowTest extends TestCase
         ];
     }
 
+    public function test_course_pages_show_the_course_picture_or_fall_back_to_the_program_picture(): void
+    {
+        $program = $this->createProgram(['name' => 'On-site Learning', 'picture' => ['programs/main.jpg']]);
+        $course = $this->createCourse($program, ['picture' => 'courses/own.jpg']);
+        $courseWithoutPicture = $this->createCourse($program);
+
+        foreach ([route('home'), route('frontend.program.courses', ['program' => $program->id])] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('src="'.asset('storage/courses/own.jpg').'"', false)
+                ->assertSee('src="'.asset('storage/programs/main.jpg').'"', false);
+        }
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSee('src="'.asset('storage/courses/own.jpg').'"', false);
+        $this->get(route('frontend.course.show', ['course' => $courseWithoutPicture->id]))
+            ->assertOk()
+            ->assertSee('src="'.asset('storage/programs/main.jpg').'"', false);
+    }
+
     public function test_course_details_shows_all_and_only_its_linked_offers(): void
     {
         $course = $this->createCourse($this->createProgram(), ['programming_duration' => 5]);

@@ -32,7 +32,7 @@
       content="{{ route('frontend.course.show', ['course' => $course->id]) }}">
 
 <meta property="og:image"
-      content="{{ $course->program->pictureUrl() ?? asset('images/logo.png') }}">
+      content="{{ $course->pictureUrl() ?? asset('images/logo.png') }}">
 
 <meta property="og:image:alt"
       content="{{ $course->course_instructor }}">
@@ -50,7 +50,7 @@
       content="{{ \Illuminate\Support\Str::limit($course->second_description, 160) }}">
 
 <meta name="twitter:image"
-      content="{{ $course->program->pictureUrl() ?? Vite::asset('resources/images/program-1.jpg') }}">
+      content="{{ $course->pictureUrl() ?? Vite::asset('resources/images/program-1.jpg') }}">
 
 
 
@@ -104,7 +104,7 @@
 
 
 @php
-$coursePicture = $course->program->pictureUrl()
+$coursePicture = $course->pictureUrl()
     ?? Vite::asset('resources/images/program-1.jpg');
 @endphp
 <section class="course-details-section" id="courseDetails">

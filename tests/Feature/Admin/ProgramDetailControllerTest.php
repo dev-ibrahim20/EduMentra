@@ -5,6 +5,8 @@ namespace Tests\Feature\Admin;
 use App\Models\Program;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProgramDetailControllerTest extends TestCase
@@ -279,6 +281,87 @@ class ProgramDetailControllerTest extends TestCase
             ->assertSee('كورس الفوتوشوب');
 
         $this->assertSame('برنامج التصميم', $unnamedCourse->displayName());
+    }
+
+    public function test_admin_can_create_a_course_with_a_picture(): void
+    {
+        Storage::fake('public');
+        $program = $this->createProgram();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.courses.store'), $this->courseAttributes([
+                'program_id' => $program->id,
+                'picture' => UploadedFile::fake()->image('course.jpg', 600, 400),
+            ]))
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.courses.index', ['program_id' => $program->id]));
+
+        $picture = $program->programDetails()->firstOrFail()->picture;
+
+        $this->assertStringStartsWith('courses/', $picture);
+        Storage::disk('public')->assertExists($picture);
+    }
+
+    public function test_new_course_picture_replaces_the_old_file(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('courses/old.jpg', 'old');
+        $course = $this->createProgram()->programDetails()->create($this->courseAttributes(['picture' => 'courses/old.jpg']));
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.courses.update', $course), $this->courseAttributes([
+                'program_id' => $course->program_id,
+                'picture' => UploadedFile::fake()->image('new.png', 600, 400),
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $newPicture = $course->fresh()->picture;
+
+        $this->assertNotSame('courses/old.jpg', $newPicture);
+        Storage::disk('public')->assertExists($newPicture);
+        Storage::disk('public')->assertMissing('courses/old.jpg');
+    }
+
+    public function test_course_keeps_its_picture_when_updated_without_a_new_one(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('courses/current.jpg', 'current');
+        $course = $this->createProgram()->programDetails()->create($this->courseAttributes(['picture' => 'courses/current.jpg']));
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.courses.update', $course), $this->courseAttributes(['program_id' => $course->program_id]))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('courses/current.jpg', $course->fresh()->picture);
+        Storage::disk('public')->assertExists('courses/current.jpg');
+    }
+
+    public function test_course_picture_must_be_an_image(): void
+    {
+        Storage::fake('public');
+        $program = $this->createProgram();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.courses.store'), $this->courseAttributes([
+                'program_id' => $program->id,
+                'picture' => UploadedFile::fake()->create('course.pdf', 20, 'application/pdf'),
+            ]))
+            ->assertSessionHasErrors('picture');
+
+        $this->assertDatabaseCount('programs_details', 0);
+    }
+
+    public function test_deleting_a_course_deletes_its_picture(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('courses/old.jpg', 'old');
+        $course = $this->createProgram()->programDetails()->create($this->courseAttributes(['picture' => 'courses/old.jpg']));
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('admin.courses.destroy', $course));
+
+        $this->assertModelMissing($course);
+        Storage::disk('public')->assertMissing('courses/old.jpg');
     }
 
     /**

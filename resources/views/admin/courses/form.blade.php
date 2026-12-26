@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    <form class="panel program-form" method="POST" action="{{ $programDetail->exists ? route('admin.courses.update', $programDetail) : route('admin.courses.store') }}">
+    <form class="panel program-form" method="POST" action="{{ $programDetail->exists ? route('admin.courses.update', $programDetail) : route('admin.courses.store') }}" enctype="multipart/form-data">
         @csrf
         @if ($programDetail->exists)
             @method('PUT')
@@ -50,6 +50,15 @@
                 <input id="course_name" name="course_name" type="text" maxlength="150" value="{{ old('course_name', $programDetail->course_name) }}" placeholder="مثال: أساسيات تصميم واجهات المستخدم" aria-describedby="course-name-hint">
                 <small id="course-name-hint">اختياري. لو تركته فارغًا سيظهر اسم البرنامج مكانه.</small>
                 @error('course_name')<span class="program-field-error">{{ $message }}</span>@enderror
+            </div>
+            <div class="program-field program-field-full">
+                <label for="picture">صورة الكورس</label>
+                <input id="picture" name="picture" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="picture-hint" data-program-picture>
+                <small id="picture-hint">اختيارية. لو تركتها فارغة ستظهر صورة البرنامج مكانها. JPG أو PNG أو WEBP، وبحجم لا يتجاوز 4 ميجابايت.</small>
+                @error('picture')<span class="program-field-error">{{ $message }}</span>@enderror
+                <div class="program-picture-preview-wrap">
+                    <img class="program-picture-preview" src="{{ $programDetail->picture ? $programDetail->pictureUrl() : '' }}" alt="صورة الكورس" @if (! $programDetail->picture) hidden @endif>
+                </div>
             </div>
             <div class="program-field">
                 <label for="programming_duration">مدة الكورس <span aria-hidden="true">*</span></label>
@@ -120,4 +129,6 @@
         </div>
     </form>
 </div>
+
+@include('admin.partials.picture-preview-script')
 @endsection

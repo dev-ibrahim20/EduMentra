@@ -311,8 +311,8 @@
             @foreach ($courses as $course)
               <div class="course-card" data-category="language">
                 <div class="course-card-image">
-                  <img src="{{ $course->program?->pictureUrl() ?? Vite::asset('resources/images/program-1.jpg') }}"
-                     alt="{{ $course->program?->name ?? 'Arabic course' }}">
+                  <img src="{{ $course->pictureUrl() ?? Vite::asset('resources/images/program-1.jpg') }}"
+                     alt="{{ $course->displayName() }}">
                   <span class="course-card-category" {{ $course->program->translationAttributes('tag') }}>{{ $course->program->tag }}</span>
                   <div class="course-card-overlay"></div>
                 </div>

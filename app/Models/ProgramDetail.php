@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
 #[Fillable([
     'program_id',
     'course_name',
+    'picture',
     'programming_duration',
     'duration_unit',
     'number_of_levels',
@@ -67,6 +68,14 @@ class ProgramDetail extends Model
     public function offers(): BelongsToMany
     {
         return $this->belongsToMany(Offer::class, 'offer_program_detail');
+    }
+
+    /**
+     * The public URL of the course's own picture, or its program's main picture when it has none.
+     */
+    public function pictureUrl(): ?string
+    {
+        return filled($this->picture) ? asset('storage/'.$this->picture) : $this->program?->pictureUrl();
     }
 
     /**

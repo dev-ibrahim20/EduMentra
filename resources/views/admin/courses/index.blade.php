@@ -81,9 +81,12 @@
                         @foreach ($courses as $course)
                             <tr>
                                 <td data-label="الكورس">
-                                    <div class="course-identity">
-                                        <strong>{{ $course->displayName() }}</strong>
-                                        <small>{{ \Illuminate\Support\Str::limit($course->second_description, 90) }}</small>
+                                    <div class="program-identity">
+                                        <img src="{{ $course->pictureUrl() }}" alt="" loading="lazy">
+                                        <div class="course-identity">
+                                            <strong>{{ $course->displayName() }}</strong>
+                                            <small>{{ \Illuminate\Support\Str::limit($course->second_description, 90) }}</small>
+                                        </div>
                                     </div>
                                 </td>
                                 <td data-label="البرنامج">

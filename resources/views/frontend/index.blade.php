@@ -739,7 +739,7 @@
                 <div class="col-lg-6 col-md-6">
                     <div class="learning-path-card">
                         <div class="learning-path-image">
-                            <img src="{{ $course->program->pictureUrl() ?? Vite::asset('resources/images/path-1.jpg') }}"
+                            <img src="{{ $course->pictureUrl() ?? Vite::asset('resources/images/path-1.jpg') }}"
                                  alt="{{ $course->displayName() }}">
 
                             <span class="learning-path-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
