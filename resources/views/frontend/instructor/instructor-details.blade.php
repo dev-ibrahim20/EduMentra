@@ -205,14 +205,7 @@
                                       data-zh="教学形式">
                                     Teaching Format
                                 </span>
-                                <strong>
-                                    {{ match ($instructor->teacher_format) {
-                                        'online' => 'أونلاين',
-                                        'in_person' => 'حضوري',
-                                        'hybrid' => 'هجين',
-                                        default => $instructor->teacher_format,
-                                    } }}
-                                </strong>
+                                <strong {{ \App\Models\Instructor::translationDataAttributes($instructor->teacherFormatTranslations()) }}>{{ $instructor->teacherFormatTranslations()['en'] }}</strong>
                             </div>
                         </div>
 
@@ -257,7 +250,7 @@
                         <ul>
                             <li>
                                 <i class="fas fa-check-circle" aria-hidden="true"></i>
-                                <span>{{ $instructor->experience }} years of teaching experience</span>
+                                <span {{ \App\Models\Instructor::translationDataAttributes($instructor->experienceTranslations()) }}>{{ $instructor->experienceTranslations()['en'] }}</span>
                             </li>
                             @foreach ($instructor->translatedListItems('teaching_focus') as $teachingFocus)
                                 <li>
@@ -311,7 +304,9 @@
                                     </div>
                                 </button>
                             @empty
-                                <p>No certificates have been added yet.</p>
+                                <p data-en="No certificates have been added yet."
+                                   data-ar="لم تتم إضافة شهادات بعد."
+                                   data-zh="暂未添加证书。">No certificates have been added yet.</p>
                             @endforelse
 
 

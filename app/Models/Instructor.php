@@ -59,6 +59,43 @@ class Instructor extends Model
         });
     }
 
+    /**
+     * The teaching format in each website language.
+     *
+     * @return array{en: string, ar: string, zh: string}
+     */
+    public function teacherFormatTranslations(): array
+    {
+        return match ($this->teacher_format) {
+            'online' => ['en' => 'Online', 'ar' => 'أونلاين', 'zh' => '线上'],
+            'in_person' => ['en' => 'In person', 'ar' => 'حضوري', 'zh' => '线下'],
+            'hybrid' => ['en' => 'Hybrid', 'ar' => 'هجين', 'zh' => '线上线下结合'],
+            default => array_fill_keys(['en', 'ar', 'zh'], (string) $this->teacher_format),
+        };
+    }
+
+    /**
+     * The years of teaching experience in each website language.
+     *
+     * @return array{en: string, ar: string, zh: string}
+     */
+    public function experienceTranslations(): array
+    {
+        $years = (int) $this->experience;
+        $arabicYears = match (true) {
+            $years === 1 => 'سنة واحدة',
+            $years === 2 => 'سنتين',
+            $years >= 3 && $years <= 10 => "{$years} سنوات",
+            default => "{$years} سنة",
+        };
+
+        return [
+            'en' => $years.' '.Str::plural('year', $years).' of teaching experience',
+            'ar' => "خبرة {$arabicYears} في التدريس",
+            'zh' => "{$years} 年教学经验",
+        ];
+    }
+
     protected function casts(): array
     {
         return [

@@ -1334,7 +1334,9 @@ ${registrationData.notes}
         certificateCards.forEach(card => {
             card.addEventListener("click", () => {
                 const image = card.dataset.certificate;
-                const title = card.dataset.title;
+                const title =
+                    card.querySelector(".certificate-info h5")?.textContent.trim() ||
+                    card.dataset.title;
 
                 if (!image) return;
 

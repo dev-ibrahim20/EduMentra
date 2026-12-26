@@ -215,7 +215,9 @@
                     <h3 {{ $instructor->translationAttributes('name') }}>{{ $instructor->name }}</h3>
                     <p {{ $instructor->translationAttributes('description') }}>{{ $instructor->description }}</p>
                     <a href="{{ route('frontend.instructor.show', ['instructor' => $instructor->slug]) }}" class="instructor-discover-btn">
-                      <span>اكتشف المزيد</span>
+                      <span data-en="Discover More"
+                            data-ar="اكتشف المزيد"
+                            data-zh="了解更多">Discover More</span>
                       <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
                   </div>
