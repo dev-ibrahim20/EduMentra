@@ -76,6 +76,8 @@ class OfferManagementTest extends TestCase
         $this->assertSame(25.0, $offer->discountPercentage());
         $this->assertSame(90.0, $offer->hourlyPriceFor($tenHourCourse));
         $this->assertSame(30.0, $offer->hourlyPriceFor($thirtyHourCourse));
+        $this->assertSame(120.0, $offer->originalHourlyPriceFor($tenHourCourse));
+        $this->assertSame(40.0, $offer->originalHourlyPriceFor($thirtyHourCourse));
 
         $this->get(route('admin.offers.index'))
             ->assertOk()

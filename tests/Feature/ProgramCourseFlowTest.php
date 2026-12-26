@@ -472,7 +472,7 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee('<strong>4</strong>', false)
             ->assertSee('5 hours')
             ->assertSee('data-zh="5 小时"', false)
-            ->assertSee('$160.00')
+            ->assertSeeInOrder(['<strong>$800.00</strong>', '<del>$1,000.00</del>', '<strong>$160.00</strong>', '<del>$200.00</del>'], false)
             ->assertSee('name="offer_id"', false)
             ->assertSee('Summer offer — 4 students — $800.00')
             ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)

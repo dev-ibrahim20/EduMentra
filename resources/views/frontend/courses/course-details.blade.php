@@ -591,7 +591,8 @@ $coursePicture = $course->pictureUrl()
                         @if ($hourlyPrice !== null)
                             <span>
                                 <span data-en="Hourly price" data-ar="سعر الساعة" data-zh="每小时价格">Hourly price</span>:
-                                ${{ number_format($hourlyPrice, 2) }}
+                                <strong>${{ number_format($hourlyPrice, 2) }}</strong>
+                                <del>${{ number_format($offer->originalHourlyPriceFor($course), 2) }}</del>
                             </span>
                         @endif
                     </div>

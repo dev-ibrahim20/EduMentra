@@ -73,7 +73,23 @@ class Offer extends Model
         return (($price - (float) $this->price_after_discount) / $price) * 100;
     }
 
+    /**
+     * The price of one course hour after the discount, or null when the course is not measured in hours.
+     */
     public function hourlyPriceFor(ProgramDetail $course): ?float
+    {
+        return $this->pricePerHour((float) $this->price_after_discount, $course);
+    }
+
+    /**
+     * The price of one course hour before the discount, or null when the course is not measured in hours.
+     */
+    public function originalHourlyPriceFor(ProgramDetail $course): ?float
+    {
+        return $this->pricePerHour((float) $this->price, $course);
+    }
+
+    private function pricePerHour(float $price, ProgramDetail $course): ?float
     {
         $hours = (float) $course->programming_duration;
 
@@ -81,6 +97,6 @@ class Offer extends Model
             return null;
         }
 
-        return (float) $this->price_after_discount / $hours;
+        return $price / $hours;
     }
 }

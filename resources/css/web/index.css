@@ -17542,8 +17542,9 @@ html[lang="ar"] .about-btn {
 
 .pricing-price {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 10px;
+    gap: 2px 10px;
     margin-bottom: 15px;
 }
 
@@ -17554,8 +17555,8 @@ html[lang="ar"] .about-btn {
 }
 
 .pricing-price del {
-    color: #A0A8A3;
-    font-size: 13px;
+    color: #7A857F;
+    font-size: 15px;
 }
 
 .pricing-details {
@@ -17567,6 +17568,15 @@ html[lang="ar"] .about-btn {
     border-bottom: 1px solid rgba(6, 55, 47, .1);
     color: #68756F;
     font-size: 11px;
+}
+
+.pricing-details strong {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.pricing-details del {
+    color: #7A857F;
 }
 
 .pricing-saving {
