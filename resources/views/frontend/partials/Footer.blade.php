@@ -20,7 +20,7 @@
                            aria-label="{{ $socialMediaLink->platform }}"
                            target="_blank"
                            rel="noopener noreferrer">
-                            <i class="fas fa-link"></i>
+                            <i class="{{ $socialMediaLink->iconClass() }}" aria-hidden="true"></i>
                         </a>
                     @endforeach
                 </div>
