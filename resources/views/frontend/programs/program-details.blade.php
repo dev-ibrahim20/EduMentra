@@ -270,13 +270,13 @@
                 </div>
                  @endif
 
-                 <a href="{{ route('frontend.courses') }}"
+                 <a href="{{ route('frontend.program.courses', ['program' => $program->id]) }}"
                    class="onsite-lesson-btn">
 
-                    <span data-en="Explore On-site Arabic Courses"
-                          data-ar="استكشف دورات اللغة العربية الحضورية"
-                          data-zh="探索阿拉伯语面授课程">
-                        Explore On-site Arabic Courses
+                    <span data-en="Explore Program Courses"
+                          data-ar="استكشف دورات البرنامج"
+                          data-zh="探索课程">
+                        Explore Program Courses
                     </span>
 
                     <i class="fas fa-arrow-up-right-from-square"

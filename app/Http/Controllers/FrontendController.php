@@ -32,14 +32,6 @@ class FrontendController extends Controller
         ]);
     }
 
-    public function courses(): View
-    {
-        return view('frontend.courses.courses', [
-            'courses' => ProgramDetail::query()->with('program')->latest()->get(),
-            'program' => null,
-        ]);
-    }
-
     public function blogs(): View
     {
         return view('frontend.blogs.blogs', [

@@ -130,7 +130,7 @@ class ExampleTest extends TestCase
             'experience' => 5,
         ]);
 
-        $this->get(route('frontend.courses'))
+        $this->get(route('frontend.program.courses', ['program' => $program->getKey()]))
             ->assertOk()
             ->assertSee('Modern Arabic')
             ->assertSee('42 Test Street, Cairo');

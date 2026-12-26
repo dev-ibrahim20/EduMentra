@@ -18,12 +18,12 @@ Route::middleware(TrackVisit::class)->group(function (): void {
     Route::get('/blogs/{blog}', [FrontendController::class, 'blogPost'])
         ->whereNumber('blog')
         ->name('frontend.blogs.show');
-    Route::get('/courses', [FrontendController::class, 'courses'])->name('frontend.courses');
+    Route::redirect('/courses', '/#programs')->name('frontend.courses');
     Route::get('/courses/{course}', [FrontendController::class, 'courseDetails'])->name('frontend.course.show');
     Route::post('/courses/{course}/apply', [FrontendController::class, 'storeCourseApplication'])->name('frontend.course.apply');
     Route::get('/programs/{program}', [FrontendController::class, 'programDetails'])->whereNumber('program')->name('frontend.program.show');
     Route::get('/programs/{program}/courses', [FrontendController::class, 'programCourses'])->whereNumber('program')->name('frontend.program.courses');
-    Route::redirect('/course-details', '/courses')->name('frontend.course-details');
+    Route::redirect('/course-details', '/#programs')->name('frontend.course-details');
     Route::get('/events', [FrontendController::class, 'events'])->name('frontend.events');
     Route::redirect('/event-details', '/events');
     Route::get('/instructors', [FrontendController::class, 'instructors'])->name('frontend.instructors');

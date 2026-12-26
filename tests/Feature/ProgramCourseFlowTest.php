@@ -34,6 +34,17 @@ class ProgramCourseFlowTest extends TestCase
             ->assertSee(route('frontend.program.courses', ['program' => $program->id]), false);
     }
 
+    public function test_program_page_course_links_open_only_that_programs_courses(): void
+    {
+        $program = $this->createProgram();
+        $this->createCourse($program);
+
+        $content = $this->get(route('frontend.program.show', ['program' => $program->id]))->assertOk()->getContent();
+
+        $this->assertSame(2, substr_count($content, 'href="'.route('frontend.program.courses', ['program' => $program->id]).'"'));
+        $this->assertStringNotContainsString('href="'.route('frontend.courses').'"', $content);
+    }
+
     public function test_program_page_outputs_each_language_and_falls_back_to_english(): void
     {
         $program = $this->createProgram([
@@ -279,7 +290,6 @@ class ProgramCourseFlowTest extends TestCase
             route('home'),
             route('frontend.about'),
             route('frontend.contact'),
-            route('frontend.courses'),
             route('frontend.course.show', ['course' => $course->id]),
             route('frontend.program.show', ['program' => $course->program_id]),
             route('frontend.program.courses', ['program' => $course->program_id]),
@@ -300,6 +310,12 @@ class ProgramCourseFlowTest extends TestCase
         $this->get('/programs/online')->assertRedirect('/#programs');
         $this->get('/programs/on-site')->assertRedirect('/#programs');
         $this->get('/programs/teachers')->assertRedirect('/#programs');
+    }
+
+    public function test_courses_url_without_a_program_redirects_to_the_home_programs_section(): void
+    {
+        $this->get('/courses')->assertRedirect('/#programs');
+        $this->get('/course-details')->assertRedirect('/#programs');
     }
 
     public function test_home_page_whatsapp_and_phone_links_use_site_settings(): void
@@ -332,7 +348,7 @@ class ProgramCourseFlowTest extends TestCase
     {
         $course = $this->createCourse($this->createProgram());
 
-        $this->get(route('frontend.courses'))
+        $this->get(route('frontend.program.courses', ['program' => $course->program_id]))
             ->assertOk()
             ->assertSee(route('frontend.course.show', ['course' => $course->id]), false);
     }
@@ -365,7 +381,7 @@ class ProgramCourseFlowTest extends TestCase
 
         foreach ([
             route('home'),
-            route('frontend.courses'),
+            route('frontend.program.courses', ['program' => $course->program_id]),
             route('frontend.course.show', ['course' => $course->id]),
         ] as $url) {
             $this->get($url)->assertOk()->assertSee($attributes, false);
