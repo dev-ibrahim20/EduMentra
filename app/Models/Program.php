@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -38,6 +39,21 @@ class Program extends Model
         $path = $this->picture[$index] ?? null;
 
         return filled($path) ? asset('storage/'.$path) : null;
+    }
+
+    /**
+     * Programs taught at the centre, recognised by their English or Arabic name.
+     *
+     * @param  Builder<Program>  $query
+     */
+    public function scopeOnSite(Builder $query): void
+    {
+        $query->where(function (Builder $query): void {
+            $query->where('name', 'like', '%on-site%')
+                ->orWhere('name', 'like', '%on site%')
+                ->orWhere('name', 'like', '%onsite%')
+                ->orWhere('name_ar', 'like', '%حضوري%');
+        });
     }
 
     public function programDetails(): HasMany

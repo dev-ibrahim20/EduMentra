@@ -257,15 +257,28 @@ class ProgramCourseFlowTest extends TestCase
 
     public function test_home_page_learning_paths_show_database_courses_linked_to_their_details(): void
     {
-        $course = $this->createCourse($this->createProgram(), ['course_instructor' => 'Ahmed Ali']);
+        $course = $this->createCourse($this->createProgram(['name' => 'On-site Learning']), ['course_instructor' => 'Ahmed Ali']);
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Web Development Basics')
+            ->assertSee('On-site Learning')
             ->assertSee('Ahmed Ali')
             ->assertSee(route('frontend.course.show', ['course' => $course->id]), false)
             ->assertDontSee('No courses are available at the moment.')
             ->assertDontSee('Modern Standard Arabic language learning');
+    }
+
+    public function test_home_page_learning_paths_show_only_on_site_program_courses(): void
+    {
+        $onSiteCourse = $this->createCourse($this->createProgram(['name' => 'On-site Learning']));
+        $arabicNamedCourse = $this->createCourse($this->createProgram(['name' => 'Cairo Classes', 'name_ar' => 'التعلم الحضوري']));
+        $onlineCourse = $this->createCourse($this->createProgram(['name' => 'Online Learning', 'name_ar' => 'التعلم عبر الإنترنت']));
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="'.route('frontend.course.show', ['course' => $onSiteCourse->id]).'"', false)
+            ->assertSee('href="'.route('frontend.course.show', ['course' => $arabicNamedCourse->id]).'"', false)
+            ->assertDontSee('href="'.route('frontend.course.show', ['course' => $onlineCourse->id]).'"', false);
     }
 
     public function test_home_page_program_cards_and_footer_link_to_each_program_page(): void
@@ -373,7 +386,7 @@ class ProgramCourseFlowTest extends TestCase
     #[DataProvider('courseDurations')]
     public function test_course_duration_is_shown_in_every_website_language(float $duration, string $unit, string $english, string $arabic, string $chinese): void
     {
-        $course = $this->createCourse($this->createProgram(), [
+        $course = $this->createCourse($this->createProgram(['name' => 'On-site Learning']), [
             'programming_duration' => $duration,
             'duration_unit' => $unit,
         ]);

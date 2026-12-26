@@ -16,6 +16,7 @@ use App\Models\Program;
 use App\Models\ProgramDetail;
 use App\Models\SiteSetting;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,11 @@ class FrontendController extends Controller
     {
         return view('frontend.index', [
             'programs' => Program::query()->latest()->limit(3)->get(),
-            'courses' => ProgramDetail::query()->with('program')->latest()->get(),
+            'courses' => ProgramDetail::query()
+                ->whereHas('program', fn (Builder $query) => $query->onSite())
+                ->with('program')
+                ->latest()
+                ->get(),
             'customerReviews' => CustomerReview::query()->latest()->limit(6)->get(),
             'siteSetting' => SiteSetting::query()->where('setting_key', 'general')->first(),
         ]);
