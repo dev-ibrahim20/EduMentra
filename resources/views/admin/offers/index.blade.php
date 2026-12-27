@@ -47,6 +47,7 @@
                     <thead>
                         <tr>
                             <th scope="col">العرض</th>
+                            <th scope="col">نوع السعر</th>
                             <th scope="col">عدد الطلاب</th>
                             <th scope="col">قبل الخصم</th>
                             <th scope="col">بعد الخصم</th>
@@ -59,6 +60,7 @@
                         @foreach ($offers as $offer)
                             <tr>
                                 <td data-label="العرض"><strong>{{ $offer->name }}</strong></td>
+                                <td data-label="نوع السعر">{{ $offer->isHourly() ? 'بالساعة' : 'إجمالي الكورس' }}</td>
                                 <td data-label="عدد الطلاب">{{ number_format($offer->count_student) }}</td>
                                 <td data-label="قبل الخصم">{{ number_format((float) $offer->price, 2) }}</td>
                                 <td data-label="بعد الخصم">{{ number_format((float) $offer->price_after_discount, 2) }}</td>

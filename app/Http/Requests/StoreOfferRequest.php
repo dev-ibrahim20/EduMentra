@@ -3,8 +3,10 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\ValidatesTranslations;
+use App\Models\Offer;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreOfferRequest extends FormRequest
 {
@@ -29,6 +31,7 @@ class StoreOfferRequest extends FormRequest
             ...$this->translationRules(['name' => 150]),
             'name' => ['required', 'string', 'max:150'],
             'count_student' => ['required', 'integer', 'min:1', 'max:2147483647'],
+            'price_type' => ['required', 'string', Rule::in(Offer::PRICE_TYPES)],
             'price' => ['required', 'numeric', 'gt:0', 'max:99999999.99'],
             'price_after_discount' => ['required', 'numeric', 'min:0', 'lte:price', 'max:99999999.99'],
             'courses' => ['required', 'array', 'min:1'],
@@ -45,6 +48,7 @@ class StoreOfferRequest extends FormRequest
             ...$this->translationAttributeNames(['name' => 'اسم العرض']),
             'name' => 'اسم العرض',
             'count_student' => 'عدد الطلاب',
+            'price_type' => 'نوع السعر',
             'price' => 'السعر قبل الخصم',
             'price_after_discount' => 'السعر بعد الخصم',
             'courses' => 'الكورسات',

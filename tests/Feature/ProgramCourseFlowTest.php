@@ -480,6 +480,29 @@ class ProgramCourseFlowTest extends TestCase
             ->assertDontSee('Other course offer');
     }
 
+    public function test_course_details_shows_only_hourly_prices_savings_and_hours_for_an_hourly_offer(): void
+    {
+        $course = $this->createCourse($this->createProgram(), ['programming_duration' => 10]);
+        $course->offers()->attach($this->createHourlyOffer());
+
+        $this->get(route('frontend.course.show', ['course' => $course->id]))
+            ->assertOk()
+            ->assertSeeInOrder([
+                '<strong>$15.00</strong>',
+                'data-ar="/ ساعة"',
+                '<del>$20.00</del>',
+                'data-ar="عدد الساعات"',
+                '10 hours',
+                'You save $5.00 per hour ($50.00 in total)',
+            ], false)
+            ->assertSee('Hour offer — 10 hours — $15.00 per hour (was $20.00, save $5.00 per hour)')
+            ->assertDontSee('$150.00')
+            ->assertDontSee('$200.00')
+            ->assertDontSee('% OFF')
+            ->assertDontSee('data-ar="عدد الطلاب"', false)
+            ->assertDontSee('data-ar="سعر الساعة"', false);
+    }
+
     public function test_course_details_shows_the_offer_name_in_every_website_language(): void
     {
         $course = $this->createCourse($this->createProgram());
@@ -572,6 +595,26 @@ class ProgramCourseFlowTest extends TestCase
         ], $application->offer_snapshot);
     }
 
+    public function test_course_application_snapshot_of_an_hourly_offer_stores_the_course_totals(): void
+    {
+        $course = $this->createCourse($this->createProgram(), ['programming_duration' => 10]);
+        $offer = $this->createHourlyOffer();
+        $course->offers()->attach($offer);
+
+        $this->postJson(
+            route('frontend.course.apply', ['course' => $course->id]),
+            [...$this->validApplication(), 'offer_id' => $offer->id],
+        )->assertOk();
+
+        $snapshot = CourseApplication::query()->sole()->offer_snapshot;
+
+        $this->assertSame('200.00', $snapshot['price']);
+        $this->assertSame('150.00', $snapshot['price_after_discount']);
+        $this->assertSame('50.00', $snapshot['savings']);
+        $this->assertSame('25.00', $snapshot['discount_percentage']);
+        $this->assertSame('15.00', $snapshot['hourly_price']);
+    }
+
     public function test_course_application_requires_an_offer_when_the_course_has_offers(): void
     {
         $course = $this->createCourse($this->createProgram());
@@ -654,6 +697,17 @@ class ProgramCourseFlowTest extends TestCase
             ]);
 
         $this->assertSame(0, CourseApplication::query()->count());
+    }
+
+    private function createHourlyOffer(): Offer
+    {
+        return Offer::create([
+            'name' => 'Hour offer',
+            'count_student' => 7,
+            'price_type' => 'hourly',
+            'price' => 20,
+            'price_after_discount' => 15,
+        ]);
     }
 
     /**

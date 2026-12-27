@@ -40,6 +40,7 @@ class OfferController extends Controller
             $offer = Offer::create($request->safe()->only([...Offer::translationColumns(),
                 'name',
                 'count_student',
+                'price_type',
                 'price',
                 'price_after_discount',
             ]));
@@ -69,6 +70,7 @@ class OfferController extends Controller
             $offer->update($request->safe()->only([...Offer::translationColumns(),
                 'name',
                 'count_student',
+                'price_type',
                 'price',
                 'price_after_discount',
             ]));

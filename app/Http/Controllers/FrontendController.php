@@ -130,10 +130,10 @@ class FrontendController extends Controller
                 'offer_id' => $offer->id,
                 'name' => $offer->name,
                 'count_student' => $offer->count_student,
-                'price' => (string) $offer->price,
-                'price_after_discount' => (string) $offer->price_after_discount,
+                'price' => number_format($offer->originalTotalPriceFor($course), 2, '.', ''),
+                'price_after_discount' => number_format($offer->totalPriceFor($course), 2, '.', ''),
                 'discount_percentage' => number_format($offer->discountPercentage(), 2, '.', ''),
-                'savings' => number_format((float) $offer->price - (float) $offer->price_after_discount, 2, '.', ''),
+                'savings' => number_format($offer->savingsFor($course), 2, '.', ''),
                 'course_hours' => (string) $course->programming_duration,
                 'duration_unit' => $course->duration_unit,
                 'hourly_price' => $hourlyPrice === null

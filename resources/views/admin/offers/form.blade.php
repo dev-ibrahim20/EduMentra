@@ -54,6 +54,17 @@
             </div>
 
             <div class="program-field">
+                <label for="price_type">نوع السعر <span aria-hidden="true">*</span></label>
+                <select id="price_type" name="price_type" required aria-describedby="price-type-hint">
+                    @foreach ([\App\Models\Offer::PRICE_TYPE_TOTAL => 'إجمالي الكورس', \App\Models\Offer::PRICE_TYPE_HOURLY => 'بالساعة'] as $value => $label)
+                        <option value="{{ $value }}" @selected(old('price_type', $offer->price_type) === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                <small id="price-type-hint">عند اختيار «بالساعة» اكتب سعر الساعة الواحدة قبل الخصم وبعده، وسيعرض الموقع سعر الساعة والتوفير وعدد الساعات فقط.</small>
+                @error('price_type')<span class="program-field-error">{{ $message }}</span>@enderror
+            </div>
+
+            <div class="program-field">
                 <label for="price">السعر قبل الخصم <span aria-hidden="true">*</span></label>
                 <input id="price" name="price" type="number" min="0.01" max="99999999.99" step="0.01" value="{{ old('price', $offer->price) }}" required>
                 @error('price')<span class="program-field-error">{{ $message }}</span>@enderror
@@ -82,7 +93,7 @@
             </div>
 
             <div class="program-field program-field-full">
-                <small>قيمة الخصم = ((السعر قبل الخصم − السعر بعد الخصم) ÷ السعر قبل الخصم) × 100. سعر الساعة لكل كورس = السعر بعد الخصم ÷ عدد ساعات الكورس.</small>
+                <small>قيمة الخصم = ((السعر قبل الخصم − السعر بعد الخصم) ÷ السعر قبل الخصم) × 100. في عروض إجمالي الكورس: سعر الساعة = السعر بعد الخصم ÷ عدد ساعات الكورس. في عروض الساعة: إجمالي الكورس = سعر الساعة × عدد ساعات الكورس.</small>
             </div>
         </div>
 

@@ -542,45 +542,58 @@ $coursePicture = $course->pictureUrl()
         $hourlyPrice = $offer->hourlyPriceFor($course);
         $courseHours = rtrim(rtrim(number_format((float) $course->programming_duration, 2, '.', ''), '0'), '.');
         $durationLabel = $courseHours === '1' ? 'hour' : 'hours';
-        $savings = number_format((float) $offer->price - (float) $offer->price_after_discount, 2);
+        $savings = number_format($offer->savingsFor($course), 2);
+        $hourlySavings = number_format((float) $offer->price - (float) $offer->price_after_discount, 2);
                 @endphp
 
                 <button type="button"
                         class="course-offer-card"
                         data-offer-id="{{ $offer->id }}"
                         data-offer-price="{{ number_format((float) $offer->price_after_discount, 2, '.', ',') }}"
+                        data-offer-hourly="{{ $offer->isHourly() ? 'true' : 'false' }}"
                         data-duration-en="{{ $courseHours }} {{ $durationLabel }}"
                         data-duration-ar="{{ $course->durationLabel() }}"
                         data-duration-zh="{{ $courseHours }} 小时"
                         aria-pressed="false">
                     <div class="pricing-card-top">
                         <span class="pricing-plan-icon" aria-hidden="true">
-                            <i class="fas fa-tag"></i>
+                            <i class="fas {{ $offer->isHourly() ? 'fa-clock' : 'fa-tag' }}"></i>
                         </span>
 
-                        <span class="pricing-discount"
-                              data-en="{{ $discountPercentage }}% OFF"
-                              data-ar="خصم {{ $discountPercentage }}%"
-                              data-zh="优惠 {{ $discountPercentage }}%">
-                            {{ $discountPercentage }}% OFF
-                        </span>
+                        @unless ($offer->isHourly())
+                            <span class="pricing-discount"
+                                  data-en="{{ $discountPercentage }}% OFF"
+                                  data-ar="خصم {{ $discountPercentage }}%"
+                                  data-zh="优惠 {{ $discountPercentage }}%">
+                                {{ $discountPercentage }}% OFF
+                            </span>
+                        @endunless
                     </div>
 
                     <h3 {{ $offer->translationAttributes('name') }}>{{ $offer->name }}</h3>
 
-                    <p class="course-offer-students">
-                        <span data-en="Students" data-ar="عدد الطلاب" data-zh="学生人数">Students</span>:
-                        <strong>{{ number_format($offer->count_student) }}</strong>
-                    </p>
+                    @unless ($offer->isHourly())
+                        <p class="course-offer-students">
+                            <span data-en="Students" data-ar="عدد الطلاب" data-zh="学生人数">Students</span>:
+                            <strong>{{ number_format($offer->count_student) }}</strong>
+                        </p>
+                    @endunless
 
                     <div class="pricing-price">
                         <strong>${{ number_format((float) $offer->price_after_discount, 2) }}</strong>
+                        @if ($offer->isHourly())
+                            <span data-en="/ hour" data-ar="/ ساعة" data-zh="/ 小时">/ hour</span>
+                        @endif
                         <del>${{ number_format((float) $offer->price, 2) }}</del>
                     </div>
 
                     <div class="pricing-details">
                         <span>
-                            <span data-en="Course duration" data-ar="مدة الكورس" data-zh="课程时长">Course duration</span>:
+                            @if ($offer->isHourly())
+                                <span data-en="Number of hours" data-ar="عدد الساعات" data-zh="课时数">Number of hours</span>:
+                            @else
+                                <span data-en="Course duration" data-ar="مدة الكورس" data-zh="课程时长">Course duration</span>:
+                            @endif
                             <span data-en="{{ $courseHours }} {{ $durationLabel }}"
                                   data-ar="{{ $course->durationLabel() }}"
                                   data-zh="{{ $courseHours }} 小时">
@@ -588,7 +601,7 @@ $coursePicture = $course->pictureUrl()
                             </span>
                         </span>
 
-                        @if ($hourlyPrice !== null)
+                        @if (! $offer->isHourly() && $hourlyPrice !== null)
                             <span>
                                 <span data-en="Hourly price" data-ar="سعر الساعة" data-zh="每小时价格">Hourly price</span>:
                                 <strong>${{ number_format($hourlyPrice, 2) }}</strong>
@@ -597,12 +610,21 @@ $coursePicture = $course->pictureUrl()
                         @endif
                     </div>
 
-                    <span class="pricing-saving"
-                          data-en="You save ${{ $savings }}"
-                          data-ar="توفر ${{ $savings }}"
-                          data-zh="节省 ${{ $savings }}">
-                        You save ${{ $savings }}
-                    </span>
+                    @if ($offer->isHourly())
+                        <span class="pricing-saving"
+                              data-en="You save ${{ $hourlySavings }} per hour (${{ $savings }} in total)"
+                              data-ar="توفر ${{ $hourlySavings }} في الساعة (بإجمالي ${{ $savings }})"
+                              data-zh="每小时节省 ${{ $hourlySavings }}（共节省 ${{ $savings }}）">
+                            You save ${{ $hourlySavings }} per hour (${{ $savings }} in total)
+                        </span>
+                    @else
+                        <span class="pricing-saving"
+                              data-en="You save ${{ $savings }}"
+                              data-ar="توفر ${{ $savings }}"
+                              data-zh="节省 ${{ $savings }}">
+                            You save ${{ $savings }}
+                        </span>
+                    @endif
 
                     <span class="pricing-select-label">
                         <i class="far fa-circle" aria-hidden="true"></i>
@@ -834,7 +856,7 @@ $coursePicture = $course->pictureUrl()
                                 Select an offer
                             </option>
                             @foreach ($course->offers as $offer)
-                                <option value="{{ $offer->id }}" {{ \App\Models\Offer::translationDataAttributes($offer->optionLabelTranslations()) }}>{{ $offer->optionLabelTranslations()['en'] }}</option>
+                                <option value="{{ $offer->id }}" {{ \App\Models\Offer::translationDataAttributes($offer->optionLabelTranslations($course)) }}>{{ $offer->optionLabelTranslations($course)['en'] }}</option>
                             @endforeach
                         @endif
                     </select>
@@ -1083,18 +1105,21 @@ $coursePicture = $course->pictureUrl()
                     duration: 'Select an offer to see its course duration.',
                     select: 'Select this offer',
                     selected: 'Selected',
+                    perHour: '/ hour',
                 },
                 ar: {
                     choose: 'اختر عرضًا',
                     duration: 'اختر عرضًا لعرض مدة الكورس.',
                     select: 'اختر هذا العرض',
                     selected: 'تم الاختيار',
+                    perHour: '/ ساعة',
                 },
                 zh: {
                     choose: '请选择优惠',
                     duration: '选择优惠以查看课程时长。',
                     select: '选择此优惠',
                     selected: '已选择',
+                    perHour: '/ 小时',
                 },
             };
 
@@ -1135,8 +1160,10 @@ $coursePicture = $course->pictureUrl()
                 }
 
                 if (selectedPlanPrice) {
+                    const priceUnit = selectedOfferCard?.dataset.offerHourly === 'true' ? ` ${labels.perHour}` : '';
+
                     selectedPlanPrice.textContent = selectedOfferCard
-                        ? `$${selectedOfferCard.dataset.offerPrice}`
+                        ? `$${selectedOfferCard.dataset.offerPrice}${priceUnit}`
                         : '—';
                 }
 

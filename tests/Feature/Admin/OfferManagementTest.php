@@ -86,6 +86,43 @@ class OfferManagementTest extends TestCase
             ->assertSee('30.00');
     }
 
+    public function test_admin_can_create_an_hourly_offer_and_calculates_course_totals(): void
+    {
+        $course = $this->createCourse('Ten hour course', 10);
+
+        $this->actingAs($this->createAdmin())
+            ->post(route('admin.offers.store'), $this->formData([$course->id], [
+                'price_type' => 'hourly',
+                'price' => 20,
+                'price_after_discount' => 15,
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $offer = Offer::query()->sole();
+
+        $this->assertTrue($offer->isHourly());
+        $this->assertSame(20.0, $offer->originalHourlyPriceFor($course));
+        $this->assertSame(15.0, $offer->hourlyPriceFor($course));
+        $this->assertSame(200.0, $offer->originalTotalPriceFor($course));
+        $this->assertSame(150.0, $offer->totalPriceFor($course));
+        $this->assertSame(50.0, $offer->savingsFor($course));
+
+        $this->get(route('admin.offers.edit', $offer))
+            ->assertOk()
+            ->assertSee('<option value="hourly" selected', false);
+    }
+
+    public function test_offer_rejects_an_unknown_price_type(): void
+    {
+        $course = $this->createCourse('Hours course', 10);
+
+        $this->actingAs($this->createAdmin())
+            ->post(route('admin.offers.store'), $this->formData([$course->id], ['price_type' => 'daily']))
+            ->assertSessionHasErrors('price_type');
+
+        $this->assertDatabaseCount('offers', 0);
+    }
+
     public function test_admin_can_save_and_edit_the_offer_name_in_every_language(): void
     {
         $admin = $this->createAdmin();
@@ -328,6 +365,7 @@ class OfferManagementTest extends TestCase
         return [
             'name' => 'Summer course offer',
             'count_student' => 25,
+            'price_type' => 'total',
             'price' => 1200,
             'price_after_discount' => 900,
             'courses' => $courseIds,
