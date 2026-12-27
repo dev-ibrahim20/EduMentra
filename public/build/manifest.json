@@ -74,7 +74,7 @@
     "isEntry": true
   },
   "resources/css/web/index.css": {
-    "file": "assets/index-BLswtWCz.css",
+    "file": "assets/index-C1WevvNH.css",
     "name": "index",
     "names": [
       "index.css"
@@ -211,6 +211,10 @@
   "resources/images/footer-bg.jpg": {
     "file": "assets/footer-bg-g5JxRlQi.jpg",
     "src": "resources/images/footer-bg.jpg"
+  },
+  "resources/images/founder.jpg": {
+    "file": "assets/founder-DtKIL-6g.jpg",
+    "src": "resources/images/founder.jpg"
   },
   "resources/images/hero-1.png": {
     "file": "assets/hero-1-CfLRdSLg.png",
