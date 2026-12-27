@@ -374,7 +374,7 @@
              <div class="founder-visual">
               <div class="founder-image-frame">
                 <img
-                  src="{{ Vite::asset('resources/images/about-us.png') }}"
+                  src="{{ Vite::asset('resources/images/founder.jpg') }}"
                   alt="Hend A. Elkhayyal, Founder and CEO of EduMentra Learning Centre in Cairo"
                   loading="lazy"
                   decoding="async"

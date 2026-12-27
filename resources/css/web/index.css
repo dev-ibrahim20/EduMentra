@@ -8959,6 +8959,7 @@ html[dir="rtl"] .booking-field {
     max-width: 760px;
     margin: 0 auto 65px;
     text-align: center;
+    padding-top: 50px;
 }
 
 .section-eyebrow {
@@ -12040,7 +12041,7 @@ html[dir="rtl"] .meta-source-numbers > span {
 
 .instructor-card-image {
     position: relative;
-    height: 340px;
+    height: 540px;
     overflow: hidden;
     background: #EAE9E2;
 }
