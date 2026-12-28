@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class SiteSettingController extends Controller
@@ -38,7 +39,11 @@ class SiteSettingController extends Controller
         $video = $request->file('video');
 
         if ($video instanceof UploadedFile) {
-            $videoPath = $video->storePublicly('site-settings', 'public');
+            $videoPath = $video->storePubliclyAs(
+                'site-settings',
+                Str::random(40).'.'.strtolower($video->getClientOriginalExtension()),
+                'public',
+            );
 
             if ($videoPath === false) {
                 throw new RuntimeException('تعذر حفظ فيديو إعدادات الموقع.');

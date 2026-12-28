@@ -11,6 +11,19 @@ class UpdateSiteSettingRequest extends FormRequest
 {
     use ValidatesTranslations;
 
+    /**
+     * MP4 files are also detected as QuickTime, M4V or audio/mp4 depending on the device or program that made them.
+     *
+     * @var list<string>
+     */
+    private const VIDEO_MIME_TYPES = [
+        'video/mp4',
+        'video/quicktime',
+        'video/x-m4v',
+        'audio/mp4',
+        'video/webm',
+    ];
+
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -31,9 +44,8 @@ class UpdateSiteSettingRequest extends FormRequest
                 Rule::requiredIf(! $settingsExist),
                 'nullable',
                 'file',
-                'mimes:mp4,webm',
                 'extensions:mp4,webm',
-                'mimetypes:video/mp4,video/webm',
+                'mimetypes:'.implode(',', self::VIDEO_MIME_TYPES),
                 'max:102400',
             ],
             'address' => ['required', 'string', 'max:2000'],
@@ -70,7 +82,7 @@ class UpdateSiteSettingRequest extends FormRequest
             'max' => 'تجاوز :attribute الحد المسموح به.',
             'regex' => 'أدخل رقم هاتف صحيحًا مع مفتاح الدولة، مثل +201234567890.',
             'video.file' => 'يجب إرفاق ملف فيديو صالح.',
-            'video.mimes' => 'صيغة الفيديو يجب أن تكون MP4 أو WEBM.',
+            'video.uploaded' => 'تعذر رفع الفيديو إلى الخادم. الحد الذي يسمح به الخادم حاليًا هو '.ini_get('upload_max_filesize').'، فتأكد أن حجم الفيديو أقل منه ثم أعد المحاولة.',
             'video.extensions' => 'امتداد الفيديو يجب أن يكون MP4 أو WEBM.',
             'video.mimetypes' => 'محتوى الملف يجب أن يكون فيديو MP4 أو WEBM صالحًا.',
             'video.max' => 'حجم الفيديو يجب ألا يتجاوز 100 ميجابايت.',

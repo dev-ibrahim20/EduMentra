@@ -1908,7 +1908,7 @@
             </button>
 
             <video id="popupVideo" controls playsinline>
-                <source src="{{ Vite::asset('resources/images/1.mp4') }}" type="video/mp4">
+                <source src="{{ $siteSetting?->video ? asset('storage/'.$siteSetting->video) : Vite::asset('resources/images/1.mp4') }}">
                 Your browser does not support HTML5 video.
             </video>
 

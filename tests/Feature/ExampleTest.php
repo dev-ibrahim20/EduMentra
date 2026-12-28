@@ -44,7 +44,8 @@ class ExampleTest extends TestCase
             ->assertSee('Arabic Program')
             ->assertSee('A wonderful learning experience.')
             ->assertSee('Amina')
-            ->assertSee('42 Test Street, Cairo');
+            ->assertSee('42 Test Street, Cairo')
+            ->assertSee('<source src="'.asset('storage/site-settings/promo.mp4').'">', false);
     }
 
     public function test_public_homepage_displays_all_courses(): void

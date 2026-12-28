@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class SiteSettingControllerTest extends TestCase
@@ -109,6 +110,42 @@ class SiteSettingControllerTest extends TestCase
 
         $this->assertDatabaseCount('site_settings', 0);
         Storage::disk('public')->assertDirectoryEmpty('site-settings');
+    }
+
+    #[TestWith(['video/quicktime'])]
+    #[TestWith(['video/x-m4v'])]
+    #[TestWith(['audio/mp4'])]
+    public function test_admin_can_upload_an_mp4_detected_as_another_mp4_family_type(string $detectedMimeType): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.site-settings.update'), array_merge($this->siteSettingAttributes(), [
+                'video' => UploadedFile::fake()->create('intro.MP4', 100, $detectedMimeType),
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $siteSetting = SiteSetting::query()->firstOrFail();
+        $this->assertStringEndsWith('.mp4', $siteSetting->video);
+        Storage::disk('public')->assertExists($siteSetting->video);
+    }
+
+    public function test_admin_sees_a_clear_message_when_the_server_rejects_the_upload(): void
+    {
+        Storage::fake('public');
+        $temporaryFile = UploadedFile::fake()->create('intro.mp4', 100, 'video/mp4');
+
+        $this->actingAs(User::factory()->create())
+            ->from(route('admin.site-settings.edit'))
+            ->put(route('admin.site-settings.update'), array_merge($this->siteSettingAttributes(), [
+                'video' => new UploadedFile($temporaryFile->getPathname(), 'intro.mp4', 'video/mp4', UPLOAD_ERR_INI_SIZE, true),
+            ]))
+            ->assertRedirect(route('admin.site-settings.edit'))
+            ->assertSessionHasErrors([
+                'video' => 'تعذر رفع الفيديو إلى الخادم. الحد الذي يسمح به الخادم حاليًا هو '.ini_get('upload_max_filesize').'، فتأكد أن حجم الفيديو أقل منه ثم أعد المحاولة.',
+            ]);
+
+        $this->assertDatabaseCount('site_settings', 0);
     }
 
     public function test_admin_cannot_upload_a_non_video_file(): void
