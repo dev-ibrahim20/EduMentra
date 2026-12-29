@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreFrontendContactRequest;
 use App\Http\Requests\StoreFrontendCourseApplicationRequest;
 use App\Http\Requests\StoreFrontendEventRegistrationRequest;
+use App\Mail\ContactEnquiryReceived;
 use App\Models\Blog;
 use App\Models\Contact;
 use App\Models\CourseApplication;
@@ -17,9 +18,11 @@ use App\Models\ProgramDetail;
 use App\Models\SiteSetting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class FrontendController extends Controller
 {
@@ -27,11 +30,7 @@ class FrontendController extends Controller
     {
         return view('frontend.index', [
             'programs' => Program::query()->latest()->limit(3)->get(),
-            'courses' => ProgramDetail::query()
-                ->whereHas('program', fn (Builder $query) => $query->onSite())
-                ->with('program')
-                ->latest()
-                ->get(),
+            'courses' => $this->onSiteCourses(),
             'customerReviews' => CustomerReview::query()->latest()->limit(6)->get(),
             'siteSetting' => SiteSetting::query()->where('setting_key', 'general')->first(),
         ]);
@@ -71,13 +70,16 @@ class FrontendController extends Controller
     public function contact(): View
     {
         return view('frontend.contact', [
-            'courses' => ProgramDetail::query()->with('program')->latest()->get(),
+            'courses' => $this->onSiteCourses(),
         ]);
     }
 
     public function storeContact(StoreFrontendContactRequest $request): JsonResponse|RedirectResponse
     {
-        Contact::create($request->validated());
+        $contact = Contact::create($request->validated());
+
+        // Sent after the response, so a slow or failing mail server never blocks the saved enquiry.
+        defer(fn () => Mail::to(config('mail.contact_recipient'))->send(new ContactEnquiryReceived($contact)));
 
         if ($request->expectsJson()) {
             return response()->json(['success' => true]);
@@ -209,5 +211,19 @@ class FrontendController extends Controller
         return view('frontend.instructor.instructor-details', [
             'instructor' => $instructor->load('certificates'),
         ]);
+    }
+
+    /**
+     * Courses of the on-site program, newest first.
+     *
+     * @return Collection<int, ProgramDetail>
+     */
+    private function onSiteCourses(): Collection
+    {
+        return ProgramDetail::query()
+            ->whereHas('program', fn (Builder $query) => $query->onSite())
+            ->with('program')
+            ->latest()
+            ->get();
     }
 }
