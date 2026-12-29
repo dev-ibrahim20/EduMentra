@@ -976,7 +976,7 @@ $coursePicture = $course->pictureUrl()
                         </label>
                         <label class="booking-radio">
                             <input type="radio" name="language_communication" value="both">
-                            <span data-en="Both" data-ar="كلاهما" data-zh="两者皆可">Both</span>
+                           <span data-en="Either" data-ar="أيٌّ منهما" data-zh="两者中的任意一个">Either</span>
                         </label>
                     </div>
                 </div>

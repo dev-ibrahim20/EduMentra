@@ -13228,7 +13228,7 @@ html[dir="rtl"] .meta-source-numbers > span {
 
 .founder-stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 12px;
 }
 
@@ -13522,13 +13522,20 @@ html[dir="rtl"] .meta-source-numbers > span {
 
     .founder-stat:nth-child(3) {
         border-top: 1px solid rgba(6, 55, 47, .1);
+        border-bottom: 1px solid rgba(6, 55, 47, .1);
     }
 
+    .founder-stat:nth-child(4) {
+        border-right: 0;
+    }
     .founder-stat:nth-child(4) {
         border-top: 1px solid rgba(6, 55, 47, .1);
     }
 
     [dir="rtl"] .founder-stat:nth-child(2) {
+        border-left: 0;
+    }
+    [dir="rtl"] .founder-stat:nth-child(4) {
         border-left: 0;
     }
 }

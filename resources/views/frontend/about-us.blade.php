@@ -374,7 +374,7 @@
              <div class="founder-visual">
               <div class="founder-image-frame">
                 <img
-                  src="{{ Vite::asset('resources/images/founder.jpg') }}"
+                  src="{{ Vite::asset('resources/images/Dr-hend.jpg') }}"
                   alt="Hend A. Elkhayyal, Founder and CEO of EduMentra Learning Centre in Cairo"
                   loading="lazy"
                   decoding="async"
@@ -445,19 +445,20 @@
                   and has professional experience in Egypt, Paris, and Jeddah.
                 </p>
 
-                <p
-                  data-en="She is the founder of Bright-On English Academy and CEO & Co-Founder of Alpha Z Schools. This experience brings to EduMentra a practical understanding of language training, school leadership, teacher development, programme design, and educational operations. She is currently pursuing an MA in Educational Leadership at Liverpool John Moores University through Unicaf."
-                  data-ar="وهي مؤسسة Bright-On English Academy والرئيسة التنفيذية والشريكة المؤسسة لـ Alpha Z Schools. وتضيف هذه الخبرات إلى إديو منترا فهمًا عمليًا لتدريب اللغات والقيادة المدرسية وتطوير المعلمين وتصميم البرامج والعمليات التعليمية. وتتابع حاليًا دراسة الماجستير في القيادة التعليمية بجامعة Liverpool John Moores من خلال Unicaf."
-                  data-zh="她是 Bright-On English Academy 的创办人，也是 Alpha Z Schools 的首席执行官兼联合创办人。这些经历为 EduMentra 带来了语言培训、学校领导、教师发展、课程设计和教育运营方面的实践经验。目前，她正通过 Unicaf 攻读 Liverpool John Moores University 的教育领导力硕士学位。"
-                >
-                  She is the founder of Bright-On English Academy and CEO &
-                  Co-Founder of Alpha Z Schools. This experience brings to
-                  EduMentra a practical understanding of language training,
-                  school leadership, teacher development, programme design, and
-                  educational operations. She is currently pursuing an MA in
-                  Educational Leadership at Liverpool John Moores University
-                  through Unicaf.
-                </p>
+             <p
+  data-en="She is the founder of Bright-On English Academy and CEO & Co-Founder of Alpha Z Schools and Alpha Z Training Academy for teachers' professional development Programs. This experience brings to EduMentra a practical understanding of language training, school leadership, teacher development, programme design, and educational operations. She holds a Master's degree in Educational Leadership from Liverpool John Moores University, London."
+  data-ar="وهي مؤسسة Bright-On English Academy والرئيسة التنفيذية والشريكة المؤسسة لكل من Alpha Z Schools وAlpha Z Training Academy لبرامج التطوير المهني للمعلمين. وتضيف هذه الخبرات إلى إديو منترا فهمًا عمليًا لتدريب اللغات والقيادة المدرسية وتطوير المعلمين وتصميم البرامج والعمليات التعليمية. كما أنها حاصلة على درجة الماجستير في القيادة التعليمية من جامعة Liverpool John Moores في لندن."
+  data-zh="她是 Bright-On English Academy 的创办人，也是 Alpha Z Schools 和 Alpha Z Training Academy（教师专业发展项目）的首席执行官兼联合创办人。这些经历为 EduMentra 带来了语言培训、学校领导、教师发展、课程设计和教育运营方面的实践经验。她拥有利物浦约翰摩尔斯大学的教育领导力硕士学位。"
+>
+  She is the founder of Bright-On English Academy and CEO &
+  Co-Founder of Alpha Z Schools and Alpha Z Training Academy
+  for teachers' professional development Programs. This
+  experience brings to EduMentra a practical understanding of
+  language training, school leadership, teacher development,
+  programme design, and educational operations. She holds a
+  Master's degree in Educational Leadership from Liverpool
+  John Moores University, London.
+</p>
               </div>
 
                <div class="founder-milestones">
@@ -518,6 +519,17 @@
                     >
                       Cambridge Qualification
                     </p>
+                  </div>
+                  <div class="founder-stat">
+                              <strong>MA</strong>
+
+                              <p
+                                data-en="MA in Educational Leadership at Liverpool John Moores University"
+                                data-ar="ماجستير في القيادة التعليمية من جامعة ليفربول جون مورز"
+                                data-zh="利物浦约翰摩尔斯大学教育领导力硕士学位"
+                              >
+                                MA in Educational Leadership at Liverpool John Moores University
+                              </p>
                   </div>
                 </div>
               </div>
@@ -1891,7 +1903,7 @@
             <article class="audience-card audience-card-main">
               <div class="audience-card-image">
                 <img
-                  src="{{ Vite::asset('resources/images/education-4.png') }}"
+                  src="{{ Vite::asset('resources/images/education-5.png') }}"
                   alt="International students learning Arabic at EduMentra"
                   loading="lazy"
                   decoding="async"
