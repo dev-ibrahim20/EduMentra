@@ -74,7 +74,7 @@
     "isEntry": true
   },
   "resources/css/web/index.css": {
-    "file": "assets/index-C1WevvNH.css",
+    "file": "assets/index-DzOCbKtl.css",
     "name": "index",
     "names": [
       "index.css"
@@ -136,6 +136,10 @@
     "file": "assets/1-hLbux05J.mp4",
     "src": "resources/images/1.mp4"
   },
+  "resources/images/Dr-hend.jpg": {
+    "file": "assets/Dr-hend-B2HePGhH.jpg",
+    "src": "resources/images/Dr-hend.jpg"
+  },
   "resources/images/about-1.jpg": {
     "file": "assets/about-1-CKdwG_tV.jpg",
     "src": "resources/images/about-1.jpg"
@@ -179,6 +183,10 @@
   "resources/images/education-4.png": {
     "file": "assets/education-4-CL-ToYkH.png",
     "src": "resources/images/education-4.png"
+  },
+  "resources/images/education-5.png": {
+    "file": "assets/education-5-CF8sSevg.png",
+    "src": "resources/images/education-5.png"
   },
   "resources/images/education.png": {
     "file": "assets/education-DNkffqkx.png",
